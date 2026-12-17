@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11142b">
+<title>ELIAS SPIRIT – Engelwelt</title>
+<style>
+:root{
+ --night:#11142b;--deep:#20264b;--gold:#e7c982;--pale:#fff4d8;
+ --white:#fffaf0;--muted:#c9c6d9;--glass:rgba(255,255,255,.09);
+ --line:rgba(231,201,130,.35);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--white);font-family:Georgia,"Times New Roman",serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(151,133,203,.3),transparent 45%),
+ radial-gradient(ellipse at 15% 65%,rgba(71,92,155,.25),transparent 40%),
+ linear-gradient(160deg,#11142b,#20264b 55%,#11142b);
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:
+ radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 30% 70%,#ffe8ae 50%,transparent),
+ radial-gradient(2px 2px at 70% 30%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 55% 55%,#ffe8ae 50%,transparent);
+ background-size:230px 190px;
+ opacity:.7;animation:twinkle 5s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 15px #e7c98233}50%{box-shadow:0 0 35px #e7c98288}}
+@keyframes openDoor{from{transform:scaleX(.05);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+*{scroll-behavior:smooth}
+header{
+ position:sticky;top:0;z-index:20;display:flex;align-items:center;
+ justify-content:space-between;padding:13px 5%;background:#101329eF;
+ border-bottom:1px solid var(--line);backdrop-filter:blur(14px);
+}
+.logo{font-size:23px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.logo small{display:block;font-size:9px;letter-spacing:4px;text-align:center;color:var(--white)}
+button,select{font:inherit}
+button{
+ border:1px solid var(--line);border-radius:30px;padding:12px 19px;
+ color:var(--pale);background:linear-gradient(135deg,#5a4d76,#28294c);
+ cursor:pointer;transition:.25s;
+}
+button:hover{transform:translateY(-2px);background:linear-gradient(135deg,#8b704c,#484064)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.primary{background:linear-gradient(135deg,#c59d54,#80643c);color:#17152b;font-weight:bold}
+button.secondary{background:transparent}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#menuButton{font-size:22px;padding:7px 13px}
+#language{background:#242544;color:white;border:1px solid var(--line);padding:9px;border-radius:20px}
+nav{
+ display:none;position:absolute;right:5%;top:67px;width:min(290px,90vw);
+ padding:12px;background:#171a37;border:1px solid var(--line);
+ border-radius:16px;box-shadow:0 15px 40px #0008;
+}
+nav.show{display:grid;gap:7px;animation:fade .3s}
+nav button{text-align:start;border-radius:10px}
+main{width:min(1100px,92%);margin:auto}
+section{padding:55px 0;scroll-margin-top:70px}
+.hero{text-align:center;padding:65px 10px 40px}
+.angel{
+ font-size:90px;display:inline-block;animation:float 4s ease-in-out infinite;
+ filter:drop-shadow(0 0 20px #ffe6ad99);
+}
+h1{font-size:clamp(35px,6vw,65px);color:var(--gold);letter-spacing:3px;margin:12px 0}
+h2{font-size:clamp(26px,4vw,36px);color:var(--gold);text-align:center}
+h3{color:var(--gold)}
+.subtitle{color:var(--muted);font-size:18px;line-height:1.8}
+.ornament{color:var(--gold);letter-spacing:8px;margin:20px}
+.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+ border:1px solid var(--line);border-radius:22px;padding:25px;
+ box-shadow:0 15px 45px #0002;backdrop-filter:blur(10px);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.topic{
+ min-height:145px;text-align:center;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:9px;
+}
+.topic span{font-size:37px}
+.topic strong{color:var(--gold);font-size:18px}
+.topic small{color:var(--muted)}
+.center{text-align:center}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select{
+ width:100%;padding:13px;border-radius:12px;background:#171a37;
+ border:1px solid var(--line);color:white;margin:8px 0 14px;
+}
+label{display:block;color:var(--gold);margin-top:12px}
+.result{margin-top:20px;line-height:1.85;animation:fade .5s}
+.result h3{margin-top:22px}
+.message-title{font-size:25px;color:var(--gold);text-align:center}
+.message-text{font-size:17px;line-height:1.9;white-space:pre-line}
+.tag{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--gold);font-size:12px}
+.game-question{font-size:22px;line-height:1.6;text-align:center;margin:25px 0}
+.answer-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.feedback{min-height:55px;text-align:center;color:var(--pale);line-height:1.7;margin-top:18px}
+.progress{height:7px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
+.wheel{font-size:75px;animation:float 3s infinite}
+footer{text-align:center;border-top:1px solid var(--line);padding:35px 10px;color:var(--muted);line-height:1.8}
+.overlay{
+ position:fixed;inset:0;background:radial-gradient(ellipse,#55517d,#101329 75%);
+ z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.welcome-box{
+ width:min(600px,100%);text-align:center;padding:35px 25px;
+ border:1px solid var(--gold);border-radius:28px;background:#171a37ed;
+ box-shadow:0 0 70px #e7c98244;animation:openDoor 1s ease;
+}
+.door{font-size:85px;animation:wing 3s infinite}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#28294c;border:1px solid var(--gold);padding:12px 20px;
+ border-radius:20px;z-index:150;display:none}
+[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] header{flex-direction:row}
+[dir="rtl"] nav{right:auto;left:5%}
+[dir="rtl"] nav button{text-align:right}
+@media(max-width:600px){
+ header{padding:12px 4%}.logo{font-size:18px}
+ section{padding:38px 0}.card{padding:19px}
+ .hero{padding-top:40px}.angel{font-size:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="welcome">
+ <div class="welcome-box">
+  <div class="door">👼</div>
+  <div class="ornament">✧ ✦ ✧</div>
+  <h1>ELIAS SPIRIT</h1>
+  <h2 id="welcomeTitle">Willkommen in der Engelwelt</h2>
+  <p class="subtitle" id="welcomeText">Ein Ort voller Hoffnung, liebevoller Gedanken und kleiner Lichtblicke.</p>
+  <p id="languagePrompt">Bitte wähle deine Sprache:</p>
+  <div class="actions">
+   <button class="primary" onclick="enterSite('de')">Deutsch</button>
+   <button class="primary" onclick="enterSite('ar')">العربية اللبنانية</button>
+  </div>
+  <p class="subtitle" style="font-size:13px;margin-top:22px" id="welcomeFoot">Ein Engel öffnet dir das Fenster zu einem neuen Gedanken.</p>
+ </div>
+</div>
+
+<header>
+ <div class="logo">ELIAS SPIRIT<small id="brandSub">ENGELWELT</small></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <button id="menuButton" aria-label="Menü öffnen" onclick="toggleMenu()">☰</button>
+ </div>
+ <nav id="nav">
+  <button onclick="go('home')" data-de="⌂ Startseite" data-ar="⌂ الرئيسية">⌂ Startseite</button>
+  <button onclick="go('messages')" data-de="✧ Engelbotschaften" data-ar="✧ رسائل الملائكة">✧ Engelbotschaften</button>
+  <button onclick="go('daily')" data-de="☀ Engel des Tages" data-ar="☀ ملاك اليوم">☀ Engel des Tages</button>
+  <button onclick="go('games')" data-de="♧ Engelspiele" data-ar="♧ ألعاب الملائكة">♧ Engelspiele</button>
+  <button onclick="go('truth')" data-de="❖ Wahrheit oder Lüge" data-ar="❖ حقيقة أو كذب">❖ Wahrheit oder Lüge</button>
+  <button onclick="go('quiz')" data-de="✦ Engel-Quiz" data-ar="✦ اختبار الملائكة">✦ Engel-Quiz</button>
+  <button onclick="go('wheel')" data-de="◎ Glücksrad" data-ar="◎ عجلة الحظ">◎ Glücksrad</button>
+  <button onclick="go('about')" data-de="Über ELIAS SPIRIT" data-ar="عن ELIAS SPIRIT">Über ELIAS SPIRIT</button>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="angel">👼</div>
+ <div class="ornament">✧ ✦ ✧</div>
+ <h1>ELIAS SPIRIT</h1>
+ <h2 id="heroTitle">Deine Welt voller Engel, Hoffnung und Licht</h2>
+ <p class="subtitle" id="heroText">Manchmal braucht das Herz nur einen liebevollen Gedanken, einen neuen Blickwinkel oder den Mut für einen kleinen Schritt.</p>
+ <div class="actions">
+  <button class="primary" onclick="go('messages')" id="heroButton">Meine Engelbotschaft entdecken</button>
+  <button onclick="go('daily')" id="dailyButton">Engel des Tages</button>
+ </div>
+</section>
+
+<section id="messages">
+ <h2 id="messageHeading">✧ Deine Engelbotschaft ✧</h2>
+ <p class="subtitle center" id="messageIntro">Wähle ein Thema, das dich gerade beschäftigt. Du erhältst einen Impuls mit Hoffnung, Tipps und konkreten Schritten.</p>
+ <div class="card">
+  <label id="topicLabel" for="topicSelect">Welches Thema liegt dir am Herzen?</label>
+  <select id="topicSelect"></select>
+  <label id="moodLabel" for="moodSelect">Wie fühlst du dich gerade?</label>
+  <select id="moodSelect"></select>
+  <div class="actions">
+   <button class="primary" onclick="makeMessage()" id="getMessage">Meine Botschaft öffnen ✨</button>
+  </div>
+  <div id="messageResult" class="result hidden" aria-live="polite"></div>
+ </div>
+ <div class="grid" style="margin-top:20px" id="topicCards"></div>
+</section>
+
+<section id="daily">
+ <h2 id="dailyHeading">☀ Dein Engel des Tages</h2>
+ <div class="card center">
+  <div class="angel">🪽</div>
+  <p class="subtitle" id="dailyIntro">Eine kleine Erinnerung für deinen heutigen Weg.</p>
+  <button class="primary" onclick="dailyMessage()" id="dailyOpen">Meine Tagesbotschaft öffnen</button>
+  <div id="dailyResult" class="result hidden" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="games">
+ <h2 id="gamesHeading">♧ Zeit für Engelspiele</h2>
+ <p class="subtitle center" id="gamesIntro">Ein bisschen lachen, nachdenken und den Alltag für einen Moment leichter machen.</p>
+ <div class="grid">
+  <div class="card topic"><span>😇</span><strong id="game1Title">Wahrheit oder Lüge?</strong><small id="game1Desc">Erkennst du, welche Aussage stimmt?</small><button onclick="go('truth')" id="play1">Spielen</button></div>
+  <div class="card topic"><span>🪽</span><strong id="game2Title">Das Engel-Quiz</strong><small id="game2Desc">Teste dein Wissen und deine Intuition.</small><button onclick="go('quiz')" id="play2">Spielen</button></div>
+  <div class="card topic"><span>☁️</span><strong id="game3Title">Das Engel-Rätsel</strong><small id="game3Desc">Kleine Rätsel für kluge Köpfe.</small><button onclick="riddle()" id="play3">Rätsel öffnen</button></div>
+  <div class="card topic"><span>🎡</span><strong id="game4Title">Das Licht-Glücksrad</strong><small id="game4Desc">Drehe und entdecke einen positiven Impuls.</small><button onclick="go('wheel')" id="play4">Drehen</button></div>
+ </div>
+</section>
+
+<section id="truth">
+ <h2 id="truthHeading">❖ Wahrheit oder Lüge?</h2>
+ <div class="card">
+  <p class="subtitle center" id="truthIntro">Lies die Aussage und entscheide: Ist sie wahr oder falsch?</p>
+  <div class="progress"><div id="truthProgress"></div></div>
+  <p class="center" id="truthCount">Frage 1</p>
+  <div class="game-question" id="truthQuestion">Bereit?</div>
+  <div class="answer-buttons">
+   <button class="primary" onclick="answerTruth(true)" id="trueBtn">Wahr</button>
+   <button onclick="answerTruth(false)" id="falseBtn">Lüge</button>
+  </div>
+  <div class="feedback" id="truthFeedback" aria-live="polite"></div>
+  <div class="actions"><button onclick="nextTruth()" id="nextTruthBtn">Nächste Aussage</button><button class="secondary" onclick="resetTruth()" id="restartTruthBtn">Neu starten</button></div>
+  <p class="subtitle center" id="truthScore"></p>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2 id="quizHeading">✦ Das Engel-Quiz</h2>
+ <div class="card">
+  <p class="subtitle center" id="quizIntro">Wähle die Antwort, die am besten passt.</p>
+  <div class="game-question" id="quizQuestion"></div>
+  <div id="quizAnswers" class="grid"></div>
+  <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+  <div class="actions"><button onclick="nextQuiz()" id="nextQuizBtn">Nächste Frage</button><button class="secondary" onclick="resetQuiz()" id="restartQuizBtn">Neu starten</button></div>
+  <p class="subtitle center" id="quizScore"></p>
+ </div>
+</section>
+
+<section id="wheel">
+ <h2 id="wheelHeading">◎ Das Licht-Glücksrad</h2>
+ <div class="card center">
+  <div class="wheel">🎡</div>
+  <p class="subtitle" id="wheelIntro">Drehe das Rad und erhalte einen kleinen Gedanken für deinen Tag.</p>
+  <button class="primary" onclick="spinWheel()" id="spinBtn">Jetzt drehen ✨</button>
+  <div class="result hidden" id="wheelResult" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="about">
+ <h2 id="aboutHeading">Über ELIAS SPIRIT</h2>
+ <div class="card">
+  <p class="message-text" id="aboutText">ELIAS SPIRIT ist ein Ort für Hoffnung, liebevolle Gedanken, kleine Pausen und neue Perspektiven. Die Engelbotschaften sollen dich ermutigen, deine Situation in Ruhe zu betrachten und selbst gute Entscheidungen zu treffen.</p>
+  <p class="subtitle" id="disclaimer">Hinweis: Die Botschaften sind spirituelle und unterhaltsame Impulse. Sie sind keine übernatürlichen Vorhersagen und ersetzen keine medizinische, psychologische, rechtliche oder finanzielle Beratung. Bei Gefahr oder wichtigen Entscheidungen hole dir bitte passende Unterstützung.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="angel" style="font-size:38px">🪽</div>
+ <strong style="color:var(--gold);letter-spacing:3px">ELIAS SPIRIT</strong>
+ <p id="footerText">Möge heute ein kleiner Lichtblick deinen Weg begleiten. ✨</p>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const translations={
+de:{
+ brand:"ENGELWELT",heroTitle:"Deine Welt voller Engel, Hoffnung und Licht",
+ heroText:"Manchmal braucht das Herz nur einen liebevollen Gedanken, einen neuen Blickwinkel oder den Mut für einen kleinen Schritt.",
+ heroButton:"Meine Engelbotschaft entdecken",dailyButton:"Engel des Tages",
+ messageHeading:"✧ Deine Engelbotschaft ✧",
+ messageIntro:"Wähle ein Thema, das dich gerade beschäftigt. Du erhältst einen Impuls mit Hoffnung, Tipps und konkreten Schritten.",
+ topicLabel:"Welches Thema liegt dir am Herzen?",moodLabel:"Wie fühlst du dich gerade?",
+ getMessage:"Meine Botschaft öffnen ✨",dailyHeading:"☀ Dein Engel des Tages",
+ dailyIntro:"Eine kleine Erinnerung für deinen heutigen Weg.",dailyOpen:"Meine Tagesbotschaft öffnen",
+ gamesHeading:"♧ Zeit für Engelspiele",gamesIntro:"Ein bisschen lachen, nachdenken und den Alltag für einen Moment leichter machen.",
+ truthHeading:"❖ Wahrheit oder Lüge?",truthIntro:"Lies die Aussage und entscheide: Ist sie wahr oder falsch?",
+ trueBtn:"Wahr",falseBtn:"Lüge",nextTruthBtn:"Nächste Aussage",restartTruthBtn:"Neu starten",
+ quizHeading:"✦ Das Engel-Quiz",quizIntro:"Wähle die Antwort, die am besten passt.",
+ nextQuizBtn:"Nächste Frage",restartQuizBtn:"Neu starten",
+ wheelHeading:"◎ Das Licht-Glücksrad",wheelIntro:"Drehe das Rad und erhalte einen kleinen Gedanken für deinen Tag.",
+ spinBtn:"Jetzt drehen ✨",aboutHeading:"Über ELIAS SPIRIT",
+ aboutText:"ELIAS SPIRIT ist ein Ort für Hoffnung, liebevolle Gedanken, kleine Pausen und neue Perspektiven. Die Engelbotschaften sollen dich ermutigen, deine Situation in Ruhe zu betrachten und selbst gute Entscheidungen zu treffen.",
+ disclaimer:"Hinweis: Die Botschaften sind spirituelle und unterhaltsame Impulse. Sie sind keine übernatürlichen Vorhersagen und ersetzen keine medizinische, psychologische, rechtliche oder finanzielle Beratung. Bei Gefahr oder wichtigen Entscheidungen hole dir bitte passende Unterstützung.",
+ footerText:"Möge heute ein kleiner Lichtblick deinen Weg begleiten. ✨",
+ topics:["Liebe und Partnerschaft","Familie","Freundschaft","Sorgen und Ängste","Selbstvertrauen","Arbeit und Beruf","Geld und Alltag","Gesundheit und Wohlbefinden","Neuanfang","Entscheidungen","Vergebung und Loslassen","Persönliche Entwicklung","Einsamkeit","Hoffnung und Geduld","Respekt und Grenzen","Vertrauen","Reisen und Veränderung","Konflikte","Dankbarkeit","Zukunft","Trauer und Abschied","Motivation","Kinder und Erziehung","Frieden und Ruhe","Mut","Glück und Lebensfreude"],
+ moods:["Hoffnungsvoll","Unsicher","Traurig","Besorgt","Wütend","Erschöpft","Mutig","Verwirrt","Dankbar","Einsam"],
+ welcomeTitle:"Willkommen in der Engelwelt",
+ welcomeText:"Ein Ort voller Hoffnung, liebevoller Gedanken und kleiner Lichtblicke.",
+ languagePrompt:"Bitte wähle deine Sprache:",
+ welcomeFoot:"Ein Engel öffnet dir das Fenster zu einem neuen Gedanken.",
+ topicsLabel:"Themen für deine Engelbotschaft",
+ truthCorrect:"Richtig! Gut aufgepasst.",
+ truthWrong:"Nicht ganz. Lies die Erklärung und lerne etwas Neues.",
+ next:"Weiter",finished:"Du hast alle Aussagen geschafft!",
+ quizCorrect:"Sehr gut! Das ist die beste Antwort.",
+ quizWrong:"Das ist nicht die passende Antwort. Versuche es weiter.",
+ score:"Dein Ergebnis",dailyTitle:"Dein Lichtblick für heute",
+ adviceTitle:"Ein liebevoller Rat",stepsTitle:"Deine nächsten Schritte",
+ cautionTitle:"Worauf du achten solltest",rememberTitle:"Das darfst du nicht vergessen",
+ close:"Schließen",riddleTitle:"Dein Engel-Rätsel",riddleAnswer:"Die Antwort lautet: "
+},
+ar:{
+ brand:"عالم الملائكة",heroTitle:"عالمك المليان أمل ونور",
+ heroText:"مرات القلب بيحتاج كلمة حلوة، نظرة جديدة، أو شوية شجاعة لحتى يعمل خطوة صغيرة.",
+ heroButton:"اكتشف رسالتك",dailyButton:"ملاك اليوم",
+ messageHeading:"✧ رسالتك من عالم الملائكة ✧",
+ messageIntro:"اختار الموضوع اللي شاغل بالك، وخد فكرة فيها أمل ونصيحة وخطوات عملية.",
+ topicLabel:"أي موضوع على بالك؟",moodLabel:"كيف حاسس هلّق؟",
+ getMessage:"افتح رسالتك ✨",dailyHeading:"☀ ملاك اليوم",
+ dailyIntro:"تذكرة صغيرة ترافقك بنهارك.",dailyOpen:"افتح رسالة اليوم",
+ gamesHeading:"♧ وقت ألعاب الملائكة",gamesIntro:"شوية ضحك وتفكير وراحة من ضغط النهار.",
+ truthHeading:"❖ حقيقة أو كذب؟",truthIntro:"اقرا الجملة وقرّر إذا صحيحة أو غلط.",
+ trueBtn:"حقيقة",falseBtn:"كذب",nextTruthBtn:"الجملة التالية",restartTruthBtn:"بلّش من جديد",
+ quizHeading:"✦ اختبار الملائكة",quizIntro:"اختار الجواب الأنسب.",
+ nextQuizBtn:"السؤال التالي",restartQuizBtn:"بلّش من جديد",
+ wheelHeading:"◎ عجلة النور",wheelIntro:"دوّر العجلة وخد فكرة حلوة لنهارك.",
+ spinBtn:"دوّر هلّق ✨",aboutHeading:"عن ELIAS SPIRIT",
+ aboutText:"ELIAS SPIRIT مساحة للأمل والكلام الطيب والأفكار الجديدة. رسائل الملائكة هدفها تشجّعك تفكّر بهدوء وتاخد قرارات مناسبة إلك.",
+ disclaimer:"ملاحظة: الرسائل أفكار روحية وترفيهية للتشجيع، مش تنبؤات أكيدة، وما بتستبدل استشارة طبيب أو مختص نفسي أو قانوني أو مالي. إذا في خطر أو قرار مهم، اطلب المساعدة المناسبة.",
+ footerText:"يا رب يرافقك اليوم ضو صغير ويفتحلك باب أمل. ✨",
+ topics:["الحب والعلاقة","العيلة","الرفقة","الهم والخوف","الثقة بالنفس","الشغل والمهنة","المصاري والحياة اليومية","الصحة والراحة","بداية جديدة","القرارات","المسامحة وترك الماضي","تطوير الذات","الوحدة","الأمل والصبر","الاحترام والحدود","الثقة","السفر والتغيير","الخلافات","الامتنان","المستقبل","الحزن والفراق","الحماس","الأولاد والتربية","السلام والهدوء","الشجاعة","الفرح والسعادة"],
+ moods:["عندي أمل","محتار","زعلان","قلقان","معصّب","تعبان","شجاع","مشوش","ممتن","حاسس بالوحدة"],
+ welcomeTitle:"أهلا وسهلا بعالم الملائكة",
+ welcomeText:"مكان مليان أمل وكلام طيب ولحظات نور.",
+ languagePrompt:"اختار لغتك:",
+ welcomeFoot:"ملاك بيفتحلك شباك لفكرة جديدة.",
+ topicsLabel:"مواضيع رسالتك",
+ truthCorrect:"صح! انتبهت منيح.",
+ truthWrong:"مش تمام. اقرا التوضيح وخد معلومة جديدة.",
+ next:"كمّل",finished:"خلصت كل العبارات!",
+ quizCorrect:"ممتاز! هيدا أحسن جواب.",
+ quizWrong:"مش هيدا الجواب الأنسب. جرّب مرة تانية.",
+ score:"نتيجتك",dailyTitle:"نور صغير لنهارك",
+ adviceTitle:"نصيحة من القلب",stepsTitle:"خطواتك الجاية",
+ cautionTitle:"شو لازم تنتبهله",rememberTitle:"ما تنسى هالشغلة",
+ close:"إغلاق",riddleTitle:"لغز الملاك",riddleAnswer:"الجواب هو: "
+}
+};
+
+const topicKeys=[
+"love","family","friendship","worry","confidence","work","money","wellbeing",
+"newstart","decisions","lettinggo","growth","loneliness","hope","boundaries",
+"trust","travel","conflict","gratitude","future","grief","motivation","children",
+"peace","courage","joy"
+];
+const topicIcons=["💗","🏡","🤝","🌧️","🦋","🌟","🪙","🌿","🌅","🧭","🍃","🌱","🕯️","☀️","🛡️","🪽","🌍","🕊️","🌻","🌠","🌷","🔥","🧸","☁️","🦁","🌈"];
+
+const content={
+de:[
+["Liebe","Du musst Liebe nicht erzwingen. Eine gute Verbindung darf wachsen, ohne dass du dich selbst verlierst.","Sprich ehrlich über deine Bedürfnisse. Achte darauf, ob Worte und Handlungen zusammenpassen. Lass Nähe zu, aber behalte deine eigenen Interessen und Freundschaften.","Nimm dir Zeit für ein ruhiges Gespräch. Sage konkret, was dir guttut und was dich verletzt. Beobachte danach, ob sich im Alltag etwas verändert.","Verwechsle starke Gefühle nicht mit Respektlosigkeit. Kontrolle, Drohungen, ständige Abwertung oder Angst sind keine Zeichen gesunder Liebe.","Du verdienst eine Beziehung, in der du dich sicher, gehört und respektiert fühlst."],
+["Familie","Familie kann Halt geben, aber auch schwierige Gefühle auslösen. Du darfst deine Familie lieben und trotzdem Grenzen brauchen.","Höre zu, ohne automatisch jede Verantwortung zu übernehmen. Sprich über Probleme möglichst konkret und ohne Beleidigungen.","Wähle einen ruhigen Moment. Beschreibe eine Situation, deine Gefühle und was du dir künftig wünschst. Vereinbart einen kleinen nächsten Schritt.","Du musst nicht jeden Streit allein lösen. Bei Gewalt oder Bedrohung geht Sicherheit vor Versöhnung.","Du darfst verbunden sein und trotzdem deinen eigenen Weg gehen."],
+["Freundschaft","Eine echte Freundschaft lässt Platz für Ehrlichkeit, Freude und unterschiedliche Meinungen.","Achte darauf, ob beide Seiten Interesse zeigen. Gute Freundschaft bedeutet nicht, immer verfügbar sein zu müssen.","Melde dich bei einem Menschen, den du vermisst. Schlage ein konkretes Treffen vor und frage auch, wie es der anderen Person geht.","Vorsicht bei Menschen, die dich regelmäßig ausnutzen, bloßstellen oder deine Grenzen missachten.","Du musst nicht viele Freunde haben. Verlässlichkeit ist wichtiger als eine große Zahl."],
+["Sorgen und Ängste","Wenn deine Gedanken laut werden, darfst du langsamer machen. Nicht jedes befürchtete Ereignis wird eintreten.","Trenne das, was du weißt, von dem, was du vermutest. Schreibe Sorgen auf und suche für jede eine kleine machbare Handlung.","Atme langsam aus. Notiere eine Sache, die du heute beeinflussen kannst, und eine Sache, die du vorerst loslassen musst.","Triff wichtige Entscheidungen nicht nur aus Panik. Wenn Angst deinen Alltag stark beeinträchtigt, suche Unterstützung bei einer vertrauten Person oder Fachkraft.","Mut bedeutet nicht, keine Angst zu haben. Mut bedeutet, dir Hilfe zu erlauben und einen sicheren Schritt zu wählen."],
+["Selbstvertrauen","Du musst nicht perfekt sein, um wertvoll zu sein. Dein Wert hängt nicht davon ab, allen zu gefallen.","Sprich innerlich so mit dir, wie du mit einem guten Freund sprechen würdest. Erkenne auch kleine Fortschritte an.","Schreibe drei Dinge auf, die du schon bewältigt hast. Wähle eine kleine Aufgabe und erledige sie in deinem Tempo.","Vergleiche nicht dein ganzes Leben mit dem sichtbaren Ausschnitt anderer Menschen.","Du darfst lernen, wachsen und Fehler machen, ohne deinen Wert zu verlieren."],
+["Arbeit und Beruf","Deine Arbeit ist ein Teil deines Lebens, aber sie ist nicht dein ganzer Wert als Mensch.","Kläre Prioritäten, frage nach Erwartungen und halte wichtige Absprachen schriftlich fest.","Wähle eine Aufgabe für heute. Teile sie in kleine Schritte und plane eine echte Pause ein.","Achte auf dauerhafte Überlastung, unklare Versprechen und respektloses Verhalten. Hole dir bei Problemen sachkundige Unterstützung.","Du darfst ambitioniert sein und trotzdem auf deine Gesundheit achten."],
+["Geld und Alltag","Ruhe entsteht oft nicht durch einen großen Sprung, sondern durch einen klaren Überblick.","Prüfe regelmäßige Ausgaben, unterscheide Wünsche von notwendigen Kosten und vermeide Entscheidungen unter Druck.","Schreibe Einnahmen, feste Kosten und offene Rechnungen auf. Setze ein kleines realistisches Wochenziel.","Sei vorsichtig bei schnellen Gewinnversprechen, Druck zum Überweisen oder Angeboten, die du nicht verstehst. Investiere nichts nur aus Angst, etwas zu verpassen.","Ein kleiner klarer Schritt ist besser als ein riskantes Versprechen."],
+["Gesundheit und Wohlbefinden","Dein Körper verdient Aufmerksamkeit und Freundlichkeit. Du musst nicht warten, bis du völlig erschöpft bist.","Achte auf Schlaf, regelmäßige Mahlzeiten, Bewegung und Erholung. Nimm Beschwerden ernst, statt sie wegzuschieben.","Wähle heute eine kleine wohltuende Handlung: frische Luft, Wasser trinken, eine Pause oder ein Gespräch.","Spirituelle Botschaften können keine Diagnose oder Behandlung ersetzen. Bei Beschwerden wende dich an medizinisches Fachpersonal; bei akuten Notfällen an den Rettungsdienst.","Für dich zu sorgen ist keine Schwäche, sondern Verantwortung."],
+["Neuanfang","Ein neuer Anfang muss nicht laut sein. Manchmal beginnt er mit einer einzigen ehrlichen Entscheidung.","Überlege, was du mitnehmen möchtest und was nicht mehr zu deinem Leben passt.","Räume eine kleine Ecke auf, schreibe ein Ziel auf und vereinbare den ersten machbaren Schritt mit dir selbst.","Versuche nicht, alles gleichzeitig zu verändern. Prüfe wichtige Folgen und hole dir Rat, wenn viel auf dem Spiel steht.","Du darfst neu beginnen, auch wenn du noch nicht alle Antworten kennst."],
+["Entscheidungen","Du musst nicht jede Antwort sofort kennen. Gute Entscheidungen brauchen manchmal Abstand und Informationen.","Prüfe Fakten, Möglichkeiten, Risiken und deine eigenen Werte. Frage dich, was du einer vertrauten Person raten würdest.","Schreibe zwei bis drei Optionen auf. Notiere Vorteile, Nachteile und welche Information dir noch fehlt.","Lass dich nicht durch Drohungen, künstliche Fristen oder Schuldgefühle zu einer Entscheidung drängen.","Eine überlegte Entscheidung ist wertvoller als eine schnelle Entscheidung aus Druck."],
+["Vergebung und Loslassen","Loslassen bedeutet nicht, dass etwas richtig war. Es bedeutet, dass du deiner Zukunft wieder Raum gibst.","Erlaube dir Gefühle, ohne dich von ihnen zu einer unüberlegten Handlung treiben zu lassen.","Schreibe auf, was dich noch beschäftigt. Entscheide, ob ein Gespräch, Abstand oder Unterstützung sinnvoll wäre.","Du musst niemandem verzeihen oder Kontakt halten, wenn das deine Sicherheit gefährdet.","Du darfst Frieden suchen, ohne das Erlebte schönzureden."],
+["Persönliche Entwicklung","Wachstum entsteht oft durch kleine Wiederholungen und nicht durch einen einzigen perfekten Tag.","Sei neugierig auf deine Gewohnheiten. Frage dich, welche davon dich stärken und welche dich erschöpfen.","Wähle eine Gewohnheit für die nächsten sieben Tage. Beginne so klein, dass du sie wirklich umsetzen kannst.","Überfordere dich nicht mit unrealistischen Versprechen. Rückschritte gehören zum Lernen.","Du musst nicht heute alles können. Du darfst Schritt für Schritt wachsen."],
+["Einsamkeit","Einsamkeit kann schwer sein. Sie bedeutet nicht, dass du unwichtig bist oder immer allein bleiben wirst.","Suche Kontakt in kleinen, sicheren Schritten. Eine kurze Nachricht kann ein Anfang sein.","Schreibe einer vertrauten Person. Überlege auch, ob ein Verein, Kurs oder gemeinsames Hobby dir neue Kontakte ermöglichen könnte.","Öffne dich nicht aus Verzweiflung Menschen, die dich unter Druck setzen oder ausnutzen.","Du verdienst echte Verbindung und darfst Unterstützung suchen."],
+["Hoffnung und Geduld","Auch wenn du noch kein Ergebnis siehst, kann ein kleiner Schritt Bedeutung haben.","Richte den Blick auf das, was heute möglich ist. Geduld heißt nicht, alles passiv hinzunehmen.","Wähle eine Sache, die du beeinflussen kannst. Mache sie heute ein wenig leichter oder übersichtlicher.","Warte nicht unbegrenzt auf leere Versprechen. Hoffnung darf mit klaren Grenzen verbunden sein.","Du darfst hoffen und gleichzeitig vernünftig handeln."],
+["Respekt und Grenzen","Deine Grenzen sind keine Strafe für andere. Sie zeigen, wie du behandelt werden möchtest.","Sprich klar, ruhig und konkret. Du musst dich nicht endlos rechtfertigen.","Übe einen Satz wie: Das möchte ich nicht. Oder: Ich brauche Zeit, bevor ich antworte.","Wer deine Grenzen wiederholt missachtet, zeigt dir wichtige Informationen über die Beziehung.","Ein Nein kann ein Ja zu deiner eigenen Sicherheit und Ruhe sein."],
+["Vertrauen","Vertrauen wächst durch verlässliches Verhalten und braucht Zeit.","Achte auf Beständigkeit, Ehrlichkeit und die Bereitschaft, Fehler einzugestehen.","Gib Vertrauen in kleinen Schritten. Sprich offen darüber, was du brauchst, um dich sicher zu fühlen.","Ignoriere keine deutlichen Warnzeichen, nur weil du dir eine bestimmte Geschichte wünschst.","Du darfst offen bleiben und trotzdem aufmerksam sein."],
+["Reisen und Veränderung","Veränderung kann aufregend und unsicher zugleich sein. Du darfst dich vorbereiten.","Sammle Informationen, prüfe praktische Bedingungen und lass Raum für Pausen und Anpassungen.","Erstelle eine Liste mit den drei wichtigsten Vorbereitungen. Kläre Budget, Termine und notwendige Unterlagen.","Verlasse dich bei wichtigen Reisen nicht nur auf spontane Zusagen. Prüfe Dokumente, Sicherheit und Kosten.","Du kannst neugierig sein und trotzdem gut planen."],
+["Konflikte","Ein Konflikt muss nicht bedeuten, dass alles verloren ist. Entscheidend ist, wie Menschen miteinander umgehen.","Bleibe bei konkreten Situationen. Höre zu, ohne Beleidigungen oder Drohungen zu akzeptieren.","Warte, bis alle etwas ruhiger sind. Formuliere ein Ziel für das Gespräch und sprich in Ich-Sätzen.","Bei Gewalt, Einschüchterung oder Bedrohung ist Abstand und Hilfe wichtiger als ein klärendes Gespräch.","Du darfst Frieden wollen, ohne dich schlecht behandeln zu lassen."],
+["Dankbarkeit","Dankbarkeit bedeutet nicht, Schwierigkeiten zu leugnen. Sie hilft dir, auch kleine gute Dinge wahrzunehmen.","Achte auf kleine Momente: eine freundliche Nachricht, eine Pause, ein gelungenes Gespräch.","Notiere heute drei Dinge, die angenehm oder hilfreich waren. Eine davon darf ganz klein sein.","Nutze Dankbarkeit nicht, um Schmerz zu verdrängen oder dir einzureden, du dürftest nicht traurig sein.","Schwierige Gefühle und Dankbarkeit können nebeneinander bestehen."],
+["Zukunft","Die Zukunft ist nicht vollständig planbar. Doch du kannst heute Grundlagen für morgen schaffen.","Setze Prioritäten, informiere dich und bleibe offen für neue Erkenntnisse.","Wähle ein Ziel für den nächsten Monat. Formuliere einen ersten Schritt, den du innerhalb von 24 Stunden machen kannst.","Vermeide Versprechen, die absolute Sicherheit über die Zukunft behaupten. Prüfe Informationen und Risiken.","Du musst nicht den ganzen Weg sehen, um den nächsten Schritt zu wählen."],
+["Trauer und Abschied","Trauer hat keinen festen Zeitplan. Du darfst vermissen, weinen, schweigen und dich an schöne Momente erinnern.","Gib deinen Gefühlen Raum. Suche Menschen, bei denen du nicht so tun musst, als wäre alles in Ordnung.","Wähle eine kleine Form des Erinnerns: ein Foto, ein Brief, ein Spaziergang oder ein Gespräch.","Setze dich nicht unter Druck, schnell wieder funktionieren zu müssen. Wenn du dich überwältigt fühlst, hole dir Unterstützung.","Deine Gefühle verdienen Zeit und Mitgefühl."],
+["Motivation","Du brauchst nicht immer große Energie. Ein Anfang kann klein und trotzdem wertvoll sein.","Reduziere eine Aufgabe auf den kleinstmöglichen ersten Schritt. Belohne dich für Fortschritt.","Stelle einen Timer auf zehn Minuten und beginne. Danach darfst du neu entscheiden, ob du weitermachst.","Verwechsle Erschöpfung nicht mit Faulheit. Manchmal brauchst du zuerst Ruhe und Unterstützung.","Kleine Schritte zählen, auch wenn sie niemand sieht."],
+["Kinder und Erziehung","Kinder brauchen Orientierung, Zuwendung und sichere Grenzen. Perfektion ist nicht nötig.","Höre aufmerksam zu, erkläre Regeln altersgerecht und bleibe möglichst verlässlich.","Nimm dir heute zehn Minuten ungeteilte Aufmerksamkeit für ein Kind. Frage, was es beschäftigt.","Vermeide Beschämung und Gewalt. Bei Erziehungsfragen oder Belastungen kann fachliche Beratung helfen.","Eine sichere Beziehung wächst durch viele kleine Momente des Zuhörens."],
+["Frieden und Ruhe","Du darfst eine Pause machen, auch wenn noch nicht alles erledigt ist.","Reduziere Reize, atme langsam und gib deinem Körper Zeit, herunterzufahren.","Lege das Handy für fünf Minuten weg. Atme sanft aus und benenne drei Dinge, die du gerade sehen kannst.","Nutze Ruhe nicht, um wichtige Probleme dauerhaft zu verdrängen. Kehre mit neuer Kraft zu ihnen zurück.","Eine Pause ist kein Aufgeben."],
+["Mut","Mut kann bedeuten, Hilfe zu bitten, eine Grenze zu setzen oder einen kleinen Anfang zu wagen.","Unterscheide zwischen einer sinnvollen Herausforderung und einem unnötigen Risiko.","Überlege, was dein sicherster nächster Schritt wäre. Bitte eine vertraute Person um Unterstützung, wenn du sie brauchst.","Lass dich nicht zu gefährlichen Handlungen drängen, um anderen etwas zu beweisen.","Du musst niemandem etwas beweisen, um mutig zu sein."],
+["Glück und Lebensfreude","Freude darf auch in kleinen Momenten auftauchen. Du musst nicht erst alle Probleme gelöst haben.","Plane bewusst etwas, das dir guttut, und teile schöne Momente mit Menschen, denen du vertraust.","Höre ein Lied, gehe kurz nach draußen oder mache etwas Kreatives. Nimm wahr, was dir ein Lächeln schenkt.","Vergleiche dein Glück nicht mit Bildern aus dem Leben anderer. Ein schöner Moment muss nicht perfekt aussehen.","Du darfst Freude erleben, auch wenn nicht alles leicht ist."]
+],
+ar:[
+["الحب","ما لازم تجبر الحب يجي. العلاقة الحلوة بتكبر مع الوقت، ومن دون ما تخسر حالك فيها.","احكي بصراحة عن احتياجاتك. انتبه إذا الأفعال بتشبه الكلام، وخلي عندك حياتك واهتماماتك كمان.","اختار وقت هادي للحكي. قول شو بيريّحك وشو بيزعجك، وشوف إذا في تغيير بالأفعال بعد الحديث.","انتبه: الغيرة مش مبرر للتحكم، والتهديد والإهانة والخوف مش علامات حب صحي.","إنت بتستاهل علاقة فيها أمان واحترام وسماع متبادل."],
+["العيلة","العيلة ممكن تكون سند، وممكن كمان يصير فيها تعب وخلافات. فيك تحب أهلك وتحط حدود بنفس الوقت.","اسمع للآخرين، بس مش ضروري تشيل كل المسؤولية لحالك. احكي عن المشكلة بهدوء ومن دون تجريح.","اختار لحظة مناسبة، اشرح شو صار وكيف حسّيت، واطلب خطوة صغيرة واضحة للمستقبل.","مش لازم تحل كل خلاف لحالك. إذا في عنف أو تهديد، سلامتك أهم من المصالحة.","فيك تحافظ على المحبة وتبني طريقك الخاص."],
+["الرفقة","الصداقة الحقيقية فيها صدق وفرح واحترام، وبتترك مجال لكل شخص يكون على طبيعته.","شوف إذا الاهتمام متبادل. الصداقة مش معناها تكون موجود كل الوقت وعلى حساب راحتك.","ابعت رسالة لشخص مشتاقله، واقترح موعد واضح واسأله كيف أحواله.","انتبه من شخص بيستغلك أو بيهينك أو ما بيحترم حدودك بشكل متكرر.","مش المهم يكون عندك رفقات كتار؛ المهم يكون في ناس أوفياء."],
+["الهم والخوف","لما الأفكار تصير كتيرة، فيك تهدي شوي. مش كل شي بتخاف منه رح يصير.","فرّق بين الشي اللي بتعرفه والشي اللي عم تتوقعه. اكتب مخاوفك وشوف شو فيك تعمل اليوم.","خد نفس بهدوء وطلّع الزفير شوي شوي. اكتب شغلة فيك تتحكم فيها وشغلة لازم تعطيها وقت.","ما تاخد قرار كبير بس بسبب الخوف. إذا القلق عم يأثر على حياتك، احكي مع شخص بتثق فيه أو مختص.","الشجاعة مش إنك ما تخاف؛ الشجاعة إنك تطلب دعم وتختار خطوة آمنة."],
+["الثقة بالنفس","مش لازم تكون كامل حتى تكون إلك قيمة. قيمتك مش مرتبطة برضا كل الناس عنك.","احكي مع حالك بلطف متل ما بتحكي مع صديق بتحبه. لاحظ حتى التقدم الصغير.","اكتب تلات شغلات قدرت تتخطاها. اختار مهمة صغيرة وخلصها على مهلك.","ما تقارن حياتك كلها بالجزء اللي الناس بتفرجيه عن حياتها.","فيك تتعلم وتغلط وتتطور، وقيمتك بتضل موجودة."],
+["الشغل","الشغل جزء من حياتك، بس مش هو كل قيمتك كإنسان.","رتّب أولوياتك، اسأل عن المطلوب بوضوح، وخلي الاتفاقات المهمة مكتوبة.","اختار مهمة وحدة لليوم، قسمها لخطوات صغيرة وخد استراحة حقيقية.","انتبه من الضغط المستمر والوعود الغامضة وقلة الاحترام. اطلب نصيحة مختصة إذا لزم.","فيك تطمح وتنجح، وبنفس الوقت تهتم بصحتك."],
+["المصاري","الراحة المالية غالباً بتبلش من ترتيب الأمور، مش من وعد بربح سريع.","راجع مصاريفك، فرّق بين الضروري والكمالي، وما تقرر تحت الضغط.","اكتب دخلك ومصاريفك والفواتير. حط هدف صغير وواقعي لهالأسبوع.","انتبه من وعود الربح السريع ومن حدا بيضغط عليك لتحويل مصاري. ما تحط مصرياتك بشي مش فاهمه.","خطوة صغيرة ومدروسة أحسن من وعد كبير ومخاطرة."],
+["الصحة","جسمك بيستاهل اهتمام وراحة. مش لازم تستنى لحتى تنهك بالكامل.","انتبه للنوم والأكل والحركة والراحة. ما تتجاهل الأعراض اللي عم تزعجك.","اختار شغلة مفيدة اليوم: مي، هوا نضيف، استراحة أو حديث مع شخص قريب.","الرسائل الروحية ما بتشخّص وما بتعالج. إذا عندك أعراض، راجع مختص صحي، وبالحالات الطارئة اطلب الإسعاف.","الاهتمام بحالك مسؤولية ومحبة، مش ضعف."],
+["بداية جديدة","البداية الجديدة مش ضروري تكون كبيرة. مرات بتبلش بقرار صادق وصغير.","فكر شو بدك تحتفظ فيه بحياتك وشو صار لازم تتركه وراك.","رتّب زاوية صغيرة، اكتب هدف، وحدد أول خطوة فيك تعملها.","ما تغيّر كل شي مرة وحدة. راجع النتائج واطلب رأي إذا الموضوع مهم.","فيك تبلش من جديد حتى لو بعدك مش شايف كل الطريق."],
+["القرارات","مش لازم تعرف كل الأجوبة فوراً. القرار الجيد أحياناً بده وقت ومعلومات.","راجع الحقائق والخيارات والمخاطر والقيم اللي بتهمك.","اكتب خيارين أو تلاتة، وحط حسنات وسيئات كل واحد، وشوف شو المعلومات الناقصة.","ما تخلي التهديد أو الاستعجال المصطنع أو تأنيب الضمير يجبرك تقرر.","القرار المدروس أحسن من قرار سريع تحت الضغط."],
+["ترك الماضي","ترك الماضي مش معناه إن اللي صار كان صح. معناه إنك عم تعطي مستقبلك مساحة.","اسمح لحالك تحس، بس ما تخلي الوجع يدفعك لتصرف مستعجل.","اكتب شو بعده شاغل بالك، وفكر إذا الأنسب حوار أو مسافة أو مساعدة.","مش مجبور تسامح أو ترجع تتواصل إذا هالشي بيهدد سلامتك.","فيك تدور على السلام من دون ما تبرر الأذى."],
+["تطوير الذات","التطور بيجي من خطوات صغيرة بتتكرر، مش من يوم مثالي واحد.","راقب عاداتك. اسأل حالك أي عادة بتقوّيك وأي عادة بتتعبك.","اختار عادة وحدة للأسبوع الجايي، وبلّش بشي صغير فيك تلتزم فيه.","ما تحط وعود أكبر من طاقتك. التراجع أحياناً جزء من التعلم.","مش لازم تعرف تعمل كل شي اليوم. خليك تتقدم خطوة خطوة."],
+["الوحدة","الوحدة شعور صعب، بس ما بتعني إنك بلا قيمة أو إنك رح تضل لحالك.","جرّب تتواصل بخطوات صغيرة وآمنة. حتى رسالة قصيرة ممكن تكون بداية.","ابعت لشخص بتثق فيه. وفكر بنشاط أو دورة ممكن تعرفك على ناس جدد.","ما تفتح قلبك لشخص بيضغط عليك أو بيستغلك بس لأنك خايف من الوحدة.","إنت بتستاهل علاقة صادقة، وفيك تطلب الدعم."],
+["الأمل والصبر","حتى لو النتيجة بعدها مش واضحة، الخطوة الصغيرة إلها قيمة.","ركز على الشي اللي فيك تعمله اليوم. الصبر مش معناه تسكت عن حقوقك.","اختار شغلة فيك تأثر فيها اليوم وخليها أسهل شوي.","ما تنتظر وعود فارغة للأبد. خلي الأمل ماشي مع حدود واضحة.","فيك تضل متفائل وتتصرف بعقل بنفس الوقت."],
+["الاحترام والحدود","حدودك مش عقاب لحدا. هي طريقة لتوضح كيف بتحب الناس تتعامل معك.","احكي بهدوء ووضوح. مش مجبور تبرر حالك طول الوقت.","تدرّب تقول: هالشي ما بناسبني. أو: بدي وقت قبل ما جاوب.","الشخص اللي بيتجاهل حدودك بشكل متكرر عم يعطيك إشارة مهمة عن العلاقة.","كلمة لا ممكن تكون نعم لراحتك وسلامتك."],
+["الثقة","الثقة بتكبر من التصرفات الثابتة، وبدها وقت.","راقب الصدق والاستمرارية والقدرة على الاعتراف بالغلط.","اعطي الثقة شوي شوي، واحكي شو بتحتاج حتى تحس بالأمان.","ما تتجاهل إشارات الخطر بس لأنك بتتمنى قصة معينة تصير.","خليك منفتح، بس خليك منتبه كمان."],
+["السفر والتغيير","التغيير ممكن يكون حلو ومخيف بنفس الوقت. التحضير بيساعدك.","اجمع معلومات، راجع التفاصيل العملية، وخلي مجال للراحة والتعديل.","اكتب أهم تلات تحضيرات، وراجع الميزانية والمواعيد والأوراق اللازمة.","ما تعتمد بس على وعود شفهية بالسفر. تأكد من الأوراق والتكاليف والسلامة.","خليك فضولي، وخطط منيح."],
+["الخلافات","الخلاف مش بالضرورة يعني إن كل شي انتهى. المهم كيف الناس بتتعامل مع بعضها.","احكي عن الموقف المحدد، واسمع، بس ما تقبل الإهانة أو التهديد.","استنى لحتى تهدوا، وحدد شو بدك توصل بالحوار، واحكي عن شعورك بوضوح.","إذا في عنف أو تخويف، الابتعاد وطلب المساعدة أهم من النقاش.","فيك تحب السلام من دون ما تقبل المعاملة السيئة."],
+["الامتنان","الامتنان مش إنك تنكر الصعوبات. هو إنك تنتبه كمان للأشياء الحلوة الصغيرة.","لاحظ رسالة لطيفة، استراحة، حديث منيح أو لحظة راحة.","اكتب تلات شغلات كانت منيحة اليوم، حتى لو كانت بسيطة كتير.","ما تستخدم الامتنان حتى تخبّي وجعك أو تمنع حالك من الزعل.","ممكن تكون زعلان وممتن بنفس الوقت."],
+["المستقبل","المستقبل مش مضمون بالكامل، بس فيك تجهزله من اليوم.","رتّب أولوياتك، اسأل وتعلم، وخليك جاهز تعدل خطتك لما تعرف معلومات جديدة.","اختار هدف للشهر الجايي وحدد خطوة فيك تعملها خلال يوم واحد.","انتبه من أي حدا بيوعدك إنه بيعرف المستقبل بشكل أكيد. راجع الحقائق والمخاطر.","مش لازم تشوف الطريق كله حتى تختار الخطوة الجاية."],
+["الحزن والفراق","الحزن ما إله وقت محدد. فيك تشتاق وتبكي وتسكت وتتذكر اللحظات الحلوة.","اعطي مشاعرك مساحة، وقرب من ناس ما بيطلبوا منك تتظاهر إنك بخير.","اختار طريقة بسيطة للتذكر: صورة، رسالة، مشوار أو حديث مع شخص قريب.","ما تضغط على حالك ترجع طبيعي بسرعة. اطلب دعم إذا الحمل صار أكبر من طاقتك.","مشاعرك بتستاهل وقت وحنان."],
+["الحماس","مش ضروري تكون عندك طاقة كبيرة كل الوقت. البداية ممكن تكون صغيرة ومهمة.","قسم المهمة لأصغر خطوة ممكنة، وقدّر حالك على التقدم.","حط مؤقت لعشر دقايق وبلّش. بعدين قرر إذا بدك تكمل.","ما تخلط بين التعب والكسل. مرات جسمك بده راحة ومساعدة.","الخطوات الصغيرة إلها قيمة حتى لو ما حدا شافها."],
+["الأولاد والتربية","الأولاد بحاجة لحنان وتوجيه وحدود آمنة. مش مطلوب تكون الأهل المثاليين.","اسمع منيح، اشرح القواعد حسب العمر، وحاول تكون ثابت وعادل.","خصص عشر دقايق من دون تلفون لطفل، واسأله شو شاغل باله.","ابتعد عن الإهانة والعنف. إذا التربية صارت مرهقة، استشارة مختص ممكن تساعد.","العلاقة الآمنة بتكبر من لحظات صغيرة فيها اهتمام."],
+["السلام والهدوء","مسموح تاخد استراحة حتى لو بعد في شغلات ما خلصت.","خفف الضجة، تنفس بهدوء، واعطي جسمك وقت يرتاح.","حط التلفون عجنب خمس دقايق، وسمّي تلات شغلات شايفها حواليك.","ما تخلي الهدوء وسيلة لتهرب من مشكلة مهمة للأبد. ارجعلها لما ترتاح.","الاستراحة مش استسلام."],
+["الشجاعة","الشجاعة ممكن تكون إنك تطلب مساعدة أو تحط حد أو تبلش خطوة صغيرة.","فرّق بين تحدي مفيد ومخاطرة ما إلها داعي.","فكر شو أأمن خطوة جاية، واطلب دعم من شخص بتثق فيه إذا احتجت.","ما تخلي حدا يدفعك تعمل شي خطر حتى تثبت إنك شجاع.","مش مجبور تثبت شي لحدا حتى تكون شجاع."],
+["الفرح","الفرح ممكن يجي بلحظة صغيرة، حتى لو بعد في مشاكل بحياتك.","خطط لشغلة بتريحك وشارك اللحظات الحلوة مع ناس بتحبهم.","اسمع أغنية، اطلع شوي عالهوا أو اعمل شي بتحبه.","ما تقارن فرحتك بصور حياة الناس. اللحظة الحلوة مش لازم تكون مثالية.","مسموح تفرح حتى لو مش كل شي بحياتك سهل."]
+]
+};
+
+const variants={
+de:[
+"Vielleicht ist heute der richtige Moment, dir selbst ein wenig mehr Aufmerksamkeit zu schenken.",
+"Du musst nicht alles auf einmal lösen. Ein ehrlicher Anfang reicht für heute.",
+"Erlaube dir, deine Bedürfnisse ernst zu nehmen und freundlich mit dir umzugehen.",
+"Manchmal wird der nächste Schritt sichtbar, wenn du kurz innehältst und genauer hinsiehst.",
+"Du darfst Unterstützung annehmen. Niemand muss jede Herausforderung allein bewältigen.",
+"Bleibe offen für neue Möglichkeiten, aber prüfe in Ruhe, was wirklich zu dir passt.",
+"Ein ruhiges Gespräch kann mehr verändern als viele unausgesprochene Erwartungen.",
+"Dein Tempo darf anders sein als das der Menschen um dich herum.",
+"Du kannst aus Erfahrungen lernen, ohne dich für alles verantwortlich zu machen.",
+"Ein kleiner Schritt mit Klarheit ist heute genug."
+],
+ar:[
+"يمكن اليوم الوقت المناسب تعطي حالك اهتمام أكتر.",
+"مش لازم تحل كل شي مرة وحدة. بداية صادقة بتكفي لليوم.",
+"اسمح لحالك تاخد احتياجاتك بجدية وتعامل حالك بلطف.",
+"مرات الخطوة الجاية بتبين لما توقف شوي وتتطلع على الأمور بهدوء.",
+"فيك تقبل المساعدة. مش لازم تواجه كل شي لحالك.",
+"خليك منفتح على فرص جديدة، بس تأكد إنها مناسبة إلك.",
+"حديث هادي ممكن يغير أكتر من توقعات ما انحكت.",
+"مش ضروري تمشي بنفس سرعة الناس اللي حواليك.",
+"فيك تتعلم من التجارب من دون ما تحمل حالك مسؤولية كل شي.",
+"خطوة صغيرة وواضحة بتكفي لليوم."
+]
+};
+
+let lang="de",truthIndex=0,truthScore=0,truthAnswered=false,quizIndex=0,quizScore=0,quizAnswered=false;
+const $=id=>document.getElementById(id);
+function t(key){return translations[lang][key]||translations.de[key]||key}
+function enterSite(language){
+ lang=language;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ applyLanguage();
+ $("welcome").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function applyLanguage(){
+ const tr=translations[lang];
+ $("brandSub").textContent=tr.brand;
+ const ids=["heroTitle","heroText","heroButton","dailyButton","messageHeading","messageIntro","topicLabel","moodLabel","getMessage","dailyHeading","dailyIntro","dailyOpen","gamesHeading","gamesIntro","truthHeading","truthIntro","trueBtn","falseBtn","nextTruthBtn","restartTruthBtn","quizHeading","quizIntro","nextQuizBtn","restartQuizBtn","wheelHeading","wheelIntro","spinBtn","aboutHeading","aboutText","disclaimer","footerText"];
+ ids.forEach(id=>{if($(id))$(id).textContent=tr[id]});
+ $("welcomeTitle").textContent=tr.welcomeTitle;
+ $("welcomeText").textContent=tr.welcomeText;
+ $("languagePrompt").textContent=tr.languagePrompt;
+ $("welcomeFoot").textContent=tr.welcomeFoot;
+ const navButtons=$("nav").querySelectorAll("button");
+ navButtons.forEach(b=>b.textContent=b.dataset[lang]);
+ $("topicSelect").innerHTML=tr.topics.map((v,i)=>`<option value="${i}">${v}</option>`).join("");
+ $("moodSelect").innerHTML=tr.moods.map((v,i)=>`<option value="${i}">${v}</option>`).join("");
+ renderTopicCards();
+ resetTruth();resetQuiz();
+}
+function toggleMenu(){$("nav").classList.toggle("show")}
+function go(id){$(id).scrollIntoView({behavior:"smooth"});$("nav").classList.remove("show")}
+function renderTopicCards(){
+ const topics=translations[lang].topics;
+ $("topicCards").innerHTML=topics.map((name,i)=>`
+ <button class="card topic" onclick="selectTopic(${i})">
+ <span>${topicIcons[i]}</span><strong>${name}</strong>
+ <small>${lang==="de"?"Eine Botschaft entdecken":"اكتشف رسالة"}</small></button>`).join("");
+}
+function selectTopic(i){$("topicSelect").value=i;go("messages");makeMessage()}
+function makeMessage(){
+ const i=Number($("topicSelect").value),mood=Number($("moodSelect").value);
+ const data=content[lang][i],v=variants[lang];
+ const extra=v[(Math.floor(Math.random()*v.length))];
+ const intro=lang==="de"?"Eine Botschaft für dich":"رسالة إلك";
+ const html=`
+ <div class="center"><span class="tag">${translations[lang].topics[i]}</span></div>
+ <h3 class="message-title">👼 ${intro}</h3>
+ <p class="message-text">${data[1]}</p>
+ <h3>${t("adviceTitle")}</h3><p class="message-text">${data[2]}</p>
+ <h3>${t("stepsTitle")}</h3><p class="message-text">${data[3]}</p>
+ <h3>${t("cautionTitle")}</h3><p class="message-text">${data[4]}</p>
+ <h3>${t("rememberTitle")}</h3><p class="message-text">${data[5]}</p>
+ <p class="message-text" style="color:var(--gold);text-align:center">✧ ${extra} ✧</p>
+ <p class="subtitle center">${lang==="de"?"Dein Gefühl ist wichtig – prüfe, was zu deiner Situation passt.":"إحساسك مهم، وفكر شو الأنسب لوضعك."}</p>`;
+ $("messageResult").innerHTML=html;
+ $("messageResult").classList.remove("hidden");
+}
+function dailyMessage(){
+ const i=new Date().getDate()%content[lang].length;
+ const data=content[lang][i];
+ $("dailyResult").innerHTML=`
+ <h3 class="message-title">👼 ${t("dailyTitle")}</h3>
+ <p class="message-text">${data[1]}</p>
+ <h3>${t("adviceTitle")}</h3><p class="message-text">${data[2]}</p>
+ <h3>${t("stepsTitle")}</h3><p class="message-text">${data[3]}</p>
+ <h3>${t("cautionTitle")}</h3><p class="message-text">${data[4]}</p>
+ <h3>${t("rememberTitle")}</h3><p class="message-text">${data[5]}</p>`;
+ $("dailyResult").classList.remove("hidden");
+}
+const truthQuestions={
+de:[
+["Engelbotschaften können eine hilfreiche Erinnerung sein, ersetzen aber keine medizinische Diagnose.",true,"Spirituelle Impulse ersetzen keine medizinische Untersuchung."],
+["Wer dich liebt, darf dich kontrollieren und bedrohen.",false,"Liebe braucht Respekt und Sicherheit. Kontrolle und Drohungen sind Warnzeichen."],
+["Es ist in Ordnung, bei Sorgen um Hilfe zu bitten.",true,"Hilfe anzunehmen ist ein sinnvoller und mutiger Schritt."],
+["Ein schnelles Gewinnversprechen ist immer sicher.",false,"Sei vorsichtig bei Druck, unrealistischen Renditen und unklaren Angeboten."],
+["Ein Nein kann eine gesunde Grenze sein.",true,"Grenzen helfen, die eigenen Bedürfnisse und die Sicherheit zu schützen."],
+["Man muss immer sofort verzeihen.",false,"Vergebung ist persönlich. Niemand muss Kontakt halten, wenn es unsicher ist."],
+["Kleine Schritte können langfristig etwas verändern.",true,"Regelmäßige kleine Schritte können Gewohnheiten und Alltag verbessern."],
+["Angst bedeutet, dass etwas Schlimmes sicher passieren wird.",false,"Angst ist ein Gefühl, keine sichere Vorhersage."]
+],
+ar:[
+["رسائل التشجيع الروحية ما بتستبدل تشخيص الطبيب.",true,"صحيح، الرسائل الروحية ما بتستبدل الفحص الطبي."],
+["الشخص اللي بيحبك مسموح يتحكم فيك ويهددك.",false,"الحب بده احترام وأمان، والتحكم والتهديد إشارات خطر."],
+["مسموح تطلب مساعدة لما تكون قلقان.",true,"طلب المساعدة خطوة شجاعة ومفيدة."],
+["كل وعد بربح سريع مضمون وآمن.",false,"انتبه من الضغط والوعود غير الواقعية والعروض الغامضة."],
+["كلمة لا ممكن تكون حد صحي.",true,"الحدود بتحمي احتياجاتك وسلامتك."],
+["لازم تسامح فوراً بكل الظروف.",false,"المسامحة قرار شخصي، ومش لازم تحافظ على تواصل إذا في خطر."],
+["الخطوات الصغيرة ممكن تعمل فرق مع الوقت.",true,"الخطوات الصغيرة المتكررة بتساعد على تغيير العادات."],
+["الخوف يعني أكيد رح يصير شي سيئ.",false,"الخوف شعور، مش تنبؤ أكيد."]
+]};
+function resetTruth(){truthIndex=0;truthScore=0;truthAnswered=false;showTruth()}
+function showTruth(){
+ const q=truthQuestions[lang][truthIndex%truthQuestions[lang].length];
+ $("truthQuestion").textContent=q[0];
+ $("truthCount").textContent=(lang==="de"?"Aussage ":"العبارة ")+(truthIndex+1)+" / "+truthQuestions[lang].length;
+ $("truthProgress").style.width=(truthIndex/truthQuestions[lang].length*100)+"%";
+ $("truthFeedback").textContent="";
+ $("truthScore").textContent="";
+ truthAnswered=false;
+ $("trueBtn").disabled=false;$("falseBtn").disabled=false;
+}
+function answerTruth(answer){
+ if(truthAnswered)return;
+ truthAnswered=true;
+ const q=truthQuestions[lang][truthIndex%truthQuestions[lang].length];
+ if(answer===q[1]){truthScore++;$("truthFeedback").textContent=t("truthCorrect")+" "+q[2]}
+ else $("truthFeedback").textContent=t("truthWrong")+" "+q[2];
+ $("trueBtn").disabled=true;$("falseBtn").disabled=true;
+ $("truthScore").textContent=t("score")+": "+truthScore+" / "+(truthIndex+1);
+}
+function nextTruth(){
+ if(!truthAnswered){$("truthFeedback").textContent=lang==="de"?"Bitte zuerst eine Antwort auswählen.":"اختار جواب بالأول.";return}
+ truthIndex++;
+ if(truthIndex>=truthQuestions[lang].length){
+ $("truthQuestion").textContent=t("finished");
+ $("truthFeedback").textContent=t("score")+": "+truthScore+" / "+truthQuestions[lang].length;
+ $("truthProgress").style.width="100%";$("trueBtn").disabled=true;$("falseBtn").disabled=true;
+ }else showTruth();
+}
+const quizzes={
+de:[
+["Was hilft bei einem schwierigen Gespräch am ehesten?",["Ruhig und konkret sprechen","Beleidigen","Alles verschweigen"],0,"Respektvolle, klare Kommunikation hilft."],
+["Was ist bei einem verdächtigen Geldangebot sinnvoll?",["Sofort überweisen","Erst prüfen und nachfragen","Alle Ersparnisse einsetzen"],1,"Prüfe Anbieter, Bedingungen und Risiken."],
+["Was kann bei starker Überforderung helfen?",["Alles allein tragen","Eine Pause und Unterstützung suchen","Sich selbst beschimpfen"],1,"Pausen und Unterstützung können entlasten."],
+["Was bedeutet eine gesunde Grenze?",["Eigene Bedürfnisse klar ausdrücken","Andere bedrohen","Nie Nein sagen"],0,"Grenzen schützen Bedürfnisse und Sicherheit."],
+["Was ist ein guter erster Schritt zu einem Ziel?",["Ein kleiner konkreter Schritt","Alles gleichzeitig ändern","Auf Perfektion warten"],0,"Ein machbarer Anfang bringt Bewegung."]
+],
+ar:[
+["شو بيساعد بحوار صعب؟",["نحكي بهدوء ووضوح","نهين بعض","نسكت عن كل شي"],0,"الكلام الواضح والمحترم بيساعد."],
+["شو لازم تعمل مع عرض مصاري مشبوه؟",["تحوّل فوراً","تتأكد وتسأل","تحط كل مدخراتك"],1,"راجع الجهة والشروط والمخاطر."],
+["شو ممكن يساعد لما تكون مضغوط كتير؟",["تشيل كل شي لحالك","تاخد استراحة وتطلب دعم","تلوم حالك"],1,"الاستراحة والمساعدة ممكن يخففوا الضغط."],
+["شو يعني تحط حدود صحية؟",["توضح احتياجاتك","تهدد الناس","ما تقول لا أبداً"],0,"الحدود بتحمي احتياجاتك وسلامتك."],
+["شو أول خطوة منيحة لهدف جديد؟",["خطوة صغيرة وواضحة","تغير كل شي مرة وحدة","تستنى الكمال"],0,"البداية الممكنة بتحرك الأمور."]
+]};
+function resetQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;showQuiz()}
+function showQuiz(){
+ const q=quizzes[lang][quizIndex%quizzes[lang].length];
+ $("quizQuestion").textContent=q[0];$("quizFeedback").textContent="";
+ $("quizScore").textContent="";
+ $("quizAnswers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");
+ quizAnswered=false;
+}
+function answerQuiz(index){
+ if(quizAnswered)return;quizAnswered=true;
+ const q=quizzes[lang][quizIndex%quizzes[lang].length];
+ if(index===q[2]){quizScore++;$("quizFeedback").textContent=t("quizCorrect")+" "+q[3]}
+ else $("quizFeedback").textContent=t("quizWrong")+" "+q[3];
+ $("quizScore").textContent=t("score")+": "+quizScore+" / "+(quizIndex+1);
+}
+function nextQuiz(){
+ if(!quizAnswered){$("quizFeedback").textContent=lang==="de"?"Bitte wähle zuerst eine Antwort.":"اختار جواب بالأول.";return}
+ quizIndex++;
+ if(quizIndex>=quizzes[lang].length){
+ $("quizQuestion").textContent=t("finished");
+ $("quizAnswers").innerHTML="";
+ $("quizFeedback").textContent=t("score")+": "+quizScore+" / "+quizzes[lang].length;
+ }else showQuiz();
+}
+const wheelMessages={
+de:[
+"Du darfst heute freundlich zu dir selbst sein.",
+"Ein ruhiges Gespräch kann eine Tür öffnen.",
+"Setze eine Grenze, die dir guttut.",
+"Feiere einen kleinen Fortschritt.",
+"Bitte um Hilfe, wenn du sie brauchst.",
+"Prüfe wichtige Entscheidungen in Ruhe.",
+"Erlaube dir eine echte Pause.",
+"Ein neuer Anfang darf klein beginnen.",
+"Schau heute bewusst auf etwas Schönes.",
+"Du musst nicht alles heute schaffen."
+],
+ar:[
+"كون لطيف مع حالك اليوم.",
+"حديث هادي ممكن يفتح باب جديد.",
+"حط حد بيحافظ على راحتك.",
+"احتفل بتقدم صغير.",
+"اطلب المساعدة إذا احتجتها.",
+"راجع قراراتك المهمة بهدوء.",
+"اسمح لحالك تاخد استراحة.",
+"البداية الجديدة ممكن تكون صغيرة.",
+"انتبه اليوم لشغلة حلوة حواليك.",
+"مش لازم تخلص كل شي اليوم."
+]};
+function spinWheel(){
+ const btn=$("spinBtn");btn.disabled=true;
+ $("wheelResult").classList.add("hidden");
+ setTimeout(()=>{
+ const list=wheelMessages[lang],choice=list[Math.floor(Math.random()*list.length)];
+ $("wheelResult").innerHTML=`<div class="angel">👼</div><h3 class="message-title">${choice}</h3><p class="subtitle">${lang==="de"?"Nimm diesen Gedanken als kleine Anregung mit in deinen Tag.":"خد هالفكرة معك كتشجيع صغير لنهارك."}</p>`;
+ $("wheelResult").classList.remove("hidden");btn.disabled=false;
+ },900);
+}
+const riddles={
+de:[["Ich bin unsichtbar, kann aber Menschen verbinden. Was bin ich?","Vertrauen"],["Ich werde größer, wenn man mich teilt. Was bin ich?","Freude"],["Ich kann nach einem schweren Tag wiederkommen. Was bin ich?","Hoffnung"],["Ich kostet nichts und kann viel bedeuten. Was bin ich?","Ein freundliches Wort"]],
+ar:[["أنا مش مرئي، بس فيني قرّب الناس من بعض. شو أنا؟","الثقة"],["بكبر لما نتقاسمه. شو هو؟","الفرح"],["ممكن يرجع بعد نهار صعب. شو هو؟","الأمل"],["ما بكلف شي وممكن يكون إله معنى كبير. شو هو؟","كلمة طيبة"]]
+};
+function riddle(){
+ const q=riddles[lang][Math.floor(Math.random()*riddles[lang].length)];
+ $("toast").textContent=t("riddleTitle")+": "+q[0]+"  "+t("riddleAnswer")+q[1];
+ $("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",6500);
+}
+</script>
+</body>
+</html>
