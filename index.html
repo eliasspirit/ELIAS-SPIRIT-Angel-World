@@ -799,7 +799,6 @@ function applyLang(){
  var hx=$('#heroText');if(hx)hx.textContent=u.heroText;
  var hb=$('#heroBadge');if(hb)hb.textContent=u.heroBadge;
  var bs=$('#brandSub');if(bs)bs.textContent=u.brandSub;
- var rn=$('#rname');if(rn)rn.value=curName();
  var ni=$('#numIn');if(ni)ni.placeholder='111';
  var aq=$('#askQ');if(aq)aq.placeholder=u.lblAsk||'';
  var sb=$('#shuffleBtn');if(sb&&!sb.disabled)sb.textContent=u.shuffleBtn;
@@ -953,7 +952,9 @@ $('#shuffleBtn').addEventListener('click',function(){
    },dealMs);
   },2500);
  }
- if(window.esAskName)window.esAskName(go);else go();
+ var typed=(($('#rname')&&$('#rname').value)||'').trim();
+ if(typed.length>=2){try{localStorage.setItem('es_angel_name',typed)}catch(e){};go();return}
+ if(window.esNameRequired)window.esNameRequired(go);else go();
 });
 function txtWait(name){
  var u=L().ui;
@@ -1171,6 +1172,9 @@ function openName(cb){
  go.addEventListener('click',submit);
  inp.addEventListener('keydown',function(e){if(e.key==='Enter')submit()});
 }
+window.esNameRequired=function(cb){
+ openName(function(v){cb(v)});
+};
 window.esAskName=function(cb){
  var v=(g('name')||'').trim();
  if(v.length>=2){cb(v);return}
