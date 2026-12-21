@@ -1,649 +1,1215 @@
-
 <!DOCTYPE html>
-<html lang="de">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11142b">
-<title>ELIAS SPIRIT – Engelwelt</title>
+<meta name="theme-color" content="#0e1024">
+<title>ELIAS SPIRIT — عالم الملائكة | Angel World</title>
+<meta name="description" content="ELIAS SPIRIT — عالم الملائكة: رسالة الملاك اليوم، قراءة الملاك، أرقام الملائكة، ساعات الملائكة. بثلاث لغات ومجاني بالكامل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --night:#11142b;--deep:#20264b;--gold:#e7c982;--pale:#fff4d8;
- --white:#fffaf0;--muted:#c9c6d9;--glass:rgba(255,255,255,.09);
- --line:rgba(231,201,130,.35);
+ --gold:#e7c982;--gold2:#fff0c9;--bg:#0b0d1e;--deep:#141a35;--panel:#151a33;
+ --panel2:#1b2140;--text:#fbf6ea;--muted:#b9b8cf;--line:rgba(231,201,130,.26);
+ --glow:rgba(151,133,203,.30);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;color:var(--white);font-family:Georgia,"Times New Roman",serif;
- background:
- radial-gradient(ellipse at 50% 0%,rgba(151,133,203,.3),transparent 45%),
- radial-gradient(ellipse at 15% 65%,rgba(71,92,155,.25),transparent 40%),
- linear-gradient(160deg,#11142b,#20264b 55%,#11142b);
- min-height:100vh;overflow-x:hidden;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+ font-size:16px;line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background-image:
- radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent),
- radial-gradient(1px 1px at 30% 70%,#ffe8ae 50%,transparent),
- radial-gradient(2px 2px at 70% 30%,#fff 50%,transparent),
- radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent),
- radial-gradient(1px 1px at 55% 55%,#ffe8ae 50%,transparent);
- background-size:230px 190px;
- opacity:.7;animation:twinkle 5s infinite alternate;
-}
-@keyframes twinkle{from{opacity:.35}to{opacity:.9}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-@keyframes glow{0%,100%{box-shadow:0 0 15px #e7c98233}50%{box-shadow:0 0 35px #e7c98288}}
-@keyframes openDoor{from{transform:scaleX(.05);opacity:.2}to{transform:scaleX(1);opacity:1}}
-@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@keyframes wing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
-*{scroll-behavior:smooth}
-header{
- position:sticky;top:0;z-index:20;display:flex;align-items:center;
- justify-content:space-between;padding:13px 5%;background:#101329eF;
- border-bottom:1px solid var(--line);backdrop-filter:blur(14px);
-}
-.logo{font-size:23px;letter-spacing:3px;color:var(--gold);font-weight:bold}
-.logo small{display:block;font-size:9px;letter-spacing:4px;text-align:center;color:var(--white)}
-button,select{font:inherit}
-button{
- border:1px solid var(--line);border-radius:30px;padding:12px 19px;
- color:var(--pale);background:linear-gradient(135deg,#5a4d76,#28294c);
- cursor:pointer;transition:.25s;
-}
-button:hover{transform:translateY(-2px);background:linear-gradient(135deg,#8b704c,#484064)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-button.primary{background:linear-gradient(135deg,#c59d54,#80643c);color:#17152b;font-weight:bold}
-button.secondary{background:transparent}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-#menuButton{font-size:22px;padding:7px 13px}
-#language{background:#242544;color:white;border:1px solid var(--line);padding:9px;border-radius:20px}
-nav{
- display:none;position:absolute;right:5%;top:67px;width:min(290px,90vw);
- padding:12px;background:#171a37;border:1px solid var(--line);
- border-radius:16px;box-shadow:0 15px 40px #0008;
-}
-nav.show{display:grid;gap:7px;animation:fade .3s}
-nav button{text-align:start;border-radius:10px}
-main{width:min(1100px,92%);margin:auto}
-section{padding:55px 0;scroll-margin-top:70px}
-.hero{text-align:center;padding:65px 10px 40px}
-.angel{
- font-size:90px;display:inline-block;animation:float 4s ease-in-out infinite;
- filter:drop-shadow(0 0 20px #ffe6ad99);
-}
-h1{font-size:clamp(35px,6vw,65px);color:var(--gold);letter-spacing:3px;margin:12px 0}
-h2{font-size:clamp(26px,4vw,36px);color:var(--gold);text-align:center}
-h3{color:var(--gold)}
-.subtitle{color:var(--muted);font-size:18px;line-height:1.8}
-.ornament{color:var(--gold);letter-spacing:8px;margin:20px}
-.card{
- background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
- border:1px solid var(--line);border-radius:22px;padding:25px;
- box-shadow:0 15px 45px #0002;backdrop-filter:blur(10px);
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.topic{
- min-height:145px;text-align:center;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:9px;
-}
-.topic span{font-size:37px}
-.topic strong{color:var(--gold);font-size:18px}
-.topic small{color:var(--muted)}
+html[lang=en] body,html[lang=de] body{font-family:'Cormorant Garamond',Georgia,serif;font-size:17.5px}
+h1,h2,h3,h4{font-family:'Amiri',serif;font-weight:700;margin:0}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] h4,
+html[lang=de] h1,html[lang=de] h2,html[lang=de] h3,html[lang=de] h4{font-family:'Cormorant Garamond',serif;font-weight:600}
+img{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+#sky{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(ellipse at 50% -10%,rgba(151,133,203,.34),transparent 52%),
+ radial-gradient(ellipse at 12% 72%,rgba(66,88,150,.26),transparent 46%),
+ radial-gradient(ellipse at 88% 32%,rgba(231,201,130,.10),transparent 42%),
+ linear-gradient(165deg,#0b0d1e,#141a35 58%,#0b0d1e);}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 32% 68%,#ffeec2 50%,transparent),
+ radial-gradient(1.6px 1.6px at 68% 28%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 86% 76%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 52% 48%,#ffeec2 50%,transparent),
+ radial-gradient(1.2px 1.2px at 24% 88%,#fff 50%,transparent);
+ background-size:280px 240px;animation:tw 7s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.32}to{opacity:.8}}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(11,13,30,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;margin-inline-end:auto}
+.brand .eye{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(231,201,130,.16),transparent 70%)}
+.brand .eye svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:1.18rem;letter-spacing:.26em;color:var(--gold2);font-weight:600;display:block;line-height:1.1}
+.brand span{font-size:.6rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-size:.82rem;letter-spacing:.02em;color:var(--muted);padding:7px 12px;border-radius:20px;transition:.22s;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+nav a.on{color:#1a1430;background:linear-gradient(120deg,var(--gold),var(--gold2));border-color:transparent;font-weight:700}
+.langbtn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-radius:22px;padding:7px 13px;font-size:.78rem;letter-spacing:.08em}
+.langbtn svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.burger{display:none;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--gold);border-radius:12px;padding:6px 11px;font-size:1.1rem;line-height:1}
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:22px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(151,133,203,.30),transparent 55%),linear-gradient(170deg,#0b0d1e,#151a35 60%,#0b0d1e);
+ overflow-y:auto;transition:opacity .35s}
+#gate.hide{opacity:0;pointer-events:none;visibility:hidden}
+.gatebox{width:min(460px,100%);text-align:center;padding:8px 0 18px}
+.geye{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 35%,rgba(231,201,130,.18),transparent 72%);box-shadow:0 0 40px rgba(151,133,203,.28)}
+.geye svg{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.gtitle{font-family:'Cormorant Garamond',serif;letter-spacing:.34em;font-size:1.5rem;color:var(--gold2)}
+.gsub{font-size:.82rem;letter-spacing:.14em;color:var(--muted);margin:6px 0 4px}
+.glangs{font-size:.72rem;letter-spacing:.1em;color:rgba(231,201,130,.75);margin-bottom:22px}
+.gnamel{display:block;text-align:start;font-size:.78rem;letter-spacing:.06em;color:var(--gold);margin:0 4px 7px}
+#gateName{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);outline:none;transition:.2s}
+#gateName:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,201,130,.14)}
+.gnote{font-size:.7rem;color:var(--muted);margin:7px 4px 20px;text-align:start}
+.langcards{display:flex;flex-direction:column;gap:11px}
+.langcard{border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+ color:var(--text);padding:15px 18px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.langcard:hover{border-color:var(--gold);transform:translateY(-2px);background:linear-gradient(140deg,rgba(231,201,130,.14),rgba(255,255,255,.03))}
+.langcard b{display:block;font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold2)}
+.langcard span{font-size:.72rem;letter-spacing:.1em;color:var(--muted)}
+/* ---------- sections ---------- */
+main{padding:34px 0 60px}
+.sec{display:none}
+.sec.on{display:block;animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.secthead{text-align:center;margin:10px 0 26px}
+.secthead .kicker{font-size:.68rem;letter-spacing:.36em;color:var(--gold);text-transform:uppercase}
+.secthead h2{font-size:clamp(1.6rem,3.6vw,2.4rem);color:var(--gold2);margin:8px 0 8px;line-height:1.35}
+.secthead p{color:var(--muted);max-width:620px;margin:0 auto;font-size:.92rem}
+.panel{background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:22px}
+/* hero */
+.hero{text-align:center;padding:18px 0 6px}
+.hero .wing{width:120px;height:72px;margin:0 auto 10px;opacity:.85}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.3;color:var(--gold2)}
+.hero .sub{color:var(--muted);max-width:640px;margin:12px auto 0;font-size:.95rem}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:6px 15px;font-size:.72rem;letter-spacing:.1em;color:var(--gold);margin-top:18px}
+.portrait{width:104px;height:104px;border-radius:50%;overflow:hidden;margin:0 auto 14px;border:1px solid rgba(231,201,130,.65);box-shadow:0 0 34px rgba(231,201,130,.2)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:30px}
+.tile{position:relative;text-align:start;border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.012));color:var(--text);transition:.26s;overflow:hidden}
+.tile:hover{transform:translateY(-3px);border-color:rgba(231,201,130,.6);background:linear-gradient(150deg,rgba(231,201,130,.10),rgba(255,255,255,.02))}
+.tile .ti{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:11px;color:var(--gold)}
+.tile .ti svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
+.tile b{display:block;font-family:'Amiri',serif;font-size:1.12rem;color:var(--gold2);margin-bottom:4px}
+html[lang=en] .tile b,html[lang=de] .tile b{font-family:'Cormorant Garamond',serif;font-size:1.18rem}
+.tile p{margin:0;font-size:.83rem;color:var(--muted);line-height:1.7}
+.tile .go{font-size:.72rem;letter-spacing:.08em;color:var(--gold);margin-top:9px;display:block}
+/* forms */
+label.fl{display:block;font-size:.76rem;letter-spacing:.06em;color:var(--gold);margin:0 3px 7px}
+input[type=text],input[type=date],select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--text);outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,201,130,.13)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+ background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+html[dir=rtl] select{background-position:18px 50%,13px 50%}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:26px;padding:13px 26px;font-weight:700;letter-spacing:.04em;
+ background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1430;transition:.24s;box-shadow:0 8px 26px rgba(231,201,130,.18)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(231,201,130,.3)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+.mt{margin-top:16px}
 .center{text-align:center}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-input,select{
- width:100%;padding:13px;border-radius:12px;background:#171a37;
- border:1px solid var(--line);color:white;margin:8px 0 14px;
+/* angel cards */
+.deck{position:relative;min-height:330px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgba(151,133,203,.16),transparent 70%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;margin-top:16px}
+.acard{width:170px;height:262px;perspective:1000px;position:relative}
+.acard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1)}
+.acard.flip .inner{transform:rotateY(180deg)}
+.acard .face{position:absolute;inset:0;border-radius:13px;backface-visibility:hidden;overflow:hidden;border:1px solid rgba(231,201,130,.5)}
+.acard .back{background:
+ repeating-linear-gradient(135deg,rgba(231,201,130,.10) 0 1px,transparent 1px 9px),
+ radial-gradient(circle at 50% 45%,rgba(151,133,203,.30),transparent 65%),
+ linear-gradient(160deg,#1c2245,#12162e);
+ display:grid;place-items:center}
+.acard .back .star{font-size:2.2rem;color:rgba(231,201,130,.85);text-shadow:0 0 24px rgba(231,201,130,.5)}
+.acard .back .bn{position:absolute;bottom:14px;font-size:.55rem;letter-spacing:.28em;color:rgba(231,201,130,.75)}
+.acard .front{transform:rotateY(180deg);background:linear-gradient(165deg,#1d2549,#141935 62%,#0f1428);display:flex;flex-direction:column}
+.acard .art{position:relative;flex:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(231,201,130,.18),transparent 62%)}
+.acard .art .rn{position:absolute;top:9px;left:11px;font-size:.6rem;letter-spacing:.12em;color:rgba(231,201,130,.85)}
+.acard .med{width:66px;height:66px;border-radius:50%;overflow:hidden;border:1px solid rgba(231,201,130,.6)}
+.acard .sym{position:absolute;bottom:6px;font-size:1.5rem;color:var(--gold2);text-shadow:0 0 18px rgba(231,201,130,.5)}
+.acard .cap{pad:0;padding:9px 7px 11px;text-align:center;border-top:1px solid rgba(231,201,130,.22)}
+.acard .cap b{display:block;font-family:'Amiri',serif;font-size:.82rem;color:var(--gold2);line-height:1.3}
+.acard .cap span{font-size:.46rem;letter-spacing:.2em;color:rgba(185,184,207,.85)}
+.deck.watching{min-height:340px}
+/* wait overlay */
+.watch{position:absolute;inset:0;z-index:6;background:rgba(11,13,30,.965);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:20px;border-radius:18px}
+.watch .wav{width:74px;height:74px;border-radius:50%;overflow:hidden;border:1px solid rgba(231,201,130,.75);box-shadow:0 0 30px rgba(231,201,130,.25)}
+.watch .wav img{width:100%;height:100%;object-fit:cover}
+.watch .wt{font-family:'Amiri',serif;font-size:1.12rem;color:var(--gold2);line-height:1.75;max-width:420px}
+html[lang=en] .watch .wt,html[lang=de] .watch .wt{font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.watch .ws{font-size:.64rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.watch .wbar{width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.watch .wbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));animation:fillbar 10s linear forwards}
+@keyframes fillbar{to{width:100%}}
+.watch .wnum{font-size:.68rem;color:var(--gold);letter-spacing:.1em}
+/* shuffle animation */
+.mix{position:absolute;inset:0;pointer-events:none}
+.mix .mc{position:absolute;left:calc(50% - 85px);top:calc(50% - 131px);width:170px;height:262px;border-radius:13px;
+ background:repeating-linear-gradient(135deg,rgba(231,201,130,.10) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 45%,rgba(151,133,203,.30),transparent 65%),linear-gradient(160deg,#1c2245,#12162e);
+ border:1px solid rgba(231,201,130,.45);display:grid;place-items:center;font-size:1.6rem;color:rgba(231,201,130,.7);
+ animation:mixmove 2.5s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes mixmove{
+ 0%{transform:translate(0,0) rotate(0) scale(1);opacity:.9}
+ 25%{transform:translate(var(--tx),var(--ty)) rotate(var(--r1)) scale(.97)}
+ 55%{transform:translate(calc(var(--tx) * -1),calc(var(--ty) * -.7)) rotate(var(--r2)) scale(1)}
+ 80%{transform:translate(calc(var(--tx) * .5),calc(var(--ty) * .4)) rotate(var(--r3)) scale(.98)}
+ 100%{transform:translate(0,0) rotate(0) scale(1);opacity:0}
 }
-label{display:block;color:var(--gold);margin-top:12px}
-.result{margin-top:20px;line-height:1.85;animation:fade .5s}
-.result h3{margin-top:22px}
-.message-title{font-size:25px;color:var(--gold);text-align:center}
-.message-text{font-size:17px;line-height:1.9;white-space:pre-line}
-.tag{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--gold);font-size:12px}
-.game-question{font-size:22px;line-height:1.6;text-align:center;margin:25px 0}
-.answer-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.feedback{min-height:55px;text-align:center;color:var(--pale);line-height:1.7;margin-top:18px}
-.progress{height:7px;background:#ffffff22;border-radius:9px;overflow:hidden}
-.progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
-.wheel{font-size:75px;animation:float 3s infinite}
-footer{text-align:center;border-top:1px solid var(--line);padding:35px 10px;color:var(--muted);line-height:1.8}
-.overlay{
- position:fixed;inset:0;background:radial-gradient(ellipse,#55517d,#101329 75%);
- z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+.acard.dealin{animation:dealIn .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes dealIn{from{opacity:0;transform:translateY(-26px) scale(.92)}to{opacity:1;transform:none}}
+/* reading */
+.reader-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.reader-head .av{width:46px;height:46px;border-radius:50%;overflow:hidden;border:1px solid rgba(231,201,130,.6);flex:0 0 auto}
+.reader-head .av img{width:100%;height:100%;object-fit:cover}
+.reader-head b{font-family:'Cormorant Garamond',serif;font-size:.86rem;letter-spacing:.2em;color:var(--gold2);display:block;line-height:1.2}
+.reader-head span{font-size:.6rem;letter-spacing:.24em;color:var(--muted)}
+.rsect{margin-top:16px;opacity:0;animation:rsIn .5s ease forwards}
+@keyframes rsIn{to{opacity:1}}
+.rsect h4{color:var(--gold);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;font-family:inherit;font-weight:600}
+.rsect p{margin:0;font-size:.95rem;line-height:2;color:#eee8dc}
+.readnote{margin-top:20px;padding-top:14px;border-top:1px solid rgba(231,201,130,.22);font-size:.79rem;line-height:1.85;color:#a99fbb}
+.loading{display:flex;align-items:center;justify-content:center;gap:7px;padding:22px;color:var(--muted);font-size:.85rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+/* angel numbers chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:20px;padding:7px 14px;font-size:.8rem;transition:.2s}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chip.on{background:linear-gradient(120deg,rgba(231,201,130,.9),rgba(255,240,201,.95));color:#1a1430;border-color:transparent;font-weight:700}
+/* hours table */
+.hours{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.hrow{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:rgba(255,255,255,.03)}
+.hrow .d{font-size:.78rem;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.hrow .h{font-size:.84rem;color:var(--text)}
+.hrow .s{font-size:.68rem;letter-spacing:.1em;color:var(--muted)}
+.hrow.best{border-color:rgba(231,201,130,.6);background:linear-gradient(120deg,rgba(231,201,130,.12),rgba(255,255,255,.02))}
+/* daily */
+.daily{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start}
+@media(max-width:640px){.daily{grid-template-columns:1fr;justify-items:center}}
+.daily .dtext{min-width:0}
+.daily .dtext h3{color:var(--gold2);font-size:1.3rem;margin-bottom:8px}
+.daily .dtext .dom{font-size:.72rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.daily .dtext p{color:#eee8dc;line-height:1.95;margin:10px 0 0}
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;text-align:center;margin-top:40px}
+footer .fbrand{font-family:'Cormorant Garamond',serif;letter-spacing:.3em;color:var(--gold2);font-size:1.05rem}
+footer .fnote{font-size:.76rem;color:var(--muted);max-width:620px;margin:12px auto 0;line-height:1.8}
+.socials{display:flex;gap:11px;justify-content:center;margin:18px 0 6px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.24s;background:rgba(255,255,255,.03)}
+.socials a:hover{border-color:var(--gold);transform:translateY(-2px);background:rgba(231,201,130,.12)}
+.socials svg{width:18px;height:18px;fill:var(--gold)}
+.backlinks{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+.backlinks a{font-size:.75rem;border:1px solid var(--line);border-radius:18px;padding:7px 14px;color:var(--muted);transition:.2s}
+.backlinks a:hover{color:var(--gold2);border-color:var(--gold)}
+.disc{font-size:.7rem;color:#8b87a0;max-width:640px;margin:18px auto 0;line-height:1.8}
+/* name modal */
+.nmask{position:fixed;inset:0;z-index:80;background:rgba(6,8,20,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.nmask.on{opacity:1}
+.nbox{width:100%;max-width:420px;background:linear-gradient(160deg,#1a2040,#11152c);border:1px solid rgba(231,201,130,.5);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.nbox h3{font-family:'Amiri',serif;color:var(--gold2);font-size:1.24rem;margin:0 0 8px}
+html[lang=en] .nbox h3,html[lang=de] .nbox h3{font-family:'Cormorant Garamond',serif;font-size:1.36rem}
+.nbox p{font-size:.85rem;color:var(--muted);margin:0 0 16px;line-height:1.7}
+.nbox input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(231,201,130,.4);border-radius:11px;padding:13px;color:var(--text);text-align:center;outline:none}
+.nbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,201,130,.15)}
+.nbox button{margin-top:14px;width:100%;border:0;border-radius:11px;padding:13px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1430;font-weight:700;cursor:pointer}
+.nbox .nn{margin-top:10px;font-size:.72rem;color:#8b87a0}
+/* responsive */
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:64px;inset-inline-end:4vw;background:#12172f;border:1px solid var(--line);border-radius:14px;padding:10px;flex-direction:column;width:min(260px,86vw);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+ nav.open{display:flex}
+ .burger{display:block}
+ .hd{gap:10px}
+ .brand b{font-size:1rem;letter-spacing:.2em}
 }
-.welcome-box{
- width:min(600px,100%);text-align:center;padding:35px 25px;
- border:1px solid var(--gold);border-radius:28px;background:#171a37ed;
- box-shadow:0 0 70px #e7c98244;animation:openDoor 1s ease;
+@media(max-width:520px){
+ .brand span{display:none}
+ .panel{padding:16px}
+ .deck{min-height:300px;padding:12px}
+ .acard{width:150px;height:232px}
+ .mix .mc{left:calc(50% - 75px);top:calc(50% - 116px);width:150px;height:232px}
+ .hrow{grid-template-columns:70px 1fr;row-gap:2px}
+ .hrow .s{grid-column:2;font-size:.64rem}
 }
-.door{font-size:85px;animation:wing 3s infinite}
-.hidden{display:none!important}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:#28294c;border:1px solid var(--gold);padding:12px 20px;
- border-radius:20px;z-index:150;display:none}
-[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
-[dir="rtl"] header{flex-direction:row}
-[dir="rtl"] nav{right:auto;left:5%}
-[dir="rtl"] nav button{text-align:right}
-@media(max-width:600px){
- header{padding:12px 4%}.logo{font-size:18px}
- section{padding:38px 0}.card{padding:19px}
- .hero{padding-top:40px}.angel{font-size:70px}
-}
+
+/* ---- angel cards (Elias portrait) ---- */
+.acard .front{transform:rotateY(180deg);background:#0d1226;display:block}
+.acard .front .pa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.acard .front .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,30,.02) 30%,rgba(11,13,30,.42) 58%,rgba(9,11,26,.93) 82%,rgba(8,10,24,.98) 100%)}
+.acard .front .sym{position:absolute;top:8px;inset-inline-end:10px;bottom:auto;font-size:1rem;color:var(--gold2);text-shadow:0 0 16px rgba(231,201,130,.7);z-index:2}
+.acard .front .ct{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 10px;text-align:center;border-top:1px solid rgba(231,201,130,.3);background:linear-gradient(180deg,rgba(12,15,32,.15),rgba(10,12,26,.72));z-index:2}
+.acard .front .ct b{display:block;font-family:'Amiri',serif;font-size:.86rem;color:var(--gold2);line-height:1.32;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+html[lang=en] .acard .front .ct b,html[lang=de] .acard .front .ct b{font-family:'Cormorant Garamond',serif;font-size:.95rem;letter-spacing:.02em}
+.acard .front .ct span{display:block;margin-top:2px;font-size:.43rem;letter-spacing:.24em;color:rgba(231,201,130,.85)}
+.deckmeta{text-align:center;font-size:.72rem;color:var(--muted);letter-spacing:.02em;margin:-4px 0 12px;line-height:1.7}
+.portrait.angel{position:relative;box-shadow:0 0 0 1px rgba(231,201,130,.55),0 0 46px rgba(231,201,130,.3),0 24px 60px rgba(0,0,0,.5)}
+.portrait.angel:after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(231,201,130,.28);pointer-events:none}
+
+.tiles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.portrait.angel{width:136px;height:136px}
+.portrait.angel img{object-position:50% 8%}
+@media(max-width:520px){.portrait.angel{width:112px;height:112px}}
 </style>
 </head>
 <body>
+<div id="sky"></div><div id="stars"></div>
 
-<div class="overlay" id="welcome">
- <div class="welcome-box">
-  <div class="door">👼</div>
-  <div class="ornament">✧ ✦ ✧</div>
-  <h1>ELIAS SPIRIT</h1>
-  <h2 id="welcomeTitle">Willkommen in der Engelwelt</h2>
-  <p class="subtitle" id="welcomeText">Ein Ort voller Hoffnung, liebevoller Gedanken und kleiner Lichtblicke.</p>
-  <p id="languagePrompt">Bitte wähle deine Sprache:</p>
-  <div class="actions">
-   <button class="primary" onclick="enterSite('de')">Deutsch</button>
-   <button class="primary" onclick="enterSite('ar')">العربية اللبنانية</button>
+<div id="gate">
+ <div class="gatebox">
+  <div class="geye">
+   <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
   </div>
-  <p class="subtitle" style="font-size:13px;margin-top:22px" id="welcomeFoot">Ein Engel öffnet dir das Fenster zu einem neuen Gedanken.</p>
+  <div class="gtitle">ELIAS SPIRIT</div>
+  <div class="gsub" id="gsub">عالم الملائكة</div>
+  <div class="glangs" id="glangs">العربية · English · Deutsch</div>
+  <label class="gnamel" id="gateNameL" for="gateName">اسمك أو اسم مستعار</label>
+  <input id="gateName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="">
+  <div class="gnote" id="gateNameNote"></div>
+  <div class="langcards" id="langCards">
+   <button class="langcard" type="button" data-l="ar"><b>العربية</b><span>عالم الملائكة بالعربي اللبناني</span></button>
+   <button class="langcard" type="button" data-l="en"><b>English</b><span>Angel world in English</span></button>
+   <button class="langcard" type="button" data-l="de"><b>Deutsch</b><span>Engelwelt auf Deutsch</span></button>
+  </div>
  </div>
 </div>
 
 <header>
- <div class="logo">ELIAS SPIRIT<small id="brandSub">ENGELWELT</small></div>
- <div style="display:flex;align-items:center;gap:10px">
-  <button id="menuButton" aria-label="Menü öffnen" onclick="toggleMenu()">☰</button>
+ <div class="wrap hd">
+  <div class="brand">
+   <div class="eye"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+   <div><b>ELIAS SPIRIT</b><span id="brandSub">Angel World</span></div>
+  </div>
+  <nav id="nav">
+   <a href="#home" data-sec="home" id="navhome" data-ui="navhome">الرئيسية</a>
+   <a href="#daily" data-sec="daily" id="navdaily" data-ui="navdaily">رسالة اليوم</a>
+   <a href="#reading" data-sec="reading" id="navreading" data-ui="navreading">قراءة الملاك</a>
+   <a href="#numbers" data-sec="numbers" id="navnumbers" data-ui="navnumbers">أرقام الملائكة</a>
+   <a href="#ask" data-sec="ask" id="navask" data-ui="navask">اسأل ملاكك</a>
+   <a href="#hours" data-sec="hours" id="navhours" data-ui="navhours">الساعات</a>
+  </nav>
+  <button class="langbtn" id="langBtn" type="button">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+   <span id="langCode">AR</span>
+  </button>
+  <button class="burger" id="burger" type="button" aria-label="menu">☰</button>
  </div>
- <nav id="nav">
-  <button onclick="go('home')" data-de="⌂ Startseite" data-ar="⌂ الرئيسية">⌂ Startseite</button>
-  <button onclick="go('messages')" data-de="✧ Engelbotschaften" data-ar="✧ رسائل الملائكة">✧ Engelbotschaften</button>
-  <button onclick="go('daily')" data-de="☀ Engel des Tages" data-ar="☀ ملاك اليوم">☀ Engel des Tages</button>
-  <button onclick="go('games')" data-de="♧ Engelspiele" data-ar="♧ ألعاب الملائكة">♧ Engelspiele</button>
-  <button onclick="go('truth')" data-de="❖ Wahrheit oder Lüge" data-ar="❖ حقيقة أو كذب">❖ Wahrheit oder Lüge</button>
-  <button onclick="go('quiz')" data-de="✦ Engel-Quiz" data-ar="✦ اختبار الملائكة">✦ Engel-Quiz</button>
-  <button onclick="go('wheel')" data-de="◎ Glücksrad" data-ar="◎ عجلة الحظ">◎ Glücksrad</button>
-  <button onclick="go('about')" data-de="Über ELIAS SPIRIT" data-ar="عن ELIAS SPIRIT">Über ELIAS SPIRIT</button>
- </nav>
 </header>
 
-<main>
-<section class="hero" id="home">
- <div class="angel">👼</div>
- <div class="ornament">✧ ✦ ✧</div>
- <h1>ELIAS SPIRIT</h1>
- <h2 id="heroTitle">Deine Welt voller Engel, Hoffnung und Licht</h2>
- <p class="subtitle" id="heroText">Manchmal braucht das Herz nur einen liebevollen Gedanken, einen neuen Blickwinkel oder den Mut für einen kleinen Schritt.</p>
- <div class="actions">
-  <button class="primary" onclick="go('messages')" id="heroButton">Meine Engelbotschaft entdecken</button>
-  <button onclick="go('daily')" id="dailyButton">Engel des Tages</button>
- </div>
-</section>
+<main class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="sec" id="home">
+    <div class="hero">
+      <div class="portrait angel"><img src="img/elias_angel.jpg" alt="Elias Spirit as an angel"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" id="heroText"></p>
+      <div class="badge" id="heroBadge"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
 
-<section id="messages">
- <h2 id="messageHeading">✧ Deine Engelbotschaft ✧</h2>
- <p class="subtitle center" id="messageIntro">Wähle ein Thema, das dich gerade beschäftigt. Du erhältst einen Impuls mit Hoffnung, Tipps und konkreten Schritten.</p>
- <div class="card">
-  <label id="topicLabel" for="topicSelect">Welches Thema liegt dir am Herzen?</label>
-  <select id="topicSelect"></select>
-  <label id="moodLabel" for="moodSelect">Wie fühlst du dich gerade?</label>
-  <select id="moodSelect"></select>
-  <div class="actions">
-   <button class="primary" onclick="makeMessage()" id="getMessage">Meine Botschaft öffnen ✨</button>
-  </div>
-  <div id="messageResult" class="result hidden" aria-live="polite"></div>
- </div>
- <div class="grid" style="margin-top:20px" id="topicCards"></div>
-</section>
+  <!-- ================= DAILY ================= -->
+  <section class="sec" id="daily">
+    <div class="secthead">
+      <div class="kicker" data-ui="kDaily"></div>
+      <h2 data-ui="tDaily"></h2>
+      <p data-ui="dDaily"></p>
+    </div>
+    <div class="panel">
+      <div class="daily">
+        <div id="dailyCard"></div>
+        <div class="dtext">
+          <div class="dom" id="dailyDom"></div>
+          <h3 id="dailyName"></h3>
+          <p id="dailyMsg"></p>
+          <div class="readnote" id="dailyNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="daily">
- <h2 id="dailyHeading">☀ Dein Engel des Tages</h2>
- <div class="card center">
-  <div class="angel">🪽</div>
-  <p class="subtitle" id="dailyIntro">Eine kleine Erinnerung für deinen heutigen Weg.</p>
-  <button class="primary" onclick="dailyMessage()" id="dailyOpen">Meine Tagesbotschaft öffnen</button>
-  <div id="dailyResult" class="result hidden" aria-live="polite"></div>
- </div>
-</section>
+  <!-- ================= READING ================= -->
+  <section class="sec" id="reading">
+    <div class="secthead">
+      <div class="kicker" data-ui="kRead"></div>
+      <h2 data-ui="tRead"></h2>
+      <p data-ui="dRead"></p>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label class="fl" data-ui="lblSpread" for="spread"></label>
+          <select id="spread">
+            <option value="1" data-ui="sp1"></option>
+            <option value="3" data-ui="sp3" selected></option>
+          </select>
+        </div>
+        <div>
+          <label class="fl" data-ui="lblYourName" for="rname"></label>
+          <input id="rname" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="mt center"><button class="btn" id="shuffleBtn" type="button"></button></div>
+      <div class="deckmeta" id="deckMeta"></div>
+      <div class="deck" id="deck"></div>
+      <div id="out"></div>
+    </div>
+  </section>
 
-<section id="games">
- <h2 id="gamesHeading">♧ Zeit für Engelspiele</h2>
- <p class="subtitle center" id="gamesIntro">Ein bisschen lachen, nachdenken und den Alltag für einen Moment leichter machen.</p>
- <div class="grid">
-  <div class="card topic"><span>😇</span><strong id="game1Title">Wahrheit oder Lüge?</strong><small id="game1Desc">Erkennst du, welche Aussage stimmt?</small><button onclick="go('truth')" id="play1">Spielen</button></div>
-  <div class="card topic"><span>🪽</span><strong id="game2Title">Das Engel-Quiz</strong><small id="game2Desc">Teste dein Wissen und deine Intuition.</small><button onclick="go('quiz')" id="play2">Spielen</button></div>
-  <div class="card topic"><span>☁️</span><strong id="game3Title">Das Engel-Rätsel</strong><small id="game3Desc">Kleine Rätsel für kluge Köpfe.</small><button onclick="riddle()" id="play3">Rätsel öffnen</button></div>
-  <div class="card topic"><span>🎡</span><strong id="game4Title">Das Licht-Glücksrad</strong><small id="game4Desc">Drehe und entdecke einen positiven Impuls.</small><button onclick="go('wheel')" id="play4">Drehen</button></div>
- </div>
-</section>
+  <!-- ================= NUMBERS ================= -->
+  <section class="sec" id="numbers">
+    <div class="secthead">
+      <div class="kicker" data-ui="kNum"></div>
+      <h2 data-ui="tNum"></h2>
+      <p data-ui="dNum"></p>
+    </div>
+    <div class="panel">
+      <label class="fl" data-ui="lblNum" for="numIn"></label>
+      <input id="numIn" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
+      <div class="chips" id="numChips"></div>
+      <div class="mt center"><button class="btn" id="numBtn" type="button" data-ui="btnNum"></button></div>
+      <div id="numOut"></div>
+    </div>
+  </section>
 
-<section id="truth">
- <h2 id="truthHeading">❖ Wahrheit oder Lüge?</h2>
- <div class="card">
-  <p class="subtitle center" id="truthIntro">Lies die Aussage und entscheide: Ist sie wahr oder falsch?</p>
-  <div class="progress"><div id="truthProgress"></div></div>
-  <p class="center" id="truthCount">Frage 1</p>
-  <div class="game-question" id="truthQuestion">Bereit?</div>
-  <div class="answer-buttons">
-   <button class="primary" onclick="answerTruth(true)" id="trueBtn">Wahr</button>
-   <button onclick="answerTruth(false)" id="falseBtn">Lüge</button>
-  </div>
-  <div class="feedback" id="truthFeedback" aria-live="polite"></div>
-  <div class="actions"><button onclick="nextTruth()" id="nextTruthBtn">Nächste Aussage</button><button class="secondary" onclick="resetTruth()" id="restartTruthBtn">Neu starten</button></div>
-  <p class="subtitle center" id="truthScore"></p>
- </div>
-</section>
+  <!-- ================= ASK ================= -->
+  <section class="sec" id="ask">
+    <div class="secthead">
+      <div class="kicker" data-ui="kAsk"></div>
+      <h2 data-ui="tAsk"></h2>
+      <p data-ui="dAsk"></p>
+    </div>
+    <div class="panel">
+      <label class="fl" data-ui="lblAsk" for="askQ"></label>
+      <textarea id="askQ" maxlength="240"></textarea>
+      <div class="mt center"><button class="btn" id="askBtn" type="button" data-ui="btnAsk"></button></div>
+      <div id="askOut"></div>
+    </div>
+  </section>
 
-<section id="quiz">
- <h2 id="quizHeading">✦ Das Engel-Quiz</h2>
- <div class="card">
-  <p class="subtitle center" id="quizIntro">Wähle die Antwort, die am besten passt.</p>
-  <div class="game-question" id="quizQuestion"></div>
-  <div id="quizAnswers" class="grid"></div>
-  <div class="feedback" id="quizFeedback" aria-live="polite"></div>
-  <div class="actions"><button onclick="nextQuiz()" id="nextQuizBtn">Nächste Frage</button><button class="secondary" onclick="resetQuiz()" id="restartQuizBtn">Neu starten</button></div>
-  <p class="subtitle center" id="quizScore"></p>
- </div>
-</section>
-
-<section id="wheel">
- <h2 id="wheelHeading">◎ Das Licht-Glücksrad</h2>
- <div class="card center">
-  <div class="wheel">🎡</div>
-  <p class="subtitle" id="wheelIntro">Drehe das Rad und erhalte einen kleinen Gedanken für deinen Tag.</p>
-  <button class="primary" onclick="spinWheel()" id="spinBtn">Jetzt drehen ✨</button>
-  <div class="result hidden" id="wheelResult" aria-live="polite"></div>
- </div>
-</section>
-
-<section id="about">
- <h2 id="aboutHeading">Über ELIAS SPIRIT</h2>
- <div class="card">
-  <p class="message-text" id="aboutText">ELIAS SPIRIT ist ein Ort für Hoffnung, liebevolle Gedanken, kleine Pausen und neue Perspektiven. Die Engelbotschaften sollen dich ermutigen, deine Situation in Ruhe zu betrachten und selbst gute Entscheidungen zu treffen.</p>
-  <p class="subtitle" id="disclaimer">Hinweis: Die Botschaften sind spirituelle und unterhaltsame Impulse. Sie sind keine übernatürlichen Vorhersagen und ersetzen keine medizinische, psychologische, rechtliche oder finanzielle Beratung. Bei Gefahr oder wichtigen Entscheidungen hole dir bitte passende Unterstützung.</p>
- </div>
-</section>
+  <!-- ================= HOURS ================= -->
+  <section class="sec" id="hours">
+    <div class="secthead">
+      <div class="kicker" data-ui="kHours"></div>
+      <h2 data-ui="tHours"></h2>
+      <p data-ui="dHours"></p>
+    </div>
+    <div class="panel">
+      <div class="hours" id="hoursOut"></div>
+      <div class="readnote" id="hoursNote"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
- <div class="angel" style="font-size:38px">🪽</div>
- <strong style="color:var(--gold);letter-spacing:3px">ELIAS SPIRIT</strong>
- <p id="footerText">Möge heute ein kleiner Lichtblick deinen Weg begleiten. ✨</p>
+  <div class="wrap">
+    <div class="fbrand">ELIAS SPIRIT</div>
+    <div class="fnote" data-ui="footNote"></div>
+    <div class="socials">
+      <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 5.8a5.4 5.4 0 0 1-1.1-2.4h-3v12.1a2.7 2.7 0 1 1-2-2.6V9.8a5.9 5.9 0 1 0 4.9 5.8V8.9a8 8 0 0 0 4.1 1.2V7a5 5 0 0 1-2.9-1.2z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+      </a>
+      <a href="https://wa.me/4924141212179" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1-.3-2.4-1-3.7-2.3-1.5-1.5-2.4-3.2-2.6-4.2-.2-.9.1-1.5.5-1.9.3-.3.6-.4.9-.4h.5c.2 0 .3.1.5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.2.4.9 1.4 1.8 2.2 1 .9 1.8 1.2 2.1 1.3.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.4.3.1.2.1.5-.1 1z"/></svg>
+      </a>
+    </div>
+    <div class="backlinks">
+      <a href="https://www.eliasspirit.online" data-ui="bkMain"></a>
+      <a href="https://eliasspirit.github.io/elias-spirit-tarot/" data-ui="bkTarot"></a>
+      <a href="https://eliasspirit.github.io/elias-spirit-coffee/" data-ui="bkCoffee"></a>
+      <a href="https://eliasspirit.github.io/falak.html/" data-ui="bkFalak"></a>
+    </div>
+    <div class="disc" data-ui="disc"></div>
+    <div class="disc" id="footNote2"></div>
+  </div>
 </footer>
-<div id="toast" role="status"></div>
-
 <script>
-const translations={
-de:{
- brand:"ENGELWELT",heroTitle:"Deine Welt voller Engel, Hoffnung und Licht",
- heroText:"Manchmal braucht das Herz nur einen liebevollen Gedanken, einen neuen Blickwinkel oder den Mut für einen kleinen Schritt.",
- heroButton:"Meine Engelbotschaft entdecken",dailyButton:"Engel des Tages",
- messageHeading:"✧ Deine Engelbotschaft ✧",
- messageIntro:"Wähle ein Thema, das dich gerade beschäftigt. Du erhältst einen Impuls mit Hoffnung, Tipps und konkreten Schritten.",
- topicLabel:"Welches Thema liegt dir am Herzen?",moodLabel:"Wie fühlst du dich gerade?",
- getMessage:"Meine Botschaft öffnen ✨",dailyHeading:"☀ Dein Engel des Tages",
- dailyIntro:"Eine kleine Erinnerung für deinen heutigen Weg.",dailyOpen:"Meine Tagesbotschaft öffnen",
- gamesHeading:"♧ Zeit für Engelspiele",gamesIntro:"Ein bisschen lachen, nachdenken und den Alltag für einen Moment leichter machen.",
- truthHeading:"❖ Wahrheit oder Lüge?",truthIntro:"Lies die Aussage und entscheide: Ist sie wahr oder falsch?",
- trueBtn:"Wahr",falseBtn:"Lüge",nextTruthBtn:"Nächste Aussage",restartTruthBtn:"Neu starten",
- quizHeading:"✦ Das Engel-Quiz",quizIntro:"Wähle die Antwort, die am besten passt.",
- nextQuizBtn:"Nächste Frage",restartQuizBtn:"Neu starten",
- wheelHeading:"◎ Das Licht-Glücksrad",wheelIntro:"Drehe das Rad und erhalte einen kleinen Gedanken für deinen Tag.",
- spinBtn:"Jetzt drehen ✨",aboutHeading:"Über ELIAS SPIRIT",
- aboutText:"ELIAS SPIRIT ist ein Ort für Hoffnung, liebevolle Gedanken, kleine Pausen und neue Perspektiven. Die Engelbotschaften sollen dich ermutigen, deine Situation in Ruhe zu betrachten und selbst gute Entscheidungen zu treffen.",
- disclaimer:"Hinweis: Die Botschaften sind spirituelle und unterhaltsame Impulse. Sie sind keine übernatürlichen Vorhersagen und ersetzen keine medizinische, psychologische, rechtliche oder finanzielle Beratung. Bei Gefahr oder wichtigen Entscheidungen hole dir bitte passende Unterstützung.",
- footerText:"Möge heute ein kleiner Lichtblick deinen Weg begleiten. ✨",
- topics:["Liebe und Partnerschaft","Familie","Freundschaft","Sorgen und Ängste","Selbstvertrauen","Arbeit und Beruf","Geld und Alltag","Gesundheit und Wohlbefinden","Neuanfang","Entscheidungen","Vergebung und Loslassen","Persönliche Entwicklung","Einsamkeit","Hoffnung und Geduld","Respekt und Grenzen","Vertrauen","Reisen und Veränderung","Konflikte","Dankbarkeit","Zukunft","Trauer und Abschied","Motivation","Kinder und Erziehung","Frieden und Ruhe","Mut","Glück und Lebensfreude"],
- moods:["Hoffnungsvoll","Unsicher","Traurig","Besorgt","Wütend","Erschöpft","Mutig","Verwirrt","Dankbar","Einsam"],
- welcomeTitle:"Willkommen in der Engelwelt",
- welcomeText:"Ein Ort voller Hoffnung, liebevoller Gedanken und kleiner Lichtblicke.",
- languagePrompt:"Bitte wähle deine Sprache:",
- welcomeFoot:"Ein Engel öffnet dir das Fenster zu einem neuen Gedanken.",
- topicsLabel:"Themen für deine Engelbotschaft",
- truthCorrect:"Richtig! Gut aufgepasst.",
- truthWrong:"Nicht ganz. Lies die Erklärung und lerne etwas Neues.",
- next:"Weiter",finished:"Du hast alle Aussagen geschafft!",
- quizCorrect:"Sehr gut! Das ist die beste Antwort.",
- quizWrong:"Das ist nicht die passende Antwort. Versuche es weiter.",
- score:"Dein Ergebnis",dailyTitle:"Dein Lichtblick für heute",
- adviceTitle:"Ein liebevoller Rat",stepsTitle:"Deine nächsten Schritte",
- cautionTitle:"Worauf du achten solltest",rememberTitle:"Das darfst du nicht vergessen",
- close:"Schließen",riddleTitle:"Dein Engel-Rätsel",riddleAnswer:"Die Antwort lautet: "
+window.LNG=window.LNG||{};
+LNG.ar={
+code:'ar',
+ui:{
+brandSub:'عالم الملائكة',
+gsub:'عالم الملائكة',
+glangs:'العربية · English · Deutsch',
+gateNameL:'اسمك أو اسم مستعار',
+gateNameNote:'مطلوب للقراءات — رسالة اليوم بلا اسم',
+gateNamePh:'اكتب اسمك هون...',
+navhome:'الرئيسية',navdaily:'رسالة اليوم',navreading:'قراءة الملاك',navnumbers:'أرقام الملائكة',navask:'اسأل ملاكك',navhours:'الساعات',
+heroTitle:'عالم الملائكة مع إلياس سبيريت',
+heroText:'هون بتلاقي رسالة الملاك، قراءة كاملة، أرقام الملائكة، وساعاتك الأقوى. كل شي بثلاث لغات، وكل نص بيتغيّر مع الوقت، ومجاني بالكامل.',
+heroBadge:'مجاني ١٠٠٪ · عربي · إنكليزي · ألماني',
+t1:'رسالة الملاك اليوم',d1:'رسالة قصيرة بتتغيّر كل يوم، بتوصلك من الملائكة حسب يومك.',g1:'افتح رسالة اليوم',
+t2:'قراءة الملاك',d2:'سحب بطاقات الملاك وقراءة كاملة عن كل مجالات حياتك.',g2:'ابدأ القراءة',
+t3:'أرقام الملائكة',d3:'شفت رقم متكرر؟ اكتبه واعرف شو عم تحاول الملائكة تقولك.',g3:'فسّر رقمك',
+t4:'اسأل ملاكك',d4:'اكتب سؤالك وبترجعلك إشارة واضحة مع توجيه عملي.',g4:'اسأل هلق',
+t5:'ساعات الملائكة',d5:'أقوى ساعاتك وأهدأ أوقاتك خلال هالأسبوع.',g5:'شوف ساعاتك',
+t6:'الرجوع للأقسام',d6:'كل الأقسام بثلاث لغات، وكل نص بيتغيّر مع الوقت.',g6:'شوف كل شي',
+kDaily:'رسالة اليوم',tDaily:'رسالة الملاك اليوم',dDaily:'رسالة وحدة، بتتغيّر كل يوم، ومكتوبة لليوم يلي إنت فيه.',
+kRead:'قراءة كاملة',tRead:'قراءة الملاك',dRead:'اختار عدد البطاقات، اكتب اسمك، وخلّي الملائكة تحكي معك بالتفصيل.',
+kNum:'أرقام',tNum:'أرقام الملائكة',dNum:'اكتب الرقم يلي عم تشوفو متكرر، وخد تفسير كامل عن حالك هالفترة.',
+kAsk:'سؤال وجواب',tAsk:'اسأل ملاكك',dAsk:'اكتب سؤالك بصراحة، والجواب رح يكون واضح ومعه توجيه عملي.',
+kHours:'توقيت',tHours:'ساعات الملائكة',dHours:'أقوى وأهدأ ساعاتك خلال هالأسبوع، بتتغيّر مع الوقت.',
+lblSpread:'عدد البطاقات',sp1:'بطاقة وحدة',sp3:'ثلاث بطاقات',
+lblYourName:'اسمك أو اسم مستعار',
+shuffleBtn:'اسحب أوراق الملاك',shuffling:'عم نخلط أوراق الملاك...',
+lblNum:'الرقم يلي شفتو',btnNum:'فسّر الرقم',
+lblAsk:'سؤالك',btnAsk:'اسأل ملاكك',
+waitT:'إلياس عم يسأل الملائكة عنك يا {name}',
+waitNoName:'إلياس عم يسأل الملائكة عنك',
+waitSub:'خد نفس… القراءة عم تتحضّر',
+readNote:'كل نص هون بيتغيّر مع الوقت عن طريق الياس، والصفحة كل فترة بيتحقق منها.',
+footNote:'ELIAS SPIRIT — عالم الملائكة. كل القراءات مجانية، وبثلاث لغات، والنصوص بتتغيّر مع الوقت.',
+bkMain:'الموقع الرسمي',bkTarot:'قراءة التاروت',bkCoffee:'قراءة الفنجان',bkFalak:'الأبراج والتوقعات',
+disc:'القراءات والتفسيرات هون للتأمل والترفيه، وما بتستبدل أي نصيحة طبية أو مالية أو قانونية.',
+ask:{t:'قبل ما نبلّش، شو اسمك؟',p:'اكتب اسمك أو اسم مستعار، ومنستعملو بقراءتك.',b:'يلا نبلّش',n:'مطلوب لكل القراءات ما عدا رسالة اليوم.'}
 },
+angels:[
+{n:'ميخائيل',dom:'الحماية والقوة',sym:'☀',msg:'إنت محمي أكتر مما بتتصوّر، واللي عم يخوّفك اليوم بيهدا قبل نهاية الأسبوع.'},
+{n:'جبرائيل',dom:'البشارة والأمل',sym:'☾',msg:'خبر حلو عم يتشكّل بهدوء، وما لازم تحكي عنّو قبل ما يصير.'},
+{n:'رافائيل',dom:'الشفاء والراحة',sym:'✚',msg:'جسمك بدو راحة أكتر من أي دوا، ونام أبكر هالليلة.'},
+{n:'أورييل',dom:'النور والحكمة',sym:'✦',msg:'الجواب يلي عم تدوّر عليه قريب منك، بس إنت عم تسأل بمكان غلط.'},
+{n:'ساندالفون',dom:'الصلاة والسلام',sym:'✧',msg:'صلاتك مسموعة، حتى لو حسّيت إنّ ما في حدا سامعك.'},
+{n:'هامييل',dom:'الحب والوئام',sym:'✶',msg:'قلبك عم يتحرّك ناحية الشخص الصح، بس خد وقتك قبل ما تحكي.'},
+{n:'زادكيل',dom:'الصبر والفرج',sym:'❈',msg:'الضيق يلي إنت فيه إلو نهاية قريبة، وما عليك تعمل شي مستعجل.'},
+{n:'باركييل',dom:'الرزق والبركة',sym:'✵',msg:'رزقك عم يجي من طريق ما كنت متوقّعو، فخلي عينك مفتوحة.'},
+{n:'أزريل',dom:'التحوّل والتغيير',sym:'✷',msg:'شي عم يخلص بحياتك ليفتح مكان لشي أحسن منّو بكتير.'},
+{n:'كامييل',dom:'العيلة والبيت',sym:'❋',msg:'حدّ من أهلك عم يحتاج منك سؤال بسيط، وإنت عم تأجّلو.'},
+{n:'يهودييل',dom:'القوة الداخلية',sym:'✹',msg:'إنت أقوى من هالموقف، وتذكّر إنّك مرقت بأصعب منّو.'},
+{n:'ملاك السلام',dom:'السلام الداخلي',sym:'⋆',msg:'الهدوء يلي عم تدوّر عليه جواك، مش برا، وبيبلّش بقرار صغير.'}
+],
+nums:{
+1:'الرقم واحد بيقولك إنّك على بداية طريق جديد، وما لازم تنتظر إذن من حدا لتبلّش.',
+2:'الرقم تنين إشارة توازن: في علاقة أو قرار بدو طرفين، وما بتقدر تمشي لحالك.',
+3:'الرقم تلاتة بيقولك إنّ كلامك إلو تأثير أقوى من ما بتتوقّع، فاختار كلماتك.',
+4:'الرقم أربعة بيرجّعك للأساس: بيت، شغل، صحة، وراحة — رتّب وحدة منهن هالأسبوع.',
+5:'الرقم خمسة إشارة تغيير جاي، وما لازم تقاومو، بس جهّز حالك إلو.',
+6:'الرقم ستة بيركّز على البيت والعيلة، وفي حدّ قريب بدو منك حضور مش فلوس.',
+7:'الرقم سبعة بيقولك خد وقت للصمت، لأنّ الجواب رح يجيك بوقت السكوت مش بالكلام.',
+8:'الرقم تمانية إشارة رزق ومسؤولية مع بعض، فخد قرارك المالي بعقل مش بعاطفة.',
+9:'الرقم تسعة بيقولك شي عم يخلص، وما لازم تمسك فيه لمجرد إنّك متعوّد عليه.'
+},
+ask:{open:['سؤالك وصل، والجواب واضح أكتر مما بتتوقّع.','الملائكة سمعت سؤالك، وبدها توصلك الإشارة بهدوء.','خلّينا نحكي بصراحة، لأنّ سؤالك إلو جواب مباشر.'],ans:[
+'الجواب نعم، بس التوقيت أهم من الشكل: استنّى شوية وبعدها تحرّك.',
+'الجواب لا هالمرة، وهاد مش رفض، هيدا حماية من شي ما كنت شايفو.',
+'الطريق مفتوح، بس بدو منك خطوة أولى إنت عم تأجّلها.',
+'ما في جواب نهائي هلق، والسبب إنّ القرار مش بإيدك وحدك.',
+'إنت عارف الجواب من جوّاتك، والسؤال نفسه هوّ الإشارة.',
+'رح يصير، بس بعد تغيير صغير بترتيب أولوياتك.',
+'الأحسن تنتظر أسبوع، وبعدها القرار بيصير أوضح بكتير.',
+'اللي عم تخاف منّو ما رح يصير، واللي عم تتجاهلو هوّ اللي لازم تشتغل عليه.'
+],close:['خد هالجواب وطبّقو خلال هالأسبوع، مش بعد سنة.','ارجع اسأل بوقت تاني، لأنّ الجواب بيتغيّر مع الوقت.','إنت على الطريق الصح، بس بدك تصبر على حالك شوي.']},
+hours:{days:['الأحد','التنين','التلاتا','الأربع','الخميس','الجمعة','السبت'],
+ranges:['٥ – ٧ صبح','٧ – ٩ صبح','٩ – ١١ صبح','١١ – ١ ظهر','١ – ٣ بعد الظهر','٣ – ٥ بعد الظهر','٥ – ٧ مسا','٧ – ٩ مسا','٩ – ١١ ليل'],
+qual:{best:'أقوى وقت',calm:'وقت هادي',low:'وقت ثقيل'}},
+narr:{
+open:['{name}، خلّيني إحكيلك شو الملائكة عم تقول عنك اليوم، وإنت تسمع بهدوء.','{name}، في كلام منّو حلو ومنّو صعب، بس كلّو إلك إنت.','{name}، هالوقت من حياتك إلو معنى، ورح تفهمو بعد شوي.','{name}، خد نفس عميق، لأنّ هالقراءة بدها توصلك كاملة مش ناقصة.','{name}، إنت مش لحالك بهالطريق، وهيدا أهم شي لازم تعرفو اليوم.'],
+openN:['خلّيني إحكيلك شو الملائكة عم تقول عنك اليوم، وإنت تسمع بهدوء.','في كلام منّو حلو ومنّو صعب، بس كلّو إلك إنت.','هالوقت من حياتك إلو معنى، ورح تفهمو بعد شوي.','إنت مش لحالك بهالطريق، وهيدا أهم شي لازم تعرفو اليوم.'],
+lead:{now:'خلّينا نبلّش من وين إنت واقف اليوم.',self:'وبالنسبة لحالك إنت، في شي لازم ينقال.',love:'وبعدين القلب، لأنّو أول شي بيسألو عنّو.',work:'وهون لازم نحكي عن شغلك وطريقك.',money:'والرزق كمان إلو كلمة اليوم.',health:'وصحتك، الملائكة ما بتمرق عليها بسرعة.',family:'وبالبيت، في تفصيل صغير بيفرق كتير.',friends:'والناس يلي حواليك إلهم دور هالفترة.',spirit:'وروحك، هيدي أهم من كل شي تاني.',study:'وبالتعلّم، في باب عم يفتح.',warn:'بس خلّيني حذّرك من كام شي، لأنّ التحذير رحمة.',timing:'وبالتوقيت، هيدا أحسن شي عندك هالفترة.'},
+areas:{
+love:['القلب عندك عم يطلب صدق، مش كلام حلو، فاحكي بصراحة ولو خفّفت من المجاملة.','في حدّ عم يفكّر فيك أكتر مما بيّن، ورسالة بسيطة منك بتفتح الباب.','إذا إنت مرتبط، خصّص وقت للتفاصيل الصغيرة لأنّها هي اللي بتحمي العلاقة.','غيرة أو سوء فهم قديم بحاجة تنحكى مرة وخلص، وإلا رح يرجع كل شهر.'],
+work:['الشغل عم يطلب منك تنظيم أكتر، وترتيب أولوياتك رح يوفّر عليك تعب كبير.','حدّ بالشغل عم يراقب أداءك بإعجاب، فما تخبّي إنجازاتك.','مشروع كان واقف رح يتحرّك بعد اتصال أو رسالة لازم تبعتا هالأسبوع.','فرصة تعلّم جديدة رح تفتحلك باب رزق أحسن بعد شوية صبر.'],
+money:['مصاريف صغيرة عم تتجمّع وتعمل مبلغ كبير، فراقب مشترياتك اليومية.','في مبلغ رح يرجعلك أو ربح بسيط جاي من تعب قديم.','لا تقرض حدّ هالفترة إلا إذا إنت مستعد تخسّر المبلغ بلا زعل.','قرار مالي عم تأجّلو من فترة، والتأجيل عم يكلّفك أكتر من القرار نفسه.'],
+health:['جسمك عم يحكي معك بهدوء، نام أبكر شوي ورح تحسّ فرق واضح.','تعبك مش من الشغل، من كتر ما إنت عم تحمل هموم غيرك.','المشي عشر دقايق بالنهار بيعمل أكتر من أي كلام عن رجيم.','شدّ الرقبة والكتاف عندك علامة إنّك عم تفكّر كتير بلا ما تهدى.'],
+family:['بالبيت، حدّ من الأهل عم يحتاج منك سؤال بسيط أكتر من نصيحة.','خلاف قديم بالعيلة إنت قادر تسكّرو بكلمة وحدة، بس لازم تختار وقت مناسب.','زيارة أو اتصال كنت عم تأجّلو رح يفرق كتير مع حدّ قريب.','ما تتحمّل مسؤولية كل شي بالبيت، التوزيع بيخفف عنك وعنهم.'],
+friends:['صاحب قديم رح يرجع للتواصل، وهاد الشي رح يفاجئك.','حدّ من دايرتك عم يمدحك من ورا ضهرك، إنت أحسن مما بتظن.','صاحب عم ياخد منك أكتر مما بيعطي، ما لازم تقطع، بس لازم توضّح حدودك.','طلعة بسيطة مع ناس منيحين رح تعيدلك طاقتك أكتر من أي راحة.'],
+spirit:['السلام الداخلي عندك هالفترة مرتبط بقرار ما أخدتو بعد.','في شي عم تعملو بلا اقتناع، وروحك حاسّة فيه.','دقيقة سكوت بالنهار بتسوى أكتر من ساعة كلام.','إنت عم تكبر روحياً بلا ما تحسّ، لأنّك صرت تسامح أسرع من قبل.'],
+study:['تعلّم شي جديد هالفترة رح يفتحلك باب رزق بعد شهور.','إنت بتفهم أسرع لما تسمع مش لما تقرا، استعمل هالشي لصالحك.','امتحان أو تقييم قريب، ثقتك أكبر من تحضيرك، وازن بينهم.','سؤال كنت خايف تسألو هو مفتاح المواضيع يلي ما فهمتها.'],
+self:['إنت بمرحلة بين شي خلص وشي لسا ما بلّش، وهالمرحلة مربكة بس أساسية.','الطاقة عندك هالفترة مش هادية، في شي عم يتحرّك جوّاتك بلا ما تلاقيلو اسم.','إنت عم تحاول توازن بين يلي بدك ياه ويلي الناس بتتوقّعو منك، وهون التعب الحقيقي.','إنت أحسن حالاً مما كنت قبل سنة، بس ما حدا قالك، فخلّيني قولها.']
+},
+warn:['لا تحكي شي بوقت الغضب، كلمة وحدة بتكلّفك علاقة كاملة.','إنت عم تعطي ثقة بسرعة لناس ما جرّبتهم، خد وقتك معهم.','المبلغ يلي رح تصرفو على شي كمالي، فكّر فيه مرتين قبل ما تدفع.','شي عم تتجاهلو بصحتك من فترة، ما عاد ينفع يتأجّل أكتر.','وعود كتير عم توعد فيها حالك، اختار وحدة وخلّصها قبل ما تبلّش غيرها.'],
+timing:['أحسن وقت عندك هالأسبوع الصبح الباكر، وقت يكون العالم لسا ساكت.','القرارات المالية أحسن تأخذها بعد الظهر، مش عالريق.','أقوى نهار عندك هالفترة نهار الأربع، وأهدأ نهار نهار السبت مسا.','بين الخمسة والسبعة مسا عندك أوضح أفكار، استغل هالوقت.','أول ساعة بعد ما تفيق، لا تفتح فيها التلفون، هيدا وقتك إنت.'],
+close:['هيدي قراءتك اليوم، وإذا رجعت تفتحها بوقت تاني رح تلاقي كلام غير.','خد من هالحكي يلي بيفيدك اليوم، والباقي رح يوضح لحالو مع الأيام.','إنت أقوى مما بتظن، وأضعف بس بالأشياء يلي ما لازم تحملها.','خلّي هالرسالة معك، وارجع إلها لما تحتاج تذكّر حالك إنّك على الطريق الصح.']
+}
+};
+window.LNG=window.LNG||{};
+LNG.en={
+code:'en',
+ui:{
+brandSub:'Angel World',
+gsub:'Angel World',
+glangs:'العربية · English · Deutsch',
+gateNameL:'Your name or a pseudonym',
+gateNameNote:'Required for readings — the daily message needs no name',
+gateNamePh:'Write your name here...',
+navhome:'Home',navdaily:'Daily message',navreading:'Angel reading',navnumbers:'Angel numbers',navask:'Ask your angel',navhours:'Hours',
+heroTitle:'Angel World with Elias Spirit',
+heroText:'Here you find the angel message, a full reading, angel numbers and your strongest hours. Everything in three languages, every text changes with time, and it is all free.',
+heroBadge:'100% free · Arabic · English · German',
+t1:'Message of the day',d1:'A short message that changes every day, sent to you for the day you are in.',g1:'Open today message',
+t2:'Angel reading',d2:'Draw angel cards and receive a full reading across every area of your life.',g2:'Start the reading',
+t3:'Angel numbers',d3:'Seeing a number again and again? Write it and learn what the angels are saying.',g3:'Read your number',
+t4:'Ask your angel',d4:'Write your question and receive a clear sign with practical guidance.',g4:'Ask now',
+t5:'Angel hours',d5:'Your strongest hours and calmest moments during this week.',g5:'See your hours',
+t6:'All sections',d6:'Every section in three languages, and every text changes with time.',g6:'See everything',
+kDaily:'Daily message',tDaily:'The angel message today',dDaily:'One message, changing every day, written for the day you are living.',
+kRead:'Full reading',tRead:'Angel reading',dRead:'Choose how many cards, write your name, and let the angels speak to you in detail.',
+kNum:'Numbers',tNum:'Angel numbers',dNum:'Write the number you keep seeing and receive a full interpretation of your period.',
+kAsk:'Question and answer',tAsk:'Ask your angel',dAsk:'Write your question honestly, and the answer will be clear with practical guidance.',
+kHours:'Timing',tHours:'Angel hours',dHours:'Your strongest and calmest hours this week, changing with time.',
+lblSpread:'Number of cards',sp1:'One card',sp3:'Three cards',
+lblYourName:'Your name or a pseudonym',
+shuffleBtn:'Draw the angel cards',shuffling:'Shuffling the angel cards...',
+lblNum:'The number you saw',btnNum:'Read the number',
+lblAsk:'Your question',btnAsk:'Ask your angel',
+waitT:'Elias is asking the angels about you, {name}',
+waitNoName:'Elias is asking the angels about you',
+waitSub:'Take a breath… your reading is being prepared',
+readNote:'Every text here changes with the passing of time through Elias, and the page is checked regularly.',
+footNote:'ELIAS SPIRIT — Angel World. All readings are free, in three languages, and the texts change with time.',
+bkMain:'Main website',bkTarot:'Tarot reading',bkCoffee:'Coffee cup reading',bkFalak:'Zodiac and forecasts',
+disc:'Readings and interpretations here are for reflection and entertainment, and do not replace medical, financial or legal advice.',
+ask:{t:'Before we begin, what is your name?',p:'Write your name or a pseudonym, and we use it in your reading.',b:'Let us begin',n:'Required for every reading except the daily message.'}
+},
+angels:[
+{n:'Michael',dom:'Protection and strength',sym:'☀',msg:'You are more protected than you imagine, and what frightens you today settles before the week ends.'},
+{n:'Gabriel',dom:'Good news and hope',sym:'☾',msg:'Good news is forming quietly, and you should not speak of it before it happens.'},
+{n:'Raphael',dom:'Healing and rest',sym:'✚',msg:'Your body needs rest more than any medicine, so sleep earlier tonight.'},
+{n:'Uriel',dom:'Light and wisdom',sym:'✦',msg:'The answer you are looking for is close, but you are asking in the wrong place.'},
+{n:'Sandalphon',dom:'Prayer and peace',sym:'✧',msg:'Your prayer is heard, even when you feel that nobody listens.'},
+{n:'Hamiel',dom:'Love and harmony',sym:'✶',msg:'Your heart is moving toward the right person, but take your time before you speak.'},
+{n:'Zadkiel',dom:'Patience and relief',sym:'❈',msg:'The narrow place you are in has a near ending, and you do not need to rush anything.'},
+{n:'Barachiel',dom:'Provision and blessing',sym:'✵',msg:'Your provision is coming from a road you did not expect, so keep your eyes open.'},
+{n:'Azrael',dom:'Change and transformation',sym:'✷',msg:'Something is ending in your life to make room for something far better.'},
+{n:'Camiel',dom:'Family and home',sym:'❋',msg:'Someone in your family needs a simple question from you, and you keep delaying it.'},
+{n:'Jehudiel',dom:'Inner strength',sym:'✹',msg:'You are stronger than this situation, and remember you have passed through harder.'},
+{n:'Angel of peace',dom:'Inner peace',sym:'⋆',msg:'The calm you are looking for is inside you, not outside, and it starts with one small decision.'}
+],
+nums:{
+1:'Number one tells you that you stand at a new beginning, and you do not need anyone permission to start.',
+2:'Number two is a sign of balance: a relationship or a decision needs two sides, and you cannot walk it alone.',
+3:'Number three says your words carry more weight than you expect, so choose them carefully.',
+4:'Number four returns you to the basics: home, work, health and rest — settle one of them this week.',
+5:'Number five signals a change that is coming, and you should not resist it, only prepare for it.',
+6:'Number six focuses on home and family, and someone close needs your presence more than your money.',
+7:'Number seven asks you for silence, because the answer arrives in quiet, not in talk.',
+8:'Number eight is provision and responsibility together, so take your money decision with reason, not emotion.',
+9:'Number nine says something is ending, and you should not hold it only because you are used to it.'
+},
+ask:{open:['Your question arrived, and the answer is clearer than you expect.','The angels heard your question, and the sign will reach you calmly.','Let us speak honestly, because your question has a direct answer.'],ans:[
+'The answer is yes, but the timing matters more than the shape: wait a little, then move.',
+'The answer is no this time, and that is not rejection, it is protection from something you could not see.',
+'The road is open, but it needs a first step that you keep postponing.',
+'There is no final answer yet, because the decision is not yours alone.',
+'You already know the answer inside you, and the question itself is the sign.',
+'It will happen, but after a small change in how you order your priorities.',
+'Better to wait one week, and then the decision becomes far clearer.',
+'What you fear will not happen, and what you ignore is exactly what you must work on.'
+],close:['Take this answer and apply it this week, not next year.','Ask again at another time, because the answer changes with time.','You are on the right road, you only need to be patient with yourself.']},
+hours:{days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ranges:['5 – 7 am','7 – 9 am','9 – 11 am','11 am – 1 pm','1 – 3 pm','3 – 5 pm','5 – 7 pm','7 – 9 pm','9 – 11 pm'],
+qual:{best:'Strongest hour',calm:'Calm hour',low:'Heavy hour'}},
+narr:{
+open:['{name}, let me tell you what the angels are saying about you today, and listen calmly.','{name}, some of these words are sweet and some are hard, but all of them are for you.','{name}, this period of your life has a meaning, and you will understand it shortly.','{name}, take a deep breath, because this reading needs to reach you whole.','{name}, you are not alone on this road, and that is the most important thing today.'],
+openN:['Let me tell you what the angels are saying about you today, and listen calmly.','Some of these words are sweet and some are hard, but all of them are for you.','This period of your life has a meaning, and you will understand it shortly.','You are not alone on this road, and that is the most important thing today.'],
+lead:{now:'Let us begin with where you are standing today.',self:'And about you yourself, something must be said.',love:'Then the heart, because it is the first thing asked about.',work:'Here we must speak about your work and your road.',money:'And provision has its word today as well.',health:'And your health, the angels do not pass over it quickly.',family:'At home, a small detail makes a big difference.',friends:'And the people around you have a role in this period.',spirit:'And your spirit, which matters more than anything else.',study:'And in learning, a door is opening.',warn:'But let me warn you about a few things, because a warning is mercy.',timing:'And about timing, this is what works best for you now.'},
+areas:{
+love:['Your heart is asking for honesty, not sweet words, so speak plainly even if you soften the flattery.','Someone thinks of you more than they show, and a simple message from you opens the door.','If you are in a relationship, make time for the small details, because they are what protect it.','An old jealousy or misunderstanding needs one honest conversation, otherwise it returns every month.'],
+work:['Work is asking you for more order, and arranging your priorities will save you great effort.','Someone at work watches your performance with admiration, so do not hide your achievements.','A project that was standing still will move after a call or a message you must send this week.','A new learning chance will open a better door for you after a little patience.'],
+money:['Small expenses are gathering into a large amount, so watch your daily purchases.','An amount will come back to you, or a small gain from old effort.','Do not lend anyone in this period unless you are ready to lose the amount without anger.','A financial decision you keep delaying is costing you more than the decision itself.'],
+health:['Your body is speaking to you quietly, sleep a little earlier and you will feel a clear difference.','Your tiredness is not from work, it is from carrying the worries of others.','Ten minutes of walking in daylight does more than any talk about diet.','The tension in your neck and shoulders is a sign you think too much without pausing.'],
+family:['At home, someone in your family needs a simple question from you more than advice.','An old family tension you can close with one sentence, but you must choose the right moment.','A visit or a call you keep delaying will matter a great deal to someone close.','You do not have to carry every responsibility at home, sharing lightens you and them.'],
+friends:['An old friend will come back into contact, and it will surprise you.','Someone in your circle praises you when you are not there, you are better than you think.','A friend takes more than they give, you do not need to cut them off, only set your limits.','A simple evening with good people restores your energy more than rest.'],
+spirit:['Your inner peace in this period is tied to a decision you have not made yet.','There is something you do without conviction, and your spirit feels it.','A minute of silence in the day is worth more than an hour of talk.','You are growing quietly, because you forgive faster than you used to.'],
+study:['Learning something new now will open a door of provision for you in a few months.','You understand faster by hearing than by reading, use that in your favour.','A test or an evaluation is close, your confidence is ahead of your preparation, balance them.','The question you were afraid to ask is the key to what you did not understand.'],
+self:['You are between something that ended and something that has not begun, and that space is confusing but necessary.','Your energy is not calm in this period, something moves inside you without a name yet.','You are trying to balance what you want with what people expect, and that is where the real tiredness lives.','You are better than you were a year ago, nobody told you, so let me say it.']
+},
+warn:['Do not speak in anger, one sentence can cost you a whole relationship.','You trust people too quickly before they are tested, give them time.','The money you are about to spend on something optional deserves a second thought.','Something in your health you have ignored for a while can no longer wait.','You promise yourself too many things, choose one and finish it before starting another.'],
+timing:['Your best hour this week is early morning, while the world is still quiet.','Money decisions are better after noon, not on an empty stomach.','Your strongest day is Wednesday, your calmest is Saturday evening.','Between five and seven in the evening your thinking is clearest, use that window.','Do not open your phone in the first hour after waking, that hour belongs to you.'],
+close:['This is your reading today, and if you open it at another time you will find different words.','Take what serves you today, the rest will explain itself in the coming days.','You are stronger than you think, and weaker only in what you were never meant to carry.','Keep this message near you, and return to it when you need to remember you are on the right road.']
+}
+};
+window.LNG=window.LNG||{};
+LNG.de={
+code:'de',
+ui:{
+brandSub:'Engelwelt',
+gsub:'Engelwelt',
+glangs:'العربية · English · Deutsch',
+gateNameL:'Dein Name oder ein Pseudonym',
+gateNameNote:'Pflicht für Legungen — die Tagesbotschaft braucht keinen Namen',
+gateNamePh:'Schreib deinen Namen hier...',
+navhome:'Start',navdaily:'Tagesbotschaft',navreading:'Engellegung',navnumbers:'Engelzahlen',navask:'Frag deinen Engel',navhours:'Stunden',
+heroTitle:'Engelwelt mit Elias Spirit',
+heroText:'Hier findest du die Engelbotschaft, eine vollständige Legung, Engelzahlen und deine stärksten Stunden. Alles in drei Sprachen, jeder Text verändert sich mit der Zeit, und alles ist kostenlos.',
+heroBadge:'100% kostenlos · Arabisch · Englisch · Deutsch',
+t1:'Botschaft des Tages',d1:'Eine kurze Botschaft, die sich täglich ändert, für den Tag, in dem du bist.',g1:'Heutige Botschaft öffnen',
+t2:'Engellegung',d2:'Ziehe Engelkarten und erhalte eine vollständige Legung über alle Lebensbereiche.',g2:'Legung beginnen',
+t3:'Engelzahlen',d3:'Du siehst eine Zahl immer wieder? Schreib sie und erfahre, was die Engel sagen.',g3:'Zahl deuten',
+t4:'Frag deinen Engel',d4:'Schreib deine Frage und erhalte ein klares Zeichen mit praktischer Führung.',g4:'Jetzt fragen',
+t5:'Engelstunden',d5:'Deine stärksten Stunden und ruhigsten Momente in dieser Woche.',g5:'Stunden ansehen',
+t6:'Alle Bereiche',d6:'Jeder Bereich in drei Sprachen, und jeder Text verändert sich mit der Zeit.',g6:'Alles ansehen',
+kDaily:'Tagesbotschaft',tDaily:'Die Engelbotschaft heute',dDaily:'Eine Botschaft, die sich täglich ändert und für den Tag geschrieben ist, den du lebst.',
+kRead:'Vollständige Legung',tRead:'Engellegung',dRead:'Wähle die Anzahl der Karten, schreib deinen Namen und lass die Engel ausführlich zu dir sprechen.',
+kNum:'Zahlen',tNum:'Engelzahlen',dNum:'Schreib die Zahl, die du immer wieder siehst, und erhalte eine vollständige Deutung deiner Zeit.',
+kAsk:'Frage und Antwort',tAsk:'Frag deinen Engel',dAsk:'Schreib deine Frage ehrlich, und die Antwort kommt klar mit praktischer Führung.',
+kHours:'Zeitpunkt',tHours:'Engelstunden',dHours:'Deine stärksten und ruhigsten Stunden diese Woche, veränderlich mit der Zeit.',
+lblSpread:'Anzahl der Karten',sp1:'Eine Karte',sp3:'Drei Karten',
+lblYourName:'Dein Name oder ein Pseudonym',
+shuffleBtn:'Engelkarten ziehen',shuffling:'Die Engelkarten werden gemischt...',
+lblNum:'Die Zahl, die du gesehen hast',btnNum:'Zahl deuten',
+lblAsk:'Deine Frage',btnAsk:'Frag deinen Engel',
+waitT:'Elias fragt die Engel nach dir, {name}',
+waitNoName:'Elias fragt die Engel nach dir',
+waitSub:'Atme einmal… deine Legung wird vorbereitet',
+readNote:'Jeder Text hier verändert sich mit der Zeit durch Elias, und die Seite wird regelmäßig geprüft.',
+footNote:'ELIAS SPIRIT — Engelwelt. Alle Legungen sind kostenlos, in drei Sprachen, und die Texte verändern sich mit der Zeit.',
+bkMain:'Hauptseite',bkTarot:'Tarotlegung',bkCoffee:'Kaffeesatzlesen',bkFalak:'Sternzeichen und Prognosen',
+disc:'Legungen und Deutungen hier dienen der Reflexion und Unterhaltung und ersetzen keine medizinische, finanzielle oder rechtliche Beratung.',
+ask:{t:'Bevor wir beginnen, wie heißt du?',p:'Schreib deinen Namen oder ein Pseudonym, wir nutzen ihn in deiner Legung.',b:'Los geht es',n:'Pflicht für jede Legung außer der Tagesbotschaft.'}
+},
+angels:[
+{n:'Michael',dom:'Schutz und Kraft',sym:'☀',msg:'Du bist besser geschützt als du denkst, und was dich heute ängstigt, beruhigt sich vor Wochenende.'},
+{n:'Gabriel',dom:'Frohe Botschaft und Hoffnung',sym:'☾',msg:'Eine gute Nachricht entsteht leise, und du solltest nicht davon sprechen, bevor sie da ist.'},
+{n:'Raphael',dom:'Heilung und Ruhe',sym:'✚',msg:'Dein Körper braucht Ruhe mehr als jedes Medikament, schlafe heute früher.'},
+{n:'Uriel',dom:'Licht und Weisheit',sym:'✦',msg:'Die Antwort, die du suchst, ist nah, aber du fragst am falschen Ort.'},
+{n:'Sandalphon',dom:'Gebet und Frieden',sym:'✧',msg:'Dein Gebet ist erhört, auch wenn du fühlst, dass niemand zuhört.'},
+{n:'Hamiel',dom:'Liebe und Harmonie',sym:'✶',msg:'Dein Herz bewegt sich zum richtigen Menschen, aber nimm dir Zeit, bevor du sprichst.'},
+{n:'Zadkiel',dom:'Geduld und Erleichterung',sym:'❈',msg:'Die Enge, in der du bist, endet bald, und du musst nichts überstürzen.'},
+{n:'Barachiel',dom:'Versorgung und Segen',sym:'✵',msg:'Deine Versorgung kommt über einen Weg, den du nicht erwartet hast, halte die Augen offen.'},
+{n:'Azrael',dom:'Wandel und Veränderung',sym:'✷',msg:'Etwas endet in deinem Leben, damit Platz für etwas viel Besseres entsteht.'},
+{n:'Camiel',dom:'Familie und Zuhause',sym:'❋',msg:'Jemand in deiner Familie braucht eine einfache Frage von dir, und du verschiebst sie.'},
+{n:'Jehudiel',dom:'Innere Kraft',sym:'✹',msg:'Du bist stärker als diese Situation, und du hast Schwereres schon überstanden.'},
+{n:'Engel des Friedens',dom:'Innerer Frieden',sym:'⋆',msg:'Die Ruhe, die du suchst, ist in dir und nicht draußen, sie beginnt mit einer kleinen Entscheidung.'}
+],
+nums:{
+1:'Die Eins sagt dir, dass du an einem neuen Anfang stehst, und du brauchst keine Erlaubnis, um zu beginnen.',
+2:'Die Zwei ist ein Zeichen der Balance: eine Beziehung oder Entscheidung braucht zwei Seiten, allein geht es nicht.',
+3:'Die Drei sagt, dass deine Worte mehr Gewicht haben als du denkst, wähle sie sorgfältig.',
+4:'Die Vier bringt dich zum Fundament zurück: Zuhause, Arbeit, Gesundheit und Ruhe — ordne eines davon diese Woche.',
+5:'Die Fünf zeigt eine Veränderung an, die kommt, du musst sie nicht bekämpfen, nur dich vorbereiten.',
+6:'Die Sechs richtet sich auf Zuhause und Familie, und jemand Nahes braucht deine Nähe mehr als dein Geld.',
+7:'Die Sieben bittet dich um Stille, denn die Antwort kommt in der Ruhe und nicht im Gespräch.',
+8:'Die Acht ist Versorgung und Verantwortung zugleich, triff deine Geldentscheidung mit Verstand, nicht mit Gefühl.',
+9:'Die Neun sagt, dass etwas endet, und du solltest es nicht festhalten, nur weil du daran gewöhnt bist.'
+},
+ask:{open:['Deine Frage ist angekommen, und die Antwort ist klarer als du erwartest.','Die Engel haben deine Frage gehört, und das Zeichen erreicht dich ruhig.','Sprechen wir ehrlich, denn deine Frage hat eine direkte Antwort.'],ans:[
+'Die Antwort ist ja, aber der Zeitpunkt ist wichtiger als die Form: warte etwas, dann bewege dich.',
+'Die Antwort ist diesmal nein, und das ist keine Ablehnung, sondern Schutz vor etwas, das du nicht sahst.',
+'Der Weg ist offen, aber er braucht einen ersten Schritt, den du immer verschiebst.',
+'Es gibt noch keine endgültige Antwort, weil die Entscheidung nicht allein bei dir liegt.',
+'Du kennst die Antwort in dir längst, und die Frage selbst ist das Zeichen.',
+'Es wird geschehen, aber nach einer kleinen Änderung in der Ordnung deiner Prioritäten.',
+'Besser eine Woche warten, dann wird die Entscheidung viel klarer.',
+'Was du fürchtest, wird nicht geschehen, und was du ignorierst, ist genau das, woran du arbeiten musst.'
+],close:['Nimm diese Antwort und setze sie diese Woche um, nicht nächstes Jahr.','Frage zu einer anderen Zeit erneut, denn die Antwort verändert sich mit der Zeit.','Du bist auf dem richtigen Weg, du musst nur geduldig mit dir sein.']},
+hours:{days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+ranges:['5 – 7 Uhr','7 – 9 Uhr','9 – 11 Uhr','11 – 13 Uhr','13 – 15 Uhr','15 – 17 Uhr','17 – 19 Uhr','19 – 21 Uhr','21 – 23 Uhr'],
+qual:{best:'Stärkste Stunde',calm:'Ruhige Stunde',low:'Schwere Stunde'}},
+narr:{
+open:['{name}, lass mich dir sagen, was die Engel heute über dich sprechen, und höre ruhig zu.','{name}, manche dieser Worte sind süß und manche hart, aber alle sind für dich.','{name}, diese Zeit deines Lebens hat einen Sinn, und du wirst ihn bald verstehen.','{name}, atme tief, denn diese Legung muss dich vollständig erreichen.','{name}, du bist auf diesem Weg nicht allein, und das ist heute das Wichtigste.'],
+openN:['Lass mich dir sagen, was die Engel heute über dich sprechen, und höre ruhig zu.','Manche dieser Worte sind süß und manche hart, aber alle sind für dich.','Diese Zeit deines Lebens hat einen Sinn, und du wirst ihn bald verstehen.','Du bist auf diesem Weg nicht allein, und das ist heute das Wichtigste.'],
+lead:{now:'Fangen wir dort an, wo du heute stehst.',self:'Und zu dir selbst muss etwas gesagt werden.',love:'Dann das Herz, denn danach wird zuerst gefragt.',work:'Hier müssen wir über deine Arbeit und deinen Weg sprechen.',money:'Auch die Versorgung hat heute ihr Wort.',health:'Und deine Gesundheit, die Engel gehen nicht schnell darüber hinweg.',family:'Zu Hause macht ein kleines Detail einen großen Unterschied.',friends:'Und die Menschen um dich haben jetzt eine Rolle.',spirit:'Und deine Seele, die mehr zählt als alles andere.',study:'Und im Lernen öffnet sich eine Tür.',warn:'Aber lass mich dich vor einigem warnen, denn eine Warnung ist Barmherzigkeit.',timing:'Und zum Zeitpunkt, das passt jetzt am besten zu dir.'},
+areas:{
+love:['Dein Herz fragt nach Ehrlichkeit, nicht nach süßen Worten, sprich klar, auch wenn du die Schmeichelei milderst.','Jemand denkt mehr an dich, als er zeigt, und eine einfache Nachricht von dir öffnet die Tür.','Wenn du in einer Beziehung bist, nimm dir Zeit für die kleinen Details, denn sie schützen sie.','Eine alte Eifersucht oder ein Missverständnis braucht ein ehrliches Gespräch, sonst kehrt es monatlich zurück.'],
+work:['Die Arbeit verlangt mehr Ordnung von dir, und deine Prioritäten zu ordnen spart dir große Mühe.','Jemand bei der Arbeit beobachtet deine Leistung mit Bewunderung, verstecke deine Erfolge nicht.','Ein Projekt, das stillstand, bewegt sich nach einem Anruf oder einer Nachricht, die du diese Woche senden musst.','Eine neue Lernchance öffnet dir nach etwas Geduld eine bessere Tür.'],
+money:['Kleine Ausgaben sammeln sich zu einem großen Betrag, achte auf deine täglichen Einkäufe.','Ein Betrag kommt zu dir zurück oder ein kleiner Gewinn aus alter Mühe.','Verleihe in dieser Zeit niemandem Geld, außer du bist bereit, es ohne Ärger zu verlieren.','Eine Geldentscheidung, die du verschiebst, kostet dich mehr als die Entscheidung selbst.'],
+health:['Dein Körper spricht leise mit dir, schlafe etwas früher und du spürst einen klaren Unterschied.','Deine Müdigkeit kommt nicht von der Arbeit, sondern davon, dass du Sorgen anderer trägst.','Zehn Minuten Gehen am Tageslicht bewirken mehr als jedes Gespräch über Diäten.','Die Spannung in Nacken und Schultern zeigt, dass du zu viel denkst, ohne innezuhalten.'],
+family:['Zu Hause braucht jemand aus deiner Familie eine einfache Frage von dir mehr als einen Rat.','Einen alten Familienkonflikt kannst du mit einem Satz schließen, wähle nur den richtigen Moment.','Ein Besuch oder Anruf, den du verschiebst, wird für einen nahen Menschen viel bedeuten.','Du musst nicht jede Verantwortung zu Hause tragen, Teilen entlastet dich und die anderen.'],
+friends:['Ein alter Freund meldet sich wieder, und das wird dich überraschen.','Jemand aus deinem Kreis lobt dich, wenn du nicht dabei bist, du bist besser als du denkst.','Ein Freund nimmt mehr, als er gibt, du musst nicht abbrechen, nur Grenzen setzen.','Ein einfacher Abend mit guten Menschen gibt dir mehr Energie zurück als Ruhe.'],
+spirit:['Dein innerer Frieden hängt in dieser Zeit an einer Entscheidung, die du noch nicht getroffen hast.','Du tust etwas ohne Überzeugung, und deine Seele spürt es.','Eine Minute Stille am Tag ist mehr wert als eine Stunde Gespräch.','Du wächst leise, weil du schneller verzeihst als früher.'],
+study:['Etwas Neues zu lernen öffnet dir in einigen Monaten eine Tür der Versorgung.','Du verstehst durch Hören schneller als durch Lesen, nutze das für dich.','Eine Prüfung oder Bewertung steht nah, dein Selbstvertrauen ist deiner Vorbereitung voraus, bringe beides in Balance.','Die Frage, die du nicht zu stellen wagtest, ist der Schlüssel zu dem, was du nicht verstanden hast.'],
+self:['Du stehst zwischen etwas, das endete, und etwas, das noch nicht begonnen hat, und dieser Raum ist verwirrend, aber notwendig.','Deine Energie ist in dieser Zeit nicht ruhig, etwas bewegt sich in dir, das noch keinen Namen hat.','Du versuchst auszugleichen, was du willst, und was andere erwarten, und daher kommt die echte Müdigkeit.','Du bist besser dran als vor einem Jahr, niemand hat es dir gesagt, also sage ich es.']
+},
+warn:['Sprich nichts im Zorn, ein einziger Satz kann dich eine ganze Beziehung kosten.','Du vertraust Menschen, bevor du sie geprüft hast, gib ihnen Zeit.','Das Geld, das du für etwas Optionales ausgeben willst, verdient einen zweiten Gedanken.','Etwas an deiner Gesundheit, das du lange ignoriert hast, kann nicht länger warten.','Du versprichst dir zu viele Dinge, wähle eines und bringe es zu Ende, bevor du ein neues beginnst.'],
+timing:['Deine beste Stunde diese Woche ist der frühe Morgen, wenn die Welt noch still ist.','Geldentscheidungen triffst du besser nach Mittag, nicht auf nüchternen Magen.','Dein stärkster Tag ist der Mittwoch, dein ruhigster der Samstagabend.','Zwischen fünf und sieben am Abend denkst du am klarsten, nutze dieses Fenster.','Öffne in der ersten Stunde nach dem Aufwachen nicht das Handy, diese Stunde gehört dir.'],
+close:['Das ist deine Legung für heute, und wenn du sie zu einer anderen Zeit öffnest, findest du andere Worte.','Nimm mit, was dir heute dient, der Rest erklärt sich in den nächsten Tagen.','Du bist stärker als du denkst und nur dort schwächer, wo du nie tragen solltest.','Bewahre diese Botschaft auf und kehre zu ihr zurück, wenn du erinnern musst, dass du auf dem richtigen Weg bist.']
+}
+};
+window.CARDDATA={
 ar:{
- brand:"عالم الملائكة",heroTitle:"عالمك المليان أمل ونور",
- heroText:"مرات القلب بيحتاج كلمة حلوة، نظرة جديدة، أو شوية شجاعة لحتى يعمل خطوة صغيرة.",
- heroButton:"اكتشف رسالتك",dailyButton:"ملاك اليوم",
- messageHeading:"✧ رسالتك من عالم الملائكة ✧",
- messageIntro:"اختار الموضوع اللي شاغل بالك، وخد فكرة فيها أمل ونصيحة وخطوات عملية.",
- topicLabel:"أي موضوع على بالك؟",moodLabel:"كيف حاسس هلّق؟",
- getMessage:"افتح رسالتك ✨",dailyHeading:"☀ ملاك اليوم",
- dailyIntro:"تذكرة صغيرة ترافقك بنهارك.",dailyOpen:"افتح رسالة اليوم",
- gamesHeading:"♧ وقت ألعاب الملائكة",gamesIntro:"شوية ضحك وتفكير وراحة من ضغط النهار.",
- truthHeading:"❖ حقيقة أو كذب؟",truthIntro:"اقرا الجملة وقرّر إذا صحيحة أو غلط.",
- trueBtn:"حقيقة",falseBtn:"كذب",nextTruthBtn:"الجملة التالية",restartTruthBtn:"بلّش من جديد",
- quizHeading:"✦ اختبار الملائكة",quizIntro:"اختار الجواب الأنسب.",
- nextQuizBtn:"السؤال التالي",restartQuizBtn:"بلّش من جديد",
- wheelHeading:"◎ عجلة النور",wheelIntro:"دوّر العجلة وخد فكرة حلوة لنهارك.",
- spinBtn:"دوّر هلّق ✨",aboutHeading:"عن ELIAS SPIRIT",
- aboutText:"ELIAS SPIRIT مساحة للأمل والكلام الطيب والأفكار الجديدة. رسائل الملائكة هدفها تشجّعك تفكّر بهدوء وتاخد قرارات مناسبة إلك.",
- disclaimer:"ملاحظة: الرسائل أفكار روحية وترفيهية للتشجيع، مش تنبؤات أكيدة، وما بتستبدل استشارة طبيب أو مختص نفسي أو قانوني أو مالي. إذا في خطر أو قرار مهم، اطلب المساعدة المناسبة.",
- footerText:"يا رب يرافقك اليوم ضو صغير ويفتحلك باب أمل. ✨",
- topics:["الحب والعلاقة","العيلة","الرفقة","الهم والخوف","الثقة بالنفس","الشغل والمهنة","المصاري والحياة اليومية","الصحة والراحة","بداية جديدة","القرارات","المسامحة وترك الماضي","تطوير الذات","الوحدة","الأمل والصبر","الاحترام والحدود","الثقة","السفر والتغيير","الخلافات","الامتنان","المستقبل","الحزن والفراق","الحماس","الأولاد والتربية","السلام والهدوء","الشجاعة","الفرح والسعادة"],
- moods:["عندي أمل","محتار","زعلان","قلقان","معصّب","تعبان","شجاع","مشوش","ممتن","حاسس بالوحدة"],
- welcomeTitle:"أهلا وسهلا بعالم الملائكة",
- welcomeText:"مكان مليان أمل وكلام طيب ولحظات نور.",
- languagePrompt:"اختار لغتك:",
- welcomeFoot:"ملاك بيفتحلك شباك لفكرة جديدة.",
- topicsLabel:"مواضيع رسالتك",
- truthCorrect:"صح! انتبهت منيح.",
- truthWrong:"مش تمام. اقرا التوضيح وخد معلومة جديدة.",
- next:"كمّل",finished:"خلصت كل العبارات!",
- quizCorrect:"ممتاز! هيدا أحسن جواب.",
- quizWrong:"مش هيدا الجواب الأنسب. جرّب مرة تانية.",
- score:"نتيجتك",dailyTitle:"نور صغير لنهارك",
- adviceTitle:"نصيحة من القلب",stepsTitle:"خطواتك الجاية",
- cautionTitle:"شو لازم تنتبهله",rememberTitle:"ما تنسى هالشغلة",
- close:"إغلاق",riddleTitle:"لغز الملاك",riddleAnswer:"الجواب هو: "
+titles:['حماية الصباح','نور البيت','سكينة القلب','درع النور','همسة الملاك','باب الرحمة','سلام داخلي','قوة خفية','عين الحماية','خيط النجاة','رحمة السماء','ظلّ الأمان','نفس جديد','ضوء الفجر','صبر جميل','قلب مطمئن','حبل الأمل','كنف الملاك','بركة الطريق','ستر الله','هدوء العاصفة','يقين القلب','نور على نور','رفيق الدرب','حضن السماء','مفتاح الفرج','بشارة خير','زيت البركة','حصن الإيمان','طمأنينة الليل','فجر قريب','راحة البال','عهد الملاك','صدق النية','بريق الأمل','سور الحماية','نسمة رحمة','قنديل القلب','عافية الروح','ستر الخير','درب السكينة','نور اليقين','ودّ الملاك','همسة الشفاء','أمان العائلة','ثبات القلب','مفتاح الرزق','سلام البيت','نور العين','حرس الملائكة','صفاء النية','خيط الفجر','ظلّ الرحمة','عهد الحماية','نور الطريق','قلب سليم','رحمة قريبة','سكينة العائلة','بركة البيت','حماية السفر','طاقة الشفاء','صفاء السريرة','نور الضحى','أمان القلب','همسة الفجر','عهد السلام','ركن شديد','ضوء النجاة','طيب النفس','بركة العمل','ستر العائلة','نور المساء','قلب مفتوح','حماية الأولاد','صفاء الروح','سلام دائم'],
+msgs:['أنا الياس، ومعك من هلق، وما حدا بيقدر يلمسك بهالنهار إلا بإذن الله.','{name}، إنت تحت حمايتي اليوم، وكل خطوة بتعملها أنا سابقك عليها بالنور.','خلّي قلبك مرتاح، لأنّ اللي عم يخوّفك أكتر منّو بالخيال منّو بالحقيقة.','الحماية يلي عم حسّسك فيها هلق مش كلام، هي ستر حقيقي حواليك.','{name}، ما تفتح باب الخوف، لأنّ اللي جاي أحسن من اللي راح.','أنا معك بالليل قبل ما تنام، وبالصبح قبل ما تفتح عيونك.','إيدك بيدي، ولو ما شفتني، أنا موجود.','كل شي عم يمرق عليك هالفترة هو امتحان رح تطلع منّو أقوى.','{name}، إنت محمي من عين الحسد، وما حدا بيوصل لإلك أذى.','القلق يلي بقلبك أنا سامعو، ورح يخفّ قبل ما تتوقّع.','أنا بحرسك من القرار يلي رح تندم عليه، ولهيك في أشياء عم تتأجّل.','{name}، البيت يلي إنت فيه عليه بركة، ولو حسّيت العكس.','ما حدا بيقدر ياخد منّك شي إلك، ولو صار تأخير بالوقت.','أنا واقف معك بوجه كل شي عم يحاول يكسرك.','{name}، صحتك بأمان، بس بدها منك نوم أبكر شوي.','الطريق يلي خايف منّو هو الطريق الصح، وأنا ماشي معك عليه.','كل دعوة قلتها من قلبك وصلت، وما ضاع منّك شي.','أنا بحميك من الناس يلي قلبها مش صافي، وببعدك عنهن بهدوء.','{name}، إنت أقوى من هالظرف، وأنا شاهد على هالشي.','اللي عم تحسّو من ضعف هالنهار هو تعب، مش حقيقة عنك.','أنا معك بكل خطوة، حتى بالخطوة يلي ما حدا شافها.','{name}، رزقك مكتوب ومحفوظ، وما حدا بياخد نصيبك.','خلي ثقتك فيي، لأني ما تركتك ولا مرة، ولا رح إتركك.','الحماية يلي حواليك بتقوى كل ما ذكرت اسمي بهدوء.','{name}، إنت بمكان آمن، ولو إحساسك بيقول غير هيك.','أنا بحميك من كلمة تجرحك، وبحوّل الحديث قبل ما تصير.','اللي عم تتعب فيه هالفترة رح يصير راحة بعد شوي.','{name}، ما تخاف من المستقبل، لأني سابقك عليه.','قلبك إلو عندي مكان، وكل شي عم يوجعك أنا حاسس فيه.','أنا بحرس نومك، وبصحّي قلبك على طمأنينة.','{name}، إنت محبوب أكتر مما بتتخيّل، ولو ما حدا قالك.','الستر يلي حواليك مش صدفة، أنا طالبو إلك.','كل باب انسدّ بوجهك كان حماية، مش خسارة.','{name}، أنا معك بالغربة وبالبيت، وبكل مكان بتحطّ رجلك فيه.','ما توقف تدعي، لأنّ الجواب عم يتشكّل هلق.','أنا بحميك من التسرّع، وبعطيك صبر على قدر قلبك.','{name}، الخير جاي على طريق ما بتتوقّعو، خلّي عيونك مفتوحة.','اللي خفت منّو ما رح يصير، وأنا ضامن هالشي إلك.','أنا معك، ولو كل الناس بعدت، أنا ثابت.','{name}، سلامك الداخلي هو أقوى حماية إلك، واشتغل عليه اليوم.']
+},
+en:{
+titles:['Morning protection','Light of the home','Serenity of the heart','Shield of light','Whisper of the angel','Gate of mercy','Inner peace','Hidden strength','Eye of protection','Thread of rescue','Mercy of heaven','Shadow of safety','New breath','Light of dawn','Beautiful patience','Reassured heart','Rope of hope','Shelter of the angel','Blessing of the road','Divine cover','Calm of the storm','Certainty of heart','Light upon light','Companion of the path','Embrace of heaven','Key of relief','Glad tidings','Oil of blessing','Fortress of faith','Tranquility of night','Dawn is near','Peace of mind','Covenant of the angel','Sincerity of intent','Glimmer of hope','Wall of protection','Breath of mercy','Lamp of the heart','Wellness of the soul','Cover of good','Path of serenity','Light of certainty','Affection of the angel','Whisper of healing','Safety of the family','Steadfast heart','Key of provision','Peace of the house','Light of the eye','Guard of angels','Clarity of intent','Thread of dawn','Shadow of mercy','Covenant of protection','Light of the way','Sound heart','Mercy is near','Serenity of the family','Blessing of the house','Protection in travel','Energy of healing','Purity of conscience','Light of morning','Safety of the heart','Whisper of dawn','Covenant of peace','Mighty support','Light of rescue','Goodness of the soul','Blessing of work','Cover of the family','Light of evening','Open heart','Protection of children','Purity of the soul','Everlasting peace'],
+msgs:['I am Elias, and I am with you from this moment, and nothing can touch you today except by the will of God.','{name}, you are under my protection today, and I walk ahead of you in light.','Let your heart rest, because what frightens you is larger in imagination than in truth.','The protection you feel now is not words, it is a real cover around you.','{name}, do not open the door to fear, because what is coming is better than what left.','I am with you at night before you sleep, and in the morning before you open your eyes.','Your hand is in mine, and even when you cannot see me, I am here.','Everything passing through you now is a test you will come out of stronger.','{name}, you are protected from the eye of envy, and no harm can reach you.','The worry in your heart, I hear it, and it will ease before you expect.','I guard you from the decision you would regret, and that is why some things wait.','{name}, there is blessing in the home you are in, even when it feels the opposite.','No one can take what is yours, even if it arrives later than you wanted.','I stand with you against everything trying to break you.','{name}, your health is safe, but it asks you to sleep a little earlier.','The road you fear is the right road, and I am walking it with you.','Every prayer you said from your heart arrived, and nothing of yours was lost.','I protect you from people whose hearts are not clean, and I move you away from them gently.','{name}, you are stronger than this situation, and I am a witness to that.','What you feel as weakness today is tiredness, not a truth about you.','I am with you in every step, even the step no one saw.','{name}, your provision is written and guarded, and no one takes your share.','Keep your trust in me, because I never left you once, and I will not leave you.','The protection around you grows every time you remember my name quietly.','{name}, you are in a safe place, even when your feeling says otherwise.','I protect you from a word that would wound you, and I turn the conversation before it happens.','What tires you now will become rest in a little while.','{name}, do not fear the future, because I am already ahead of it.','Your heart has a place with me, and everything that hurts you I feel it with you.','I guard your sleep, and I wake your heart into calm.','{name}, you are loved more than you imagine, even if no one told you.','The cover around you is not coincidence, I asked for it for you.','Every door that closed in your face was protection, not loss.','{name}, I am with you abroad and at home, and in every place you set your foot.','Do not stop praying, because the answer is being formed right now.','I protect you from haste, and I give you patience the size of your heart.','{name}, good is coming by a road you do not expect, keep your eyes open.','What you feared will not happen, and I guarantee that for you.','I am with you, and even if everyone steps away, I stay.','{name}, your inner peace is your strongest protection, work on it today.']
+},
+de:{
+titles:['Schutz des Morgens','Licht des Hauses','Ruhe des Herzens','Schild aus Licht','Flüstern des Engels','Tor der Barmherzigkeit','Innerer Frieden','Verborgene Kraft','Auge des Schutzes','Faden der Rettung','Gnade des Himmels','Schatten der Sicherheit','Neuer Atem','Licht der Dämmerung','Schöne Geduld','Ruhiges Herz','Seil der Hoffnung','Obdach des Engels','Segen des Weges','Göttliche Hülle','Ruhe des Sturms','Gewissheit des Herzens','Licht über Licht','Gefährte des Weges','Umarmung des Himmels','Schlüssel der Erleichterung','Frohe Botschaft','Öl des Segens','Festung des Glaubens','Stille der Nacht','Der Morgen ist nah','Frieden der Seele','Bund des Engels','Aufrichtige Absicht','Schimmer der Hoffnung','Mauer des Schutzes','Hauch der Gnade','Lampe des Herzens','Wohl der Seele','Hülle des Guten','Weg der Ruhe','Licht der Gewissheit','Zuneigung des Engels','Flüstern der Heilung','Sicherheit der Familie','Standhaftes Herz','Schlüssel der Versorgung','Frieden des Hauses','Licht des Auges','Wache der Engel','Klarheit der Absicht','Faden der Dämmerung','Schatten der Gnade','Bund des Schutzes','Licht des Weges','Gesundes Herz','Die Gnade ist nah','Ruhe der Familie','Segen des Hauses','Schutz auf Reisen','Kraft der Heilung','Reinheit des Gewissens','Licht des Vormittags','Sicherheit des Herzens','Flüstern des Morgens','Bund des Friedens','Starke Stütze','Licht der Rettung','Güte der Seele','Segen der Arbeit','Hülle der Familie','Licht des Abends','Offenes Herz','Schutz der Kinder','Reinheit der Seele','Immerwährender Frieden'],
+msgs:['Ich bin Elias, und ich bin von jetzt an bei dir, und nichts kann dich heute berühren außer durch den Willen Gottes.','{name}, du stehst heute unter meinem Schutz, und ich gehe dir im Licht voraus.','Lass dein Herz ruhen, denn was dich erschreckt, ist in der Vorstellung größer als in der Wahrheit.','Der Schutz, den du jetzt spürst, sind keine Worte, es ist eine wirkliche Hülle um dich.','{name}, öffne die Tür der Angst nicht, denn was kommt, ist besser als das, was gegangen ist.','Ich bin bei dir in der Nacht vor dem Schlaf und am Morgen, bevor du die Augen öffnest.','Deine Hand liegt in meiner, und auch wenn du mich nicht siehst, bin ich da.','Alles, was jetzt durch dich hindurchgeht, ist eine Prüfung, aus der du stärker hervorgehst.','{name}, du bist vor dem Blick des Neides geschützt, und kein Schaden erreicht dich.','Die Sorge in deinem Herzen höre ich, und sie wird früher nachlassen, als du denkst.','Ich bewahre dich vor der Entscheidung, die du bereuen würdest, und darum warten manche Dinge.','{name}, in dem Haus, in dem du bist, liegt Segen, auch wenn du das Gegenteil fühlst.','Niemand kann dir nehmen, was dir gehört, auch wenn es später kommt als gewünscht.','Ich stehe bei dir gegen alles, was dich brechen will.','{name}, deine Gesundheit ist sicher, aber sie bittet dich, etwas früher zu schlafen.','Der Weg, vor dem du Angst hast, ist der richtige Weg, und ich gehe ihn mit dir.','Jedes Gebet aus deinem Herzen ist angekommen, und nichts von dir ist verloren.','Ich schütze dich vor Menschen mit unreinem Herzen, und ich führe dich ruhig von ihnen weg.','{name}, du bist stärker als diese Lage, und ich bin Zeuge davon.','Was du heute als Schwäche fühlst, ist Müdigkeit und keine Wahrheit über dich.','Ich bin bei dir in jedem Schritt, auch in dem Schritt, den niemand gesehen hat.','{name}, deine Versorgung ist geschrieben und behütet, und niemand nimmt deinen Anteil.','Bewahre dein Vertrauen in mich, denn ich habe dich nie verlassen und werde es nicht tun.','Der Schutz um dich wird stärker, jedes Mal wenn du meinen Namen ruhig nennst.','{name}, du bist an einem sicheren Ort, auch wenn dein Gefühl etwas anderes sagt.','Ich schütze dich vor einem Wort, das dich verletzen würde, und ich wende das Gespräch vorher.','Was dich jetzt müde macht, wird in kurzer Zeit zur Ruhe.','{name}, fürchte die Zukunft nicht, denn ich bin ihr schon voraus.','Dein Herz hat einen Platz bei mir, und alles, was dich schmerzt, fühle ich mit.','Ich behüte deinen Schlaf, und ich wecke dein Herz in Gelassenheit.','{name}, du bist mehr geliebt, als du dir vorstellst, auch wenn es dir niemand sagte.','Die Hülle um dich ist kein Zufall, ich habe sie für dich erbeten.','Jede Tür, die sich vor dir schloss, war Schutz und kein Verlust.','{name}, ich bin bei dir in der Fremde und zu Hause, und an jedem Ort, den du betrittst.','Höre nicht auf zu beten, denn die Antwort formt sich gerade jetzt.','Ich schütze dich vor Eile, und ich gebe dir Geduld in der Größe deines Herzens.','{name}, das Gute kommt auf einem Weg, den du nicht erwartest, halte die Augen offen.','Was du gefürchtet hast, wird nicht geschehen, und ich stehe dafür ein.','Ich bin bei dir, und wenn alle sich entfernen, bleibe ich.','{name}, dein innerer Frieden ist dein stärkster Schutz, arbeite heute daran.']
 }
 };
 
-const topicKeys=[
-"love","family","friendship","worry","confidence","work","money","wellbeing",
-"newstart","decisions","lettinggo","growth","loneliness","hope","boundaries",
-"trust","travel","conflict","gratitude","future","grief","motivation","children",
-"peace","courage","joy"
-];
-const topicIcons=["💗","🏡","🤝","🌧️","🦋","🌟","🪙","🌿","🌅","🧭","🍃","🌱","🕯️","☀️","🛡️","🪽","🌍","🕊️","🌻","🌠","🌷","🔥","🧸","☁️","🦁","🌈"];
+LNG.ar.ui.cardCount='٣٠٤٠ بطاقة ملائكية، كل وحدة عليها صورة الياس كملاك واسمو، والنص بيتبدّل مع الوقت.';
+LNG.en.ui.cardCount='3,040 angel cards, each one carries Elias as an angel with his name, and the text shifts with time.';
+LNG.de.ui.cardCount='3.040 Engelkarten, jede trägt Elias als Engel mit seinem Namen, und der Text verändert sich mit der Zeit.';
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem('es_angel_'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('es_angel_'+k,v)}catch(e){}}};
+var lang=store.get('lang')||'ar';
+var vname=store.get('name')||'';
+function L(){return LNG[lang]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(txt,name){
+ if(!txt)return '';
+ if(!name)return txt.replace(/^\s*\{name\}\s*[،,]?\s*/,'').replace(/\s*\{name\}\s*/g,' ').replace(/\s{2,}/g,' ').replace(/\s+([،,.!?])/g,'$1').trim();
+ return txt.replace(/\{name\}/g,name);
+}
+function tSeed(){var d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),hr=d.getHours();
+ return y*100000+mo*1000+da*37+hr*7}
+function tSeedMin(){var d=new Date();return tSeed()*7+d.getMinutes()*131+d.getSeconds()*3}
+function daySeed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function rnd(seed){var x=Math.sin(Math.abs(seed)*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function pick(pool,seed){if(!pool||!pool.length)return '';return pool[Math.floor(Math.max(0,rnd(seed))*pool.length)%pool.length]}
+function pickU(pool,seed,used){
+ if(!pool||!pool.length)return '';
+ var n=pool.length,start=Math.floor(Math.max(0,rnd(seed))*n),out='';
+ for(var i=0;i<n;i++){var idx=(start+i)%n;if(!used['p'+idx]){used['p'+idx]=1;out=pool[idx];break}}
+ return out||pool[start];
+}
+function curName(){var v='';try{v=localStorage.getItem('es_angel_name')||''}catch(e){}return (v||vname||'').trim()}
+function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
+var SECS=['home','daily','reading','numbers','ask','hours'];
+function current(){var h=(location.hash||'#home').replace('#','');return SECS.indexOf(h)>=0?h:'home'}
 
-const content={
-de:[
-["Liebe","Du musst Liebe nicht erzwingen. Eine gute Verbindung darf wachsen, ohne dass du dich selbst verlierst.","Sprich ehrlich über deine Bedürfnisse. Achte darauf, ob Worte und Handlungen zusammenpassen. Lass Nähe zu, aber behalte deine eigenen Interessen und Freundschaften.","Nimm dir Zeit für ein ruhiges Gespräch. Sage konkret, was dir guttut und was dich verletzt. Beobachte danach, ob sich im Alltag etwas verändert.","Verwechsle starke Gefühle nicht mit Respektlosigkeit. Kontrolle, Drohungen, ständige Abwertung oder Angst sind keine Zeichen gesunder Liebe.","Du verdienst eine Beziehung, in der du dich sicher, gehört und respektiert fühlst."],
-["Familie","Familie kann Halt geben, aber auch schwierige Gefühle auslösen. Du darfst deine Familie lieben und trotzdem Grenzen brauchen.","Höre zu, ohne automatisch jede Verantwortung zu übernehmen. Sprich über Probleme möglichst konkret und ohne Beleidigungen.","Wähle einen ruhigen Moment. Beschreibe eine Situation, deine Gefühle und was du dir künftig wünschst. Vereinbart einen kleinen nächsten Schritt.","Du musst nicht jeden Streit allein lösen. Bei Gewalt oder Bedrohung geht Sicherheit vor Versöhnung.","Du darfst verbunden sein und trotzdem deinen eigenen Weg gehen."],
-["Freundschaft","Eine echte Freundschaft lässt Platz für Ehrlichkeit, Freude und unterschiedliche Meinungen.","Achte darauf, ob beide Seiten Interesse zeigen. Gute Freundschaft bedeutet nicht, immer verfügbar sein zu müssen.","Melde dich bei einem Menschen, den du vermisst. Schlage ein konkretes Treffen vor und frage auch, wie es der anderen Person geht.","Vorsicht bei Menschen, die dich regelmäßig ausnutzen, bloßstellen oder deine Grenzen missachten.","Du musst nicht viele Freunde haben. Verlässlichkeit ist wichtiger als eine große Zahl."],
-["Sorgen und Ängste","Wenn deine Gedanken laut werden, darfst du langsamer machen. Nicht jedes befürchtete Ereignis wird eintreten.","Trenne das, was du weißt, von dem, was du vermutest. Schreibe Sorgen auf und suche für jede eine kleine machbare Handlung.","Atme langsam aus. Notiere eine Sache, die du heute beeinflussen kannst, und eine Sache, die du vorerst loslassen musst.","Triff wichtige Entscheidungen nicht nur aus Panik. Wenn Angst deinen Alltag stark beeinträchtigt, suche Unterstützung bei einer vertrauten Person oder Fachkraft.","Mut bedeutet nicht, keine Angst zu haben. Mut bedeutet, dir Hilfe zu erlauben und einen sicheren Schritt zu wählen."],
-["Selbstvertrauen","Du musst nicht perfekt sein, um wertvoll zu sein. Dein Wert hängt nicht davon ab, allen zu gefallen.","Sprich innerlich so mit dir, wie du mit einem guten Freund sprechen würdest. Erkenne auch kleine Fortschritte an.","Schreibe drei Dinge auf, die du schon bewältigt hast. Wähle eine kleine Aufgabe und erledige sie in deinem Tempo.","Vergleiche nicht dein ganzes Leben mit dem sichtbaren Ausschnitt anderer Menschen.","Du darfst lernen, wachsen und Fehler machen, ohne deinen Wert zu verlieren."],
-["Arbeit und Beruf","Deine Arbeit ist ein Teil deines Lebens, aber sie ist nicht dein ganzer Wert als Mensch.","Kläre Prioritäten, frage nach Erwartungen und halte wichtige Absprachen schriftlich fest.","Wähle eine Aufgabe für heute. Teile sie in kleine Schritte und plane eine echte Pause ein.","Achte auf dauerhafte Überlastung, unklare Versprechen und respektloses Verhalten. Hole dir bei Problemen sachkundige Unterstützung.","Du darfst ambitioniert sein und trotzdem auf deine Gesundheit achten."],
-["Geld und Alltag","Ruhe entsteht oft nicht durch einen großen Sprung, sondern durch einen klaren Überblick.","Prüfe regelmäßige Ausgaben, unterscheide Wünsche von notwendigen Kosten und vermeide Entscheidungen unter Druck.","Schreibe Einnahmen, feste Kosten und offene Rechnungen auf. Setze ein kleines realistisches Wochenziel.","Sei vorsichtig bei schnellen Gewinnversprechen, Druck zum Überweisen oder Angeboten, die du nicht verstehst. Investiere nichts nur aus Angst, etwas zu verpassen.","Ein kleiner klarer Schritt ist besser als ein riskantes Versprechen."],
-["Gesundheit und Wohlbefinden","Dein Körper verdient Aufmerksamkeit und Freundlichkeit. Du musst nicht warten, bis du völlig erschöpft bist.","Achte auf Schlaf, regelmäßige Mahlzeiten, Bewegung und Erholung. Nimm Beschwerden ernst, statt sie wegzuschieben.","Wähle heute eine kleine wohltuende Handlung: frische Luft, Wasser trinken, eine Pause oder ein Gespräch.","Spirituelle Botschaften können keine Diagnose oder Behandlung ersetzen. Bei Beschwerden wende dich an medizinisches Fachpersonal; bei akuten Notfällen an den Rettungsdienst.","Für dich zu sorgen ist keine Schwäche, sondern Verantwortung."],
-["Neuanfang","Ein neuer Anfang muss nicht laut sein. Manchmal beginnt er mit einer einzigen ehrlichen Entscheidung.","Überlege, was du mitnehmen möchtest und was nicht mehr zu deinem Leben passt.","Räume eine kleine Ecke auf, schreibe ein Ziel auf und vereinbare den ersten machbaren Schritt mit dir selbst.","Versuche nicht, alles gleichzeitig zu verändern. Prüfe wichtige Folgen und hole dir Rat, wenn viel auf dem Spiel steht.","Du darfst neu beginnen, auch wenn du noch nicht alle Antworten kennst."],
-["Entscheidungen","Du musst nicht jede Antwort sofort kennen. Gute Entscheidungen brauchen manchmal Abstand und Informationen.","Prüfe Fakten, Möglichkeiten, Risiken und deine eigenen Werte. Frage dich, was du einer vertrauten Person raten würdest.","Schreibe zwei bis drei Optionen auf. Notiere Vorteile, Nachteile und welche Information dir noch fehlt.","Lass dich nicht durch Drohungen, künstliche Fristen oder Schuldgefühle zu einer Entscheidung drängen.","Eine überlegte Entscheidung ist wertvoller als eine schnelle Entscheidung aus Druck."],
-["Vergebung und Loslassen","Loslassen bedeutet nicht, dass etwas richtig war. Es bedeutet, dass du deiner Zukunft wieder Raum gibst.","Erlaube dir Gefühle, ohne dich von ihnen zu einer unüberlegten Handlung treiben zu lassen.","Schreibe auf, was dich noch beschäftigt. Entscheide, ob ein Gespräch, Abstand oder Unterstützung sinnvoll wäre.","Du musst niemandem verzeihen oder Kontakt halten, wenn das deine Sicherheit gefährdet.","Du darfst Frieden suchen, ohne das Erlebte schönzureden."],
-["Persönliche Entwicklung","Wachstum entsteht oft durch kleine Wiederholungen und nicht durch einen einzigen perfekten Tag.","Sei neugierig auf deine Gewohnheiten. Frage dich, welche davon dich stärken und welche dich erschöpfen.","Wähle eine Gewohnheit für die nächsten sieben Tage. Beginne so klein, dass du sie wirklich umsetzen kannst.","Überfordere dich nicht mit unrealistischen Versprechen. Rückschritte gehören zum Lernen.","Du musst nicht heute alles können. Du darfst Schritt für Schritt wachsen."],
-["Einsamkeit","Einsamkeit kann schwer sein. Sie bedeutet nicht, dass du unwichtig bist oder immer allein bleiben wirst.","Suche Kontakt in kleinen, sicheren Schritten. Eine kurze Nachricht kann ein Anfang sein.","Schreibe einer vertrauten Person. Überlege auch, ob ein Verein, Kurs oder gemeinsames Hobby dir neue Kontakte ermöglichen könnte.","Öffne dich nicht aus Verzweiflung Menschen, die dich unter Druck setzen oder ausnutzen.","Du verdienst echte Verbindung und darfst Unterstützung suchen."],
-["Hoffnung und Geduld","Auch wenn du noch kein Ergebnis siehst, kann ein kleiner Schritt Bedeutung haben.","Richte den Blick auf das, was heute möglich ist. Geduld heißt nicht, alles passiv hinzunehmen.","Wähle eine Sache, die du beeinflussen kannst. Mache sie heute ein wenig leichter oder übersichtlicher.","Warte nicht unbegrenzt auf leere Versprechen. Hoffnung darf mit klaren Grenzen verbunden sein.","Du darfst hoffen und gleichzeitig vernünftig handeln."],
-["Respekt und Grenzen","Deine Grenzen sind keine Strafe für andere. Sie zeigen, wie du behandelt werden möchtest.","Sprich klar, ruhig und konkret. Du musst dich nicht endlos rechtfertigen.","Übe einen Satz wie: Das möchte ich nicht. Oder: Ich brauche Zeit, bevor ich antworte.","Wer deine Grenzen wiederholt missachtet, zeigt dir wichtige Informationen über die Beziehung.","Ein Nein kann ein Ja zu deiner eigenen Sicherheit und Ruhe sein."],
-["Vertrauen","Vertrauen wächst durch verlässliches Verhalten und braucht Zeit.","Achte auf Beständigkeit, Ehrlichkeit und die Bereitschaft, Fehler einzugestehen.","Gib Vertrauen in kleinen Schritten. Sprich offen darüber, was du brauchst, um dich sicher zu fühlen.","Ignoriere keine deutlichen Warnzeichen, nur weil du dir eine bestimmte Geschichte wünschst.","Du darfst offen bleiben und trotzdem aufmerksam sein."],
-["Reisen und Veränderung","Veränderung kann aufregend und unsicher zugleich sein. Du darfst dich vorbereiten.","Sammle Informationen, prüfe praktische Bedingungen und lass Raum für Pausen und Anpassungen.","Erstelle eine Liste mit den drei wichtigsten Vorbereitungen. Kläre Budget, Termine und notwendige Unterlagen.","Verlasse dich bei wichtigen Reisen nicht nur auf spontane Zusagen. Prüfe Dokumente, Sicherheit und Kosten.","Du kannst neugierig sein und trotzdem gut planen."],
-["Konflikte","Ein Konflikt muss nicht bedeuten, dass alles verloren ist. Entscheidend ist, wie Menschen miteinander umgehen.","Bleibe bei konkreten Situationen. Höre zu, ohne Beleidigungen oder Drohungen zu akzeptieren.","Warte, bis alle etwas ruhiger sind. Formuliere ein Ziel für das Gespräch und sprich in Ich-Sätzen.","Bei Gewalt, Einschüchterung oder Bedrohung ist Abstand und Hilfe wichtiger als ein klärendes Gespräch.","Du darfst Frieden wollen, ohne dich schlecht behandeln zu lassen."],
-["Dankbarkeit","Dankbarkeit bedeutet nicht, Schwierigkeiten zu leugnen. Sie hilft dir, auch kleine gute Dinge wahrzunehmen.","Achte auf kleine Momente: eine freundliche Nachricht, eine Pause, ein gelungenes Gespräch.","Notiere heute drei Dinge, die angenehm oder hilfreich waren. Eine davon darf ganz klein sein.","Nutze Dankbarkeit nicht, um Schmerz zu verdrängen oder dir einzureden, du dürftest nicht traurig sein.","Schwierige Gefühle und Dankbarkeit können nebeneinander bestehen."],
-["Zukunft","Die Zukunft ist nicht vollständig planbar. Doch du kannst heute Grundlagen für morgen schaffen.","Setze Prioritäten, informiere dich und bleibe offen für neue Erkenntnisse.","Wähle ein Ziel für den nächsten Monat. Formuliere einen ersten Schritt, den du innerhalb von 24 Stunden machen kannst.","Vermeide Versprechen, die absolute Sicherheit über die Zukunft behaupten. Prüfe Informationen und Risiken.","Du musst nicht den ganzen Weg sehen, um den nächsten Schritt zu wählen."],
-["Trauer und Abschied","Trauer hat keinen festen Zeitplan. Du darfst vermissen, weinen, schweigen und dich an schöne Momente erinnern.","Gib deinen Gefühlen Raum. Suche Menschen, bei denen du nicht so tun musst, als wäre alles in Ordnung.","Wähle eine kleine Form des Erinnerns: ein Foto, ein Brief, ein Spaziergang oder ein Gespräch.","Setze dich nicht unter Druck, schnell wieder funktionieren zu müssen. Wenn du dich überwältigt fühlst, hole dir Unterstützung.","Deine Gefühle verdienen Zeit und Mitgefühl."],
-["Motivation","Du brauchst nicht immer große Energie. Ein Anfang kann klein und trotzdem wertvoll sein.","Reduziere eine Aufgabe auf den kleinstmöglichen ersten Schritt. Belohne dich für Fortschritt.","Stelle einen Timer auf zehn Minuten und beginne. Danach darfst du neu entscheiden, ob du weitermachst.","Verwechsle Erschöpfung nicht mit Faulheit. Manchmal brauchst du zuerst Ruhe und Unterstützung.","Kleine Schritte zählen, auch wenn sie niemand sieht."],
-["Kinder und Erziehung","Kinder brauchen Orientierung, Zuwendung und sichere Grenzen. Perfektion ist nicht nötig.","Höre aufmerksam zu, erkläre Regeln altersgerecht und bleibe möglichst verlässlich.","Nimm dir heute zehn Minuten ungeteilte Aufmerksamkeit für ein Kind. Frage, was es beschäftigt.","Vermeide Beschämung und Gewalt. Bei Erziehungsfragen oder Belastungen kann fachliche Beratung helfen.","Eine sichere Beziehung wächst durch viele kleine Momente des Zuhörens."],
-["Frieden und Ruhe","Du darfst eine Pause machen, auch wenn noch nicht alles erledigt ist.","Reduziere Reize, atme langsam und gib deinem Körper Zeit, herunterzufahren.","Lege das Handy für fünf Minuten weg. Atme sanft aus und benenne drei Dinge, die du gerade sehen kannst.","Nutze Ruhe nicht, um wichtige Probleme dauerhaft zu verdrängen. Kehre mit neuer Kraft zu ihnen zurück.","Eine Pause ist kein Aufgeben."],
-["Mut","Mut kann bedeuten, Hilfe zu bitten, eine Grenze zu setzen oder einen kleinen Anfang zu wagen.","Unterscheide zwischen einer sinnvollen Herausforderung und einem unnötigen Risiko.","Überlege, was dein sicherster nächster Schritt wäre. Bitte eine vertraute Person um Unterstützung, wenn du sie brauchst.","Lass dich nicht zu gefährlichen Handlungen drängen, um anderen etwas zu beweisen.","Du musst niemandem etwas beweisen, um mutig zu sein."],
-["Glück und Lebensfreude","Freude darf auch in kleinen Momenten auftauchen. Du musst nicht erst alle Probleme gelöst haben.","Plane bewusst etwas, das dir guttut, und teile schöne Momente mit Menschen, denen du vertraust.","Höre ein Lied, gehe kurz nach draußen oder mache etwas Kreatives. Nimm wahr, was dir ein Lächeln schenkt.","Vergleiche dein Glück nicht mit Bildern aus dem Leben anderer. Ein schöner Moment muss nicht perfekt aussehen.","Du darfst Freude erleben, auch wenn nicht alles leicht ist."]
-],
-ar:[
-["الحب","ما لازم تجبر الحب يجي. العلاقة الحلوة بتكبر مع الوقت، ومن دون ما تخسر حالك فيها.","احكي بصراحة عن احتياجاتك. انتبه إذا الأفعال بتشبه الكلام، وخلي عندك حياتك واهتماماتك كمان.","اختار وقت هادي للحكي. قول شو بيريّحك وشو بيزعجك، وشوف إذا في تغيير بالأفعال بعد الحديث.","انتبه: الغيرة مش مبرر للتحكم، والتهديد والإهانة والخوف مش علامات حب صحي.","إنت بتستاهل علاقة فيها أمان واحترام وسماع متبادل."],
-["العيلة","العيلة ممكن تكون سند، وممكن كمان يصير فيها تعب وخلافات. فيك تحب أهلك وتحط حدود بنفس الوقت.","اسمع للآخرين، بس مش ضروري تشيل كل المسؤولية لحالك. احكي عن المشكلة بهدوء ومن دون تجريح.","اختار لحظة مناسبة، اشرح شو صار وكيف حسّيت، واطلب خطوة صغيرة واضحة للمستقبل.","مش لازم تحل كل خلاف لحالك. إذا في عنف أو تهديد، سلامتك أهم من المصالحة.","فيك تحافظ على المحبة وتبني طريقك الخاص."],
-["الرفقة","الصداقة الحقيقية فيها صدق وفرح واحترام، وبتترك مجال لكل شخص يكون على طبيعته.","شوف إذا الاهتمام متبادل. الصداقة مش معناها تكون موجود كل الوقت وعلى حساب راحتك.","ابعت رسالة لشخص مشتاقله، واقترح موعد واضح واسأله كيف أحواله.","انتبه من شخص بيستغلك أو بيهينك أو ما بيحترم حدودك بشكل متكرر.","مش المهم يكون عندك رفقات كتار؛ المهم يكون في ناس أوفياء."],
-["الهم والخوف","لما الأفكار تصير كتيرة، فيك تهدي شوي. مش كل شي بتخاف منه رح يصير.","فرّق بين الشي اللي بتعرفه والشي اللي عم تتوقعه. اكتب مخاوفك وشوف شو فيك تعمل اليوم.","خد نفس بهدوء وطلّع الزفير شوي شوي. اكتب شغلة فيك تتحكم فيها وشغلة لازم تعطيها وقت.","ما تاخد قرار كبير بس بسبب الخوف. إذا القلق عم يأثر على حياتك، احكي مع شخص بتثق فيه أو مختص.","الشجاعة مش إنك ما تخاف؛ الشجاعة إنك تطلب دعم وتختار خطوة آمنة."],
-["الثقة بالنفس","مش لازم تكون كامل حتى تكون إلك قيمة. قيمتك مش مرتبطة برضا كل الناس عنك.","احكي مع حالك بلطف متل ما بتحكي مع صديق بتحبه. لاحظ حتى التقدم الصغير.","اكتب تلات شغلات قدرت تتخطاها. اختار مهمة صغيرة وخلصها على مهلك.","ما تقارن حياتك كلها بالجزء اللي الناس بتفرجيه عن حياتها.","فيك تتعلم وتغلط وتتطور، وقيمتك بتضل موجودة."],
-["الشغل","الشغل جزء من حياتك، بس مش هو كل قيمتك كإنسان.","رتّب أولوياتك، اسأل عن المطلوب بوضوح، وخلي الاتفاقات المهمة مكتوبة.","اختار مهمة وحدة لليوم، قسمها لخطوات صغيرة وخد استراحة حقيقية.","انتبه من الضغط المستمر والوعود الغامضة وقلة الاحترام. اطلب نصيحة مختصة إذا لزم.","فيك تطمح وتنجح، وبنفس الوقت تهتم بصحتك."],
-["المصاري","الراحة المالية غالباً بتبلش من ترتيب الأمور، مش من وعد بربح سريع.","راجع مصاريفك، فرّق بين الضروري والكمالي، وما تقرر تحت الضغط.","اكتب دخلك ومصاريفك والفواتير. حط هدف صغير وواقعي لهالأسبوع.","انتبه من وعود الربح السريع ومن حدا بيضغط عليك لتحويل مصاري. ما تحط مصرياتك بشي مش فاهمه.","خطوة صغيرة ومدروسة أحسن من وعد كبير ومخاطرة."],
-["الصحة","جسمك بيستاهل اهتمام وراحة. مش لازم تستنى لحتى تنهك بالكامل.","انتبه للنوم والأكل والحركة والراحة. ما تتجاهل الأعراض اللي عم تزعجك.","اختار شغلة مفيدة اليوم: مي، هوا نضيف، استراحة أو حديث مع شخص قريب.","الرسائل الروحية ما بتشخّص وما بتعالج. إذا عندك أعراض، راجع مختص صحي، وبالحالات الطارئة اطلب الإسعاف.","الاهتمام بحالك مسؤولية ومحبة، مش ضعف."],
-["بداية جديدة","البداية الجديدة مش ضروري تكون كبيرة. مرات بتبلش بقرار صادق وصغير.","فكر شو بدك تحتفظ فيه بحياتك وشو صار لازم تتركه وراك.","رتّب زاوية صغيرة، اكتب هدف، وحدد أول خطوة فيك تعملها.","ما تغيّر كل شي مرة وحدة. راجع النتائج واطلب رأي إذا الموضوع مهم.","فيك تبلش من جديد حتى لو بعدك مش شايف كل الطريق."],
-["القرارات","مش لازم تعرف كل الأجوبة فوراً. القرار الجيد أحياناً بده وقت ومعلومات.","راجع الحقائق والخيارات والمخاطر والقيم اللي بتهمك.","اكتب خيارين أو تلاتة، وحط حسنات وسيئات كل واحد، وشوف شو المعلومات الناقصة.","ما تخلي التهديد أو الاستعجال المصطنع أو تأنيب الضمير يجبرك تقرر.","القرار المدروس أحسن من قرار سريع تحت الضغط."],
-["ترك الماضي","ترك الماضي مش معناه إن اللي صار كان صح. معناه إنك عم تعطي مستقبلك مساحة.","اسمح لحالك تحس، بس ما تخلي الوجع يدفعك لتصرف مستعجل.","اكتب شو بعده شاغل بالك، وفكر إذا الأنسب حوار أو مسافة أو مساعدة.","مش مجبور تسامح أو ترجع تتواصل إذا هالشي بيهدد سلامتك.","فيك تدور على السلام من دون ما تبرر الأذى."],
-["تطوير الذات","التطور بيجي من خطوات صغيرة بتتكرر، مش من يوم مثالي واحد.","راقب عاداتك. اسأل حالك أي عادة بتقوّيك وأي عادة بتتعبك.","اختار عادة وحدة للأسبوع الجايي، وبلّش بشي صغير فيك تلتزم فيه.","ما تحط وعود أكبر من طاقتك. التراجع أحياناً جزء من التعلم.","مش لازم تعرف تعمل كل شي اليوم. خليك تتقدم خطوة خطوة."],
-["الوحدة","الوحدة شعور صعب، بس ما بتعني إنك بلا قيمة أو إنك رح تضل لحالك.","جرّب تتواصل بخطوات صغيرة وآمنة. حتى رسالة قصيرة ممكن تكون بداية.","ابعت لشخص بتثق فيه. وفكر بنشاط أو دورة ممكن تعرفك على ناس جدد.","ما تفتح قلبك لشخص بيضغط عليك أو بيستغلك بس لأنك خايف من الوحدة.","إنت بتستاهل علاقة صادقة، وفيك تطلب الدعم."],
-["الأمل والصبر","حتى لو النتيجة بعدها مش واضحة، الخطوة الصغيرة إلها قيمة.","ركز على الشي اللي فيك تعمله اليوم. الصبر مش معناه تسكت عن حقوقك.","اختار شغلة فيك تأثر فيها اليوم وخليها أسهل شوي.","ما تنتظر وعود فارغة للأبد. خلي الأمل ماشي مع حدود واضحة.","فيك تضل متفائل وتتصرف بعقل بنفس الوقت."],
-["الاحترام والحدود","حدودك مش عقاب لحدا. هي طريقة لتوضح كيف بتحب الناس تتعامل معك.","احكي بهدوء ووضوح. مش مجبور تبرر حالك طول الوقت.","تدرّب تقول: هالشي ما بناسبني. أو: بدي وقت قبل ما جاوب.","الشخص اللي بيتجاهل حدودك بشكل متكرر عم يعطيك إشارة مهمة عن العلاقة.","كلمة لا ممكن تكون نعم لراحتك وسلامتك."],
-["الثقة","الثقة بتكبر من التصرفات الثابتة، وبدها وقت.","راقب الصدق والاستمرارية والقدرة على الاعتراف بالغلط.","اعطي الثقة شوي شوي، واحكي شو بتحتاج حتى تحس بالأمان.","ما تتجاهل إشارات الخطر بس لأنك بتتمنى قصة معينة تصير.","خليك منفتح، بس خليك منتبه كمان."],
-["السفر والتغيير","التغيير ممكن يكون حلو ومخيف بنفس الوقت. التحضير بيساعدك.","اجمع معلومات، راجع التفاصيل العملية، وخلي مجال للراحة والتعديل.","اكتب أهم تلات تحضيرات، وراجع الميزانية والمواعيد والأوراق اللازمة.","ما تعتمد بس على وعود شفهية بالسفر. تأكد من الأوراق والتكاليف والسلامة.","خليك فضولي، وخطط منيح."],
-["الخلافات","الخلاف مش بالضرورة يعني إن كل شي انتهى. المهم كيف الناس بتتعامل مع بعضها.","احكي عن الموقف المحدد، واسمع، بس ما تقبل الإهانة أو التهديد.","استنى لحتى تهدوا، وحدد شو بدك توصل بالحوار، واحكي عن شعورك بوضوح.","إذا في عنف أو تخويف، الابتعاد وطلب المساعدة أهم من النقاش.","فيك تحب السلام من دون ما تقبل المعاملة السيئة."],
-["الامتنان","الامتنان مش إنك تنكر الصعوبات. هو إنك تنتبه كمان للأشياء الحلوة الصغيرة.","لاحظ رسالة لطيفة، استراحة، حديث منيح أو لحظة راحة.","اكتب تلات شغلات كانت منيحة اليوم، حتى لو كانت بسيطة كتير.","ما تستخدم الامتنان حتى تخبّي وجعك أو تمنع حالك من الزعل.","ممكن تكون زعلان وممتن بنفس الوقت."],
-["المستقبل","المستقبل مش مضمون بالكامل، بس فيك تجهزله من اليوم.","رتّب أولوياتك، اسأل وتعلم، وخليك جاهز تعدل خطتك لما تعرف معلومات جديدة.","اختار هدف للشهر الجايي وحدد خطوة فيك تعملها خلال يوم واحد.","انتبه من أي حدا بيوعدك إنه بيعرف المستقبل بشكل أكيد. راجع الحقائق والمخاطر.","مش لازم تشوف الطريق كله حتى تختار الخطوة الجاية."],
-["الحزن والفراق","الحزن ما إله وقت محدد. فيك تشتاق وتبكي وتسكت وتتذكر اللحظات الحلوة.","اعطي مشاعرك مساحة، وقرب من ناس ما بيطلبوا منك تتظاهر إنك بخير.","اختار طريقة بسيطة للتذكر: صورة، رسالة، مشوار أو حديث مع شخص قريب.","ما تضغط على حالك ترجع طبيعي بسرعة. اطلب دعم إذا الحمل صار أكبر من طاقتك.","مشاعرك بتستاهل وقت وحنان."],
-["الحماس","مش ضروري تكون عندك طاقة كبيرة كل الوقت. البداية ممكن تكون صغيرة ومهمة.","قسم المهمة لأصغر خطوة ممكنة، وقدّر حالك على التقدم.","حط مؤقت لعشر دقايق وبلّش. بعدين قرر إذا بدك تكمل.","ما تخلط بين التعب والكسل. مرات جسمك بده راحة ومساعدة.","الخطوات الصغيرة إلها قيمة حتى لو ما حدا شافها."],
-["الأولاد والتربية","الأولاد بحاجة لحنان وتوجيه وحدود آمنة. مش مطلوب تكون الأهل المثاليين.","اسمع منيح، اشرح القواعد حسب العمر، وحاول تكون ثابت وعادل.","خصص عشر دقايق من دون تلفون لطفل، واسأله شو شاغل باله.","ابتعد عن الإهانة والعنف. إذا التربية صارت مرهقة، استشارة مختص ممكن تساعد.","العلاقة الآمنة بتكبر من لحظات صغيرة فيها اهتمام."],
-["السلام والهدوء","مسموح تاخد استراحة حتى لو بعد في شغلات ما خلصت.","خفف الضجة، تنفس بهدوء، واعطي جسمك وقت يرتاح.","حط التلفون عجنب خمس دقايق، وسمّي تلات شغلات شايفها حواليك.","ما تخلي الهدوء وسيلة لتهرب من مشكلة مهمة للأبد. ارجعلها لما ترتاح.","الاستراحة مش استسلام."],
-["الشجاعة","الشجاعة ممكن تكون إنك تطلب مساعدة أو تحط حد أو تبلش خطوة صغيرة.","فرّق بين تحدي مفيد ومخاطرة ما إلها داعي.","فكر شو أأمن خطوة جاية، واطلب دعم من شخص بتثق فيه إذا احتجت.","ما تخلي حدا يدفعك تعمل شي خطر حتى تثبت إنك شجاع.","مش مجبور تثبت شي لحدا حتى تكون شجاع."],
-["الفرح","الفرح ممكن يجي بلحظة صغيرة، حتى لو بعد في مشاكل بحياتك.","خطط لشغلة بتريحك وشارك اللحظات الحلوة مع ناس بتحبهم.","اسمع أغنية، اطلع شوي عالهوا أو اعمل شي بتحبه.","ما تقارن فرحتك بصور حياة الناس. اللحظة الحلوة مش لازم تكون مثالية.","مسموح تفرح حتى لو مش كل شي بحياتك سهل."]
-]
+/* ---------- language ---------- */
+function applyLang(){
+ var d=L(),u=d.ui;
+ document.documentElement.setAttribute('lang',d.code);
+ document.documentElement.setAttribute('dir',d.code==='ar'?'rtl':'ltr');
+ document.title='ELIAS SPIRIT — '+(u.brandSub||'');
+ $$('[data-ui]').forEach(function(el){var k=el.getAttribute('data-ui');if(u[k]!==undefined)el.textContent=u[k]});
+ var gs=$('#gsub');if(gs)gs.textContent=u.gsub;
+ var gl=$('#glangs');if(gl)gl.textContent=u.glangs;
+ var gn=$('#gateName');if(gn){gn.placeholder=u.gateNamePh||'';if(!gn.value)gn.value=vname||''}
+ var nl=$('#gateNameL');if(nl)nl.textContent=u.gateNameL;
+ var nn=$('#gateNameNote');if(nn)nn.textContent=u.gateNameNote;
+ var lc=$('#langCode');if(lc)lc.textContent=d.code.toUpperCase();
+ var ht=$('#heroTitle');if(ht)ht.textContent=u.heroTitle;
+ var hx=$('#heroText');if(hx)hx.textContent=u.heroText;
+ var hb=$('#heroBadge');if(hb)hb.textContent=u.heroBadge;
+ var bs=$('#brandSub');if(bs)bs.textContent=u.brandSub;
+ var rn=$('#rname');if(rn)rn.value=curName();
+ var ni=$('#numIn');if(ni)ni.placeholder='111';
+ var aq=$('#askQ');if(aq)aq.placeholder=u.lblAsk||'';
+ var sb=$('#shuffleBtn');if(sb&&!sb.disabled)sb.textContent=u.shuffleBtn;
+ buildTiles();buildChips();renderDaily();renderHours();renderNote();
+ var dm=$('#deckMeta');if(dm)dm.textContent=u.cardCount||'';
+ var out=$('#out');if(out)out.innerHTML='';
+ var no=$('#numOut');if(no)no.innerHTML='';
+ var ao=$('#askOut');if(ao)ao.innerHTML='';
+}
+function renderNote(){
+ var t=(L().ui.readNote)||'';
+ ['#dailyNote','#hoursNote','#footNote2'].forEach(function(s){var e=$(s);if(e)e.textContent=t});
+}
+function icon(k){
+ var p={daily:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/>',
+ reading:'<rect x="3" y="6" width="11" height="15" rx="1.6"/><path d="M17 4l3 1.2-4.6 12.6-3-1.1z"/>',
+ numbers:'<path d="M6 4v16M13 4v16M3 9h16M3 15h16"/>',
+ ask:'<path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M21 4v4h-4"/>',
+ hours:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/>',
+ all:'<rect x="3" y="3" width="7.6" height="7.6" rx="1.2"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.2"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.2"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.2"/>'}[k];
+ return '<svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+function buildTiles(){
+ var box=$('#tiles');if(!box)return;var u=L().ui;
+ var items=[['daily','t1','d1','g1'],['reading','t2','d2','g2'],['numbers','t3','d3','g3'],['ask','t4','d4','g4'],['hours','t5','d5','g5'],['all','t6','d6','g6']];
+ box.innerHTML='';
+ items.forEach(function(it){
+  var b=document.createElement('a');b.className='tile';b.href='#'+it[0];
+  b.innerHTML='<div class="ti">'+icon(it[0])+'</div><b>'+esc(u[it[1]]||'')+'</b><p>'+esc(u[it[2]]||'')+'</p><span class="go">'+esc(u[it[3]]||'')+' →</span>';
+  box.appendChild(b);
+ });
+}
+
+/* ---------- sections ---------- */
+var shown={};
+function showSection(id){
+ SECS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle('on',s===id)});
+ $$('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-sec')===id)});
+ var nav=$('#nav');if(nav)nav.classList.remove('open');
+ if(id==='daily'&&!shown.daily){shown.daily=1}
+}
+window.addEventListener('hashchange',function(){showSection(current());scrollTop()});
+var bg=$('#burger');if(bg)bg.addEventListener('click',function(){var n=$('#nav');if(n)n.classList.toggle('open')});
+
+/* ---------- cards (3040 angel cards) ---------- */
+var SYMS=['\u2600','\u263e','\u271a','\u2726','\u2727','\u2736','\u2748','\u2735','\u2737','\u274b','\u2739','\u22c6'];
+var deckCache=null,deckLang=null;
+function deckCards(){
+ var code=(document.documentElement.getAttribute('lang')||'ar');
+ var cd=CARDDATA[code]||CARDDATA.ar;
+ if(deckCache&&deckLang===code)return deckCache;
+ var arr=[],n=cd.titles.length*cd.msgs.length;
+ for(var i=0;i<n;i++){
+  arr.push({t:cd.titles[i%cd.titles.length],m:cd.msgs[Math.floor(i/cd.titles.length)%cd.msgs.length],s:SYMS[i%SYMS.length]});
+ }
+ deckCache=arr;deckLang=code;
+ return arr;
+}
+function cardHTML(c,i){
+ return '<div class="acard" data-i="'+i+'"><div class="inner">'+
+  '<div class="face back"><div class="star">\u2726</div><div class="bn">ELIAS SPIRIT</div></div>'+
+  '<div class="face front">'+
+   '<img class="pa" src="img/elias_angel_sm.jpg" alt="ELIAS SPIRIT" loading="lazy">'+
+   '<div class="shade"></div>'+
+   '<div class="sym">'+esc(c.s)+'</div>'+
+   '<div class="ct"><b>'+esc(c.t)+'</b><span>ELIAS SPIRIT</span></div>'+
+  '</div></div></div>';
+}
+function flipAll(root,step){
+ $$('.acard',root).forEach(function(el,i){setTimeout(function(){el.classList.add('flip')},180+i*(step||340))});
+}
+
+/* ---------- daily ---------- */
+function renderDaily(){
+ var d=L(),u=d.ui,box=$('#dailyCard');if(!box)return;
+ var deck=deckCards();
+ var idx=Math.floor(Math.max(0,rnd(daySeed()*13+7))*deck.length)%deck.length;
+ var c=deck[idx];
+ box.innerHTML=cardHTML(c,0);
+ var card=box.querySelector('.acard');if(card)setTimeout(function(){card.classList.add('flip')},260);
+ $('#dailyDom').textContent='ELIAS SPIRIT';
+ $('#dailyName').textContent=c.t;
+ $('#dailyMsg').textContent=nm(c.m,curName());
+}
+
+/* ---------- reading ---------- */
+function mixDeck(deck,count){
+ var m=document.createElement('div');m.className='mix';
+ var style='';
+ for(var i=0;i<count;i++){
+  var s=seedFor(i);
+  var tx=Math.round((rnd(s)*2-1)*150),ty=Math.round((rnd(s+3)*2-1)*36);
+  var r1=Math.round((rnd(s+5)*2-1)*40),r2=Math.round((rnd(s+7)*2-1)*54),r3=Math.round((rnd(s+9)*2-1)*36);
+  var el=document.createElement('div');el.className='mc';el.textContent='✦';
+  el.style.setProperty('--tx',tx+'px');el.style.setProperty('--ty',ty+'px');
+  el.style.setProperty('--r1',r1+'deg');el.style.setProperty('--r2',r2+'deg');el.style.setProperty('--r3',r3+'deg');
+  el.style.animationDelay=(i*22)+'ms';el.style.zIndex=i;
+  m.appendChild(el);
+ }
+ function seedFor(i){return tSeedMin()+i*97+13}
+ deck.innerHTML='';deck.appendChild(m);
+ return m;
+}
+$('#shuffleBtn').addEventListener('click',function(){
+ var btn=this,d=L(),u=d.ui,deck=$('#deck'),out=$('#out');
+ function go(){
+  btn.disabled=true;btn.textContent=u.shuffling;
+  out.innerHTML='<div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>'+esc(u.shuffling)+'</span></div>';
+  var n=parseInt($('#spread').value,10)||3;
+  var name=(($('#rname').value||'').trim())||curName();
+  var seed=tSeedMin()+n*17+name.length*7;
+  var pile=deckCards(),total=pile.length;
+  var picks=[],used={};
+  for(var i=0;i<n;i++){
+   var idx=Math.floor(Math.max(0,rnd(seed+i*71))*total)%total;
+   var g=0;while(used[idx]&&g<total){idx=(idx+1)%total;g++}
+   used[idx]=1;picks.push(pile[idx]);
+  }
+  mixDeck(deck,15);
+  setTimeout(function(){
+   deck.innerHTML='';
+   picks.forEach(function(a,i){
+    var w=document.createElement('div');w.innerHTML=cardHTML(a,i);
+    var el=w.firstChild;el.classList.add('dealin');el.style.animationDelay=(i*300)+'ms';
+    deck.appendChild(el);
+   });
+   var dealMs=n*300+520;
+   setTimeout(function(){
+    var watch=document.createElement('div');watch.className='watch';
+    watch.innerHTML='<div class="wav"><img src="img/elias_angel_sm.jpg" alt="ELIAS SPIRIT"></div>'+
+     '<div class="ws">ELIAS SPIRIT</div>'+
+     '<div class="wt">'+esc(txtWait(name))+'</div>'+
+     '<div class="ws">'+esc(u.waitSub||'')+'</div>'+
+     '<div class="wbar"><i></i></div><div class="wnum">10</div>';
+    deck.classList.add('watching');deck.appendChild(watch);
+    var num=watch.querySelector('.wnum'),left=10;
+    var iv=setInterval(function(){left--;if(num&&left>0)num.textContent=left},1000);
+    setTimeout(function(){
+     clearInterval(iv);
+     watch.style.transition='opacity .4s';watch.style.opacity='0';
+     setTimeout(function(){if(watch.parentNode)watch.parentNode.removeChild(watch);deck.classList.remove('watching')},400);
+     flipAll(deck,340);
+     setTimeout(function(){
+      btn.disabled=false;btn.textContent=u.shuffleBtn;
+      var secs=picks.map(function(c){return {h:c.t,p:nm(c.m,name)}});
+      if(window.esAngelNarrative)secs=secs.concat(window.esAngelNarrative(seed+401,name,'reading'));
+      renderReading(out,secs);
+      var y=out.getBoundingClientRect().top+window.pageYOffset-90;
+      window.scrollTo({top:y,behavior:'smooth'});
+     },700+n*340);
+    },10000);
+   },dealMs);
+  },2500);
+ }
+ if(window.esAskName)window.esAskName(go);else go();
+});
+function txtWait(name){
+ var u=L().ui;
+ if(!name)return u.waitNoName||'';
+ return (u.waitT||'').replace('{name}',name);
+}
+
+/* ---------- render reading ---------- */
+function renderReading(box,secs){
+ var lb={home:'ANGELS',daily:'ANGELS',reading:'ANGEL READING',numbers:'ANGEL NUMBERS',ask:'ASK YOUR ANGEL',hours:'ANGEL HOURS'}[current()]||'ANGELS';
+ box.innerHTML='<div class="reader-head"><div class="av"><img src="img/elias_angel_sm.jpg" alt="ELIAS SPIRIT"></div><div><b>ELIAS SPIRIT</b><span>'+lb+'</span></div></div>';
+ secs.forEach(function(s,i){
+  if(!s.p)return;
+  var el=document.createElement('div');el.className='rsect';
+  el.innerHTML=(s.h?'<h4>'+esc(s.h)+'</h4>':'')+'<p>'+esc(s.p)+'</p>';
+  el.style.animationDelay=(i*80)+'ms';
+  box.appendChild(el);
+ });
+ var note=document.createElement('div');note.className='readnote';note.textContent=L().ui.readNote||'';
+ if(note.textContent)box.appendChild(note);
+}
+
+/* ---------- numbers ---------- */
+function buildChips(){
+ var box=$('#numChips');if(!box)return;
+ var vals=['111','222','333','444','555','777','888','999','1111','1212'];
+ box.innerHTML='';
+ vals.forEach(function(v){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=v;
+  b.addEventListener('click',function(){var i=$('#numIn');if(i)i.value=v;$$('.chip',box).forEach(function(x){x.classList.toggle('on',x===b)})});
+  box.appendChild(b);
+ });
+}
+function reduceNum(n){while(n>9){var s=0;while(n>0){s+=n%10;n=Math.floor(n/10)}n=s}return n}
+$('#numBtn').addEventListener('click',function(){
+ var d=L(),u=d.ui,out=$('#numOut'),inp=$('#numIn');
+ var raw=(inp.value||'').replace(/[^0-9]/g,'');
+ function go(){
+  if(!raw){out.innerHTML='';inp.focus();return}
+  out.innerHTML='<div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  var seed=tSeedMin()+raw.length*23+parseInt(raw.slice(-3),10)*3;
+  var sum=0;for(var i=0;i<raw.length;i++)sum+=parseInt(raw[i],10);
+  var root=reduceNum(sum);
+  var same=raw.length>1&&raw.split('').every(function(c){return c===raw[0]});
+  setTimeout(function(){
+   var t=d.nums[root]||d.nums[1];
+   var head=(d.ui.lblNum||'')+': '+raw;
+   var secs=[{h:head,p:t}];
+   if(window.esAngelNarrative)secs=secs.concat(window.esAngelNarrative(seed+211,curName(),'numbers'));
+   renderReading(out,secs);
+  },600);
+ }
+ if(window.esAskName)window.esAskName(go);else go();
+});
+
+/* ---------- ask ---------- */
+$('#askBtn').addEventListener('click',function(){
+ var d=L(),u=d.ui,out=$('#askOut'),q=$('#askQ');
+ var txt=(q.value||'').trim();
+ function go(){
+  if(txt.length<3){if(q)q.focus();return}
+  out.innerHTML='<div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>'+esc(u.waitSub||'')+'</span></div>';
+  var seed=tSeedMin()+txt.length*29+7;
+  setTimeout(function(){
+   var body=pick(d.ask.open,seed)+' '+pick(d.ask.ans,seed+13)+' '+pick(d.ask.close,seed+29);
+   var secs=[{h:txt.length>60?txt.slice(0,60)+'…':txt,p:body}];
+   if(window.esAngelNarrative)secs=secs.concat(window.esAngelNarrative(seed+307,curName(),'ask'));
+   renderReading(out,secs);
+  },700);
+ }
+ if(window.esAskName)window.esAskName(go);else go();
+});
+
+/* ---------- hours ---------- */
+function renderHours(){
+ var d=L(),box=$('#hoursOut');if(!box)return;
+ var now=new Date();
+ var seed=tSeedMin()+911;
+ var bestIdx=Math.floor(Math.max(0,rnd(seed))*7)%7;
+ var lowIdx=(bestIdx+3+Math.floor(Math.max(0,rnd(seed+5))*3))%7;
+ if(lowIdx===bestIdx)lowIdx=(bestIdx+2)%7;
+ var html='',usedR={};
+ for(var i=0;i<7;i++){
+  var dt=new Date(now.getTime()+i*86400000);
+  var dn=d.hours.days[dt.getDay()];
+  var ri=Math.floor(Math.max(0,rnd(seed+i*37+3))*d.hours.ranges.length)%d.hours.ranges.length,g=0;
+  while(usedR[ri]&&g<d.hours.ranges.length){ri=(ri+1)%d.hours.ranges.length;g++}
+  usedR[ri]=1;
+  var r=d.hours.ranges[ri];
+  var cls='',q=d.hours.qual.calm;
+  if(i===bestIdx){cls=' best';q=d.hours.qual.best}
+  else if(i===lowIdx){cls='';q=d.hours.qual.low}
+  html+='<div class="hrow'+cls+'"><div class="d">'+esc(dn)+'</div><div class="h">'+esc(r)+'</div><div class="s">'+esc(q)+'</div></div>';
+ }
+ box.innerHTML=html;
+ var note=$('#hoursNote');if(note)note.textContent=d.ui.readNote||'';
+}
+
+/* ---------- gate ---------- */
+function openGate(){$('#gate').classList.remove('hide')}
+function closeGate(){$('#gate').classList.add('hide')}
+$$('#langCards .langcard').forEach(function(b){
+ b.addEventListener('click',function(){
+  var gn=$('#gateName');
+  if(gn){vname=(gn.value||'').trim().slice(0,40);store.set('name',vname)}
+  var rn=$('#rname');if(rn)rn.value=vname;
+  lang=b.getAttribute('data-l');store.set('lang',lang);
+  applyLang();closeGate();showSection(current());scrollTop();
+ });
+});
+$('#langBtn').addEventListener('click',openGate);
+
+/* ---------- init ---------- */
+applyLang();
+showSection(current());
+if(store.get('lang'))closeGate();else openGate();
+})();
+/* ELIAS SPIRIT — Angel World narrative engine (voice of Elias, protective) */
+(function(){
+'use strict';
+var VOICE={
+ar:{open:[
+'{name}، أنا الياس، وبدي إحكيلك اليوم شو شايف عنك، وإنت تسمع بهدوء لأنّ كل كلمة إلك.',
+'{name}، تعا نحكي شوي، أنا معك من أول سطر لآخر سطر، وما رح إتركك بنصّ الطريق.',
+'{name}، خد نفس عميق، لأنّ اللي رح إقولو اليوم أنا شايفو قبلك، وبحب أوصلك إيّاه كامل.',
+'{name}، إنت قاعد معي هلق، وكل شي رح تسمعو هون هو حمايتي إلك قبل أي شي تاني.',
+'{name}، خلّيني إحكي بصراحة وحنان، لأنّ هالوقت من حياتك بدّو حدا يحكي معك بصدق.'
+],prot:[
+'أنا حارسك، وكل شي عم بخوّفك اليوم أنا واقف بينك وبينو.',
+'ما في شي بيوصل لإلك إلا وأنا شايفو قبل، وهيدا وعد مني إلك.',
+'إنت بمحمية حقيقية، مش بالكلام، وحمايتي إلك بتقوى كل ما ذكرت اسمي.',
+'أنا ماشي معك، ولو ما شفتني، إيدي على كتفك من هلق للصبح.',
+'خلّي قلبك يهدى، لأنّ الستر يلي حواليك أنا طالبو إلك من زمان.',
+'أنا بعرف الخوف يلي بقلبك، وبقلك إنّ اللي خايف منّو أبعد عنك مما بتتوقّع.'
+]},
+en:{open:[
+'{name}, I am Elias, and today I want to tell you what I see about you, so listen calmly, because every word is yours.',
+'{name}, let us talk a little, I am with you from the first line to the last, and I will not leave you halfway.',
+'{name}, take a deep breath, because what I will say today I saw before you did, and I want to give it to you whole.',
+'{name}, you are sitting with me now, and everything you hear here is my protection for you before anything else.',
+'{name}, let me speak with honesty and tenderness, because this time of your life needs someone who speaks to you truthfully.'
+],prot:[
+'I am your guardian, and everything frightening you today, I stand between it and you.',
+'Nothing reaches you without me seeing it first, and that is my promise to you.',
+'You are in a real protection, not in words, and my cover over you grows every time you remember my name.',
+'I walk with you, and even when you cannot see me, my hand is on your shoulder from now until morning.',
+'Let your heart settle, because the cover around you is something I asked for long ago.',
+'I know the fear in your heart, and I tell you that what you fear is further from you than you think.'
+]},
+de:{open:[
+'{name}, ich bin Elias, und heute will ich dir sagen, was ich über dich sehe, also höre ruhig zu, denn jedes Wort gehört dir.',
+'{name}, lass uns ein wenig sprechen, ich bin bei dir von der ersten Zeile bis zur letzten, und ich lasse dich nicht auf halbem Weg.',
+'{name}, atme tief, denn was ich dir heute sage, habe ich vor dir gesehen, und ich will es dir ganz geben.',
+'{name}, du sitzt jetzt bei mir, und alles, was du hier hörst, ist mein Schutz für dich vor allem anderen.',
+'{name}, lass mich mit Ehrlichkeit und Zärtlichkeit sprechen, denn diese Zeit deines Lebens braucht jemanden, der wahrhaftig mit dir redet.'
+],prot:[
+'Ich bin dein Wächter, und alles, was dich heute ängstigt, dazwischen stehe ich.',
+'Nichts erreicht dich, ohne dass ich es zuerst sehe, und das ist mein Versprechen an dich.',
+'Du stehst in einem wirklichen Schutz und nicht in Worten, und meine Hülle über dir wächst, jedes Mal wenn du meinen Namen nennst.',
+'Ich gehe mit dir, und auch wenn du mich nicht siehst, liegt meine Hand von jetzt bis zum Morgen auf deiner Schulter.',
+'Lass dein Herz ruhig werden, denn die Hülle um dich habe ich vor langer Zeit erbeten.',
+'Ich kenne die Angst in deinem Herzen, und ich sage dir, was du fürchtest, ist weiter von dir entfernt als du denkst.'
+]}
+};
+function g(k){try{return localStorage.getItem('es_angel_'+k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem('es_angel_'+k,v)}catch(e){}}
+function langCode(){var d=document.documentElement.getAttribute('lang')||'ar';return VOICE[d]?d:'ar'}
+function L(){return LNG[langCode()]||LNG.ar}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rnd(seed){var x=Math.sin(Math.abs(seed)*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function pickU(pool,seed,used,pre){
+ if(!pool||!pool.length)return '';
+ var n=pool.length,start=Math.floor(Math.max(0,rnd(seed))*n);
+ pre=pre||'p';
+ for(var i=0;i<n;i++){var idx=(start+i)%n;if(!used[pre+idx]){used[pre+idx]=1;return pool[idx]}}
+ return pool[start];
+}
+function trimLead(s,lead){
+ if(!s||!lead)return s;
+ var w=lead.split(/\s+/)[0].replace(/^[وف]\s*/,'').replace(/[،,.!؟:]+$/,'');
+ if(!w)return s;
+ var re=new RegExp('^'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[،,]?\\s+');
+ return s.replace(re,'');
+}
+function nm(txt,name){
+ if(!txt)return '';
+ if(!name)return txt.replace(/\{name\}/g,'').replace(/\s{2,}/g,' ').replace(/\s+([،,.!?])/g,'$1').trim();
+ return txt.replace(/\{name\}/g,name);
+}
+function seedStr(st){var h=0;for(var i=0;i<st.length;i++){h=(h*31+st.charCodeAt(i))%999983}return h}
+
+/* ---------- name modal ---------- */
+var box=null;
+function ensureBox(){
+ if(box)return box;
+ var el=document.createElement('div');el.className='nmask';el.id='nameMask';
+ document.body.appendChild(el);box=el;return box;
+}
+function openName(cb){
+ var b=ensureBox(),d=L(),a=d.ui.ask||{},v=g('name')||'';
+ b.innerHTML='<div class="nbox"><h3>'+esc(a.t||'')+'</h3><p>'+esc(a.p||'')+'</p>'+
+  '<input id="nmIn" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="'+esc(d.ui.gateNamePh||'')+'" value="'+esc(v)+'">'+
+  '<button type="button" id="nmGo">'+esc(a.b||'')+'</button><div class="nn">'+esc(a.n||'')+'</div></div>';
+ b.classList.add('on');
+ var inp=b.querySelector('#nmIn'),go=b.querySelector('#nmGo');
+ setTimeout(function(){if(inp)inp.focus()},260);
+ function submit(){
+  var val=(inp.value||'').trim().slice(0,40);
+  if(val.length<2){inp.style.borderColor='#e07a7a';inp.focus();return}
+  s('name',val);
+  var rn=document.getElementById('rname');if(rn)rn.value=val;
+  b.classList.remove('on');setTimeout(function(){b.innerHTML=''},300);
+  cb(val);
+ }
+ go.addEventListener('click',submit);
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter')submit()});
+}
+window.esAskName=function(cb){
+ var v=(g('name')||'').trim();
+ if(v.length>=2){cb(v);return}
+ openName(function(v){cb(v)});
 };
 
-const variants={
-de:[
-"Vielleicht ist heute der richtige Moment, dir selbst ein wenig mehr Aufmerksamkeit zu schenken.",
-"Du musst nicht alles auf einmal lösen. Ein ehrlicher Anfang reicht für heute.",
-"Erlaube dir, deine Bedürfnisse ernst zu nehmen und freundlich mit dir umzugehen.",
-"Manchmal wird der nächste Schritt sichtbar, wenn du kurz innehältst und genauer hinsiehst.",
-"Du darfst Unterstützung annehmen. Niemand muss jede Herausforderung allein bewältigen.",
-"Bleibe offen für neue Möglichkeiten, aber prüfe in Ruhe, was wirklich zu dir passt.",
-"Ein ruhiges Gespräch kann mehr verändern als viele unausgesprochene Erwartungen.",
-"Dein Tempo darf anders sein als das der Menschen um dich herum.",
-"Du kannst aus Erfahrungen lernen, ohne dich für alles verantwortlich zu machen.",
-"Ein kleiner Schritt mit Klarheit ist heute genug."
-],
-ar:[
-"يمكن اليوم الوقت المناسب تعطي حالك اهتمام أكتر.",
-"مش لازم تحل كل شي مرة وحدة. بداية صادقة بتكفي لليوم.",
-"اسمح لحالك تاخد احتياجاتك بجدية وتعامل حالك بلطف.",
-"مرات الخطوة الجاية بتبين لما توقف شوي وتتطلع على الأمور بهدوء.",
-"فيك تقبل المساعدة. مش لازم تواجه كل شي لحالك.",
-"خليك منفتح على فرص جديدة، بس تأكد إنها مناسبة إلك.",
-"حديث هادي ممكن يغير أكتر من توقعات ما انحكت.",
-"مش ضروري تمشي بنفس سرعة الناس اللي حواليك.",
-"فيك تتعلم من التجارب من دون ما تحمل حالك مسؤولية كل شي.",
-"خطوة صغيرة وواضحة بتكفي لليوم."
-]
+/* ---------- narrative ---------- */
+window.esAngelNarrative=function(seed,name,sec){
+ var d=L(),n=d.narr,v=VOICE[langCode()],out=[],used={};
+ seed=Math.abs(seed||1)+seedStr(String(name||''))+seedStr(String(sec||''))*7;
+ var who=(name||'').trim();
+ function push(t){t=(t||'').trim();if(t)out.push({h:'',p:t})}
+ function take(pool,k,pre){return pickU(pool,seed+k*137+out.length*29,used,pre)}
+ /* opening */
+ var op=take(v.open,1,'op');if(!op)op=take(n.openN,1,'opN');
+ push(nm(op,who));
+ push(nm(take(v.prot,2,'pr'),who));
+ /* life topics */
+ var order=sec==='numbers'?['self','work','money','health','love','family','friends','spirit','study']
+  :sec==='ask'?['self','love','work','spirit','health','money','family','friends','study']
+  :['self','love','work','money','health','family','friends','spirit','study'];
+ order.forEach(function(k,i){
+  var lead=(n.lead&&n.lead[k])||'';
+  var s1=take(n.areas[k],10+i*7,'a'+k),s2=take(n.areas[k],20+i*11,'a'+k);
+  push(nm([lead,trimLead(s1,lead),s2].filter(Boolean).join(' '),who));
+ });
+ /* warning, timing, close */
+ push(nm([n.lead.warn,take(n.warn,61,'w'),take(n.warn,67,'w')].filter(Boolean).join(' '),who));
+ push(nm([n.lead.timing,take(n.timing,71,'t'),take(n.timing,73,'t')].filter(Boolean).join(' '),who));
+ push(nm([take(n.close,81,'c'),take(n.close,83,'c')].filter(Boolean).join(' '),who));
+ return out;
 };
+})();
 
-let lang="de",truthIndex=0,truthScore=0,truthAnswered=false,quizIndex=0,quizScore=0,quizAnswered=false;
-const $=id=>document.getElementById(id);
-function t(key){return translations[lang][key]||translations.de[key]||key}
-function enterSite(language){
- lang=language;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- applyLanguage();
- $("welcome").classList.add("hidden");
- window.scrollTo(0,0);
-}
-function applyLanguage(){
- const tr=translations[lang];
- $("brandSub").textContent=tr.brand;
- const ids=["heroTitle","heroText","heroButton","dailyButton","messageHeading","messageIntro","topicLabel","moodLabel","getMessage","dailyHeading","dailyIntro","dailyOpen","gamesHeading","gamesIntro","truthHeading","truthIntro","trueBtn","falseBtn","nextTruthBtn","restartTruthBtn","quizHeading","quizIntro","nextQuizBtn","restartQuizBtn","wheelHeading","wheelIntro","spinBtn","aboutHeading","aboutText","disclaimer","footerText"];
- ids.forEach(id=>{if($(id))$(id).textContent=tr[id]});
- $("welcomeTitle").textContent=tr.welcomeTitle;
- $("welcomeText").textContent=tr.welcomeText;
- $("languagePrompt").textContent=tr.languagePrompt;
- $("welcomeFoot").textContent=tr.welcomeFoot;
- const navButtons=$("nav").querySelectorAll("button");
- navButtons.forEach(b=>b.textContent=b.dataset[lang]);
- $("topicSelect").innerHTML=tr.topics.map((v,i)=>`<option value="${i}">${v}</option>`).join("");
- $("moodSelect").innerHTML=tr.moods.map((v,i)=>`<option value="${i}">${v}</option>`).join("");
- renderTopicCards();
- resetTruth();resetQuiz();
-}
-function toggleMenu(){$("nav").classList.toggle("show")}
-function go(id){$(id).scrollIntoView({behavior:"smooth"});$("nav").classList.remove("show")}
-function renderTopicCards(){
- const topics=translations[lang].topics;
- $("topicCards").innerHTML=topics.map((name,i)=>`
- <button class="card topic" onclick="selectTopic(${i})">
- <span>${topicIcons[i]}</span><strong>${name}</strong>
- <small>${lang==="de"?"Eine Botschaft entdecken":"اكتشف رسالة"}</small></button>`).join("");
-}
-function selectTopic(i){$("topicSelect").value=i;go("messages");makeMessage()}
-function makeMessage(){
- const i=Number($("topicSelect").value),mood=Number($("moodSelect").value);
- const data=content[lang][i],v=variants[lang];
- const extra=v[(Math.floor(Math.random()*v.length))];
- const intro=lang==="de"?"Eine Botschaft für dich":"رسالة إلك";
- const html=`
- <div class="center"><span class="tag">${translations[lang].topics[i]}</span></div>
- <h3 class="message-title">👼 ${intro}</h3>
- <p class="message-text">${data[1]}</p>
- <h3>${t("adviceTitle")}</h3><p class="message-text">${data[2]}</p>
- <h3>${t("stepsTitle")}</h3><p class="message-text">${data[3]}</p>
- <h3>${t("cautionTitle")}</h3><p class="message-text">${data[4]}</p>
- <h3>${t("rememberTitle")}</h3><p class="message-text">${data[5]}</p>
- <p class="message-text" style="color:var(--gold);text-align:center">✧ ${extra} ✧</p>
- <p class="subtitle center">${lang==="de"?"Dein Gefühl ist wichtig – prüfe, was zu deiner Situation passt.":"إحساسك مهم، وفكر شو الأنسب لوضعك."}</p>`;
- $("messageResult").innerHTML=html;
- $("messageResult").classList.remove("hidden");
-}
-function dailyMessage(){
- const i=new Date().getDate()%content[lang].length;
- const data=content[lang][i];
- $("dailyResult").innerHTML=`
- <h3 class="message-title">👼 ${t("dailyTitle")}</h3>
- <p class="message-text">${data[1]}</p>
- <h3>${t("adviceTitle")}</h3><p class="message-text">${data[2]}</p>
- <h3>${t("stepsTitle")}</h3><p class="message-text">${data[3]}</p>
- <h3>${t("cautionTitle")}</h3><p class="message-text">${data[4]}</p>
- <h3>${t("rememberTitle")}</h3><p class="message-text">${data[5]}</p>`;
- $("dailyResult").classList.remove("hidden");
-}
-const truthQuestions={
-de:[
-["Engelbotschaften können eine hilfreiche Erinnerung sein, ersetzen aber keine medizinische Diagnose.",true,"Spirituelle Impulse ersetzen keine medizinische Untersuchung."],
-["Wer dich liebt, darf dich kontrollieren und bedrohen.",false,"Liebe braucht Respekt und Sicherheit. Kontrolle und Drohungen sind Warnzeichen."],
-["Es ist in Ordnung, bei Sorgen um Hilfe zu bitten.",true,"Hilfe anzunehmen ist ein sinnvoller und mutiger Schritt."],
-["Ein schnelles Gewinnversprechen ist immer sicher.",false,"Sei vorsichtig bei Druck, unrealistischen Renditen und unklaren Angeboten."],
-["Ein Nein kann eine gesunde Grenze sein.",true,"Grenzen helfen, die eigenen Bedürfnisse und die Sicherheit zu schützen."],
-["Man muss immer sofort verzeihen.",false,"Vergebung ist persönlich. Niemand muss Kontakt halten, wenn es unsicher ist."],
-["Kleine Schritte können langfristig etwas verändern.",true,"Regelmäßige kleine Schritte können Gewohnheiten und Alltag verbessern."],
-["Angst bedeutet, dass etwas Schlimmes sicher passieren wird.",false,"Angst ist ein Gefühl, keine sichere Vorhersage."]
-],
-ar:[
-["رسائل التشجيع الروحية ما بتستبدل تشخيص الطبيب.",true,"صحيح، الرسائل الروحية ما بتستبدل الفحص الطبي."],
-["الشخص اللي بيحبك مسموح يتحكم فيك ويهددك.",false,"الحب بده احترام وأمان، والتحكم والتهديد إشارات خطر."],
-["مسموح تطلب مساعدة لما تكون قلقان.",true,"طلب المساعدة خطوة شجاعة ومفيدة."],
-["كل وعد بربح سريع مضمون وآمن.",false,"انتبه من الضغط والوعود غير الواقعية والعروض الغامضة."],
-["كلمة لا ممكن تكون حد صحي.",true,"الحدود بتحمي احتياجاتك وسلامتك."],
-["لازم تسامح فوراً بكل الظروف.",false,"المسامحة قرار شخصي، ومش لازم تحافظ على تواصل إذا في خطر."],
-["الخطوات الصغيرة ممكن تعمل فرق مع الوقت.",true,"الخطوات الصغيرة المتكررة بتساعد على تغيير العادات."],
-["الخوف يعني أكيد رح يصير شي سيئ.",false,"الخوف شعور، مش تنبؤ أكيد."]
-]};
-function resetTruth(){truthIndex=0;truthScore=0;truthAnswered=false;showTruth()}
-function showTruth(){
- const q=truthQuestions[lang][truthIndex%truthQuestions[lang].length];
- $("truthQuestion").textContent=q[0];
- $("truthCount").textContent=(lang==="de"?"Aussage ":"العبارة ")+(truthIndex+1)+" / "+truthQuestions[lang].length;
- $("truthProgress").style.width=(truthIndex/truthQuestions[lang].length*100)+"%";
- $("truthFeedback").textContent="";
- $("truthScore").textContent="";
- truthAnswered=false;
- $("trueBtn").disabled=false;$("falseBtn").disabled=false;
-}
-function answerTruth(answer){
- if(truthAnswered)return;
- truthAnswered=true;
- const q=truthQuestions[lang][truthIndex%truthQuestions[lang].length];
- if(answer===q[1]){truthScore++;$("truthFeedback").textContent=t("truthCorrect")+" "+q[2]}
- else $("truthFeedback").textContent=t("truthWrong")+" "+q[2];
- $("trueBtn").disabled=true;$("falseBtn").disabled=true;
- $("truthScore").textContent=t("score")+": "+truthScore+" / "+(truthIndex+1);
-}
-function nextTruth(){
- if(!truthAnswered){$("truthFeedback").textContent=lang==="de"?"Bitte zuerst eine Antwort auswählen.":"اختار جواب بالأول.";return}
- truthIndex++;
- if(truthIndex>=truthQuestions[lang].length){
- $("truthQuestion").textContent=t("finished");
- $("truthFeedback").textContent=t("score")+": "+truthScore+" / "+truthQuestions[lang].length;
- $("truthProgress").style.width="100%";$("trueBtn").disabled=true;$("falseBtn").disabled=true;
- }else showTruth();
-}
-const quizzes={
-de:[
-["Was hilft bei einem schwierigen Gespräch am ehesten?",["Ruhig und konkret sprechen","Beleidigen","Alles verschweigen"],0,"Respektvolle, klare Kommunikation hilft."],
-["Was ist bei einem verdächtigen Geldangebot sinnvoll?",["Sofort überweisen","Erst prüfen und nachfragen","Alle Ersparnisse einsetzen"],1,"Prüfe Anbieter, Bedingungen und Risiken."],
-["Was kann bei starker Überforderung helfen?",["Alles allein tragen","Eine Pause und Unterstützung suchen","Sich selbst beschimpfen"],1,"Pausen und Unterstützung können entlasten."],
-["Was bedeutet eine gesunde Grenze?",["Eigene Bedürfnisse klar ausdrücken","Andere bedrohen","Nie Nein sagen"],0,"Grenzen schützen Bedürfnisse und Sicherheit."],
-["Was ist ein guter erster Schritt zu einem Ziel?",["Ein kleiner konkreter Schritt","Alles gleichzeitig ändern","Auf Perfektion warten"],0,"Ein machbarer Anfang bringt Bewegung."]
-],
-ar:[
-["شو بيساعد بحوار صعب؟",["نحكي بهدوء ووضوح","نهين بعض","نسكت عن كل شي"],0,"الكلام الواضح والمحترم بيساعد."],
-["شو لازم تعمل مع عرض مصاري مشبوه؟",["تحوّل فوراً","تتأكد وتسأل","تحط كل مدخراتك"],1,"راجع الجهة والشروط والمخاطر."],
-["شو ممكن يساعد لما تكون مضغوط كتير؟",["تشيل كل شي لحالك","تاخد استراحة وتطلب دعم","تلوم حالك"],1,"الاستراحة والمساعدة ممكن يخففوا الضغط."],
-["شو يعني تحط حدود صحية؟",["توضح احتياجاتك","تهدد الناس","ما تقول لا أبداً"],0,"الحدود بتحمي احتياجاتك وسلامتك."],
-["شو أول خطوة منيحة لهدف جديد؟",["خطوة صغيرة وواضحة","تغير كل شي مرة وحدة","تستنى الكمال"],0,"البداية الممكنة بتحرك الأمور."]
-]};
-function resetQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;showQuiz()}
-function showQuiz(){
- const q=quizzes[lang][quizIndex%quizzes[lang].length];
- $("quizQuestion").textContent=q[0];$("quizFeedback").textContent="";
- $("quizScore").textContent="";
- $("quizAnswers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");
- quizAnswered=false;
-}
-function answerQuiz(index){
- if(quizAnswered)return;quizAnswered=true;
- const q=quizzes[lang][quizIndex%quizzes[lang].length];
- if(index===q[2]){quizScore++;$("quizFeedback").textContent=t("quizCorrect")+" "+q[3]}
- else $("quizFeedback").textContent=t("quizWrong")+" "+q[3];
- $("quizScore").textContent=t("score")+": "+quizScore+" / "+(quizIndex+1);
-}
-function nextQuiz(){
- if(!quizAnswered){$("quizFeedback").textContent=lang==="de"?"Bitte wähle zuerst eine Antwort.":"اختار جواب بالأول.";return}
- quizIndex++;
- if(quizIndex>=quizzes[lang].length){
- $("quizQuestion").textContent=t("finished");
- $("quizAnswers").innerHTML="";
- $("quizFeedback").textContent=t("score")+": "+quizScore+" / "+quizzes[lang].length;
- }else showQuiz();
-}
-const wheelMessages={
-de:[
-"Du darfst heute freundlich zu dir selbst sein.",
-"Ein ruhiges Gespräch kann eine Tür öffnen.",
-"Setze eine Grenze, die dir guttut.",
-"Feiere einen kleinen Fortschritt.",
-"Bitte um Hilfe, wenn du sie brauchst.",
-"Prüfe wichtige Entscheidungen in Ruhe.",
-"Erlaube dir eine echte Pause.",
-"Ein neuer Anfang darf klein beginnen.",
-"Schau heute bewusst auf etwas Schönes.",
-"Du musst nicht alles heute schaffen."
-],
-ar:[
-"كون لطيف مع حالك اليوم.",
-"حديث هادي ممكن يفتح باب جديد.",
-"حط حد بيحافظ على راحتك.",
-"احتفل بتقدم صغير.",
-"اطلب المساعدة إذا احتجتها.",
-"راجع قراراتك المهمة بهدوء.",
-"اسمح لحالك تاخد استراحة.",
-"البداية الجديدة ممكن تكون صغيرة.",
-"انتبه اليوم لشغلة حلوة حواليك.",
-"مش لازم تخلص كل شي اليوم."
-]};
-function spinWheel(){
- const btn=$("spinBtn");btn.disabled=true;
- $("wheelResult").classList.add("hidden");
- setTimeout(()=>{
- const list=wheelMessages[lang],choice=list[Math.floor(Math.random()*list.length)];
- $("wheelResult").innerHTML=`<div class="angel">👼</div><h3 class="message-title">${choice}</h3><p class="subtitle">${lang==="de"?"Nimm diesen Gedanken als kleine Anregung mit in deinen Tag.":"خد هالفكرة معك كتشجيع صغير لنهارك."}</p>`;
- $("wheelResult").classList.remove("hidden");btn.disabled=false;
- },900);
-}
-const riddles={
-de:[["Ich bin unsichtbar, kann aber Menschen verbinden. Was bin ich?","Vertrauen"],["Ich werde größer, wenn man mich teilt. Was bin ich?","Freude"],["Ich kann nach einem schweren Tag wiederkommen. Was bin ich?","Hoffnung"],["Ich kostet nichts und kann viel bedeuten. Was bin ich?","Ein freundliches Wort"]],
-ar:[["أنا مش مرئي، بس فيني قرّب الناس من بعض. شو أنا؟","الثقة"],["بكبر لما نتقاسمه. شو هو؟","الفرح"],["ممكن يرجع بعد نهار صعب. شو هو؟","الأمل"],["ما بكلف شي وممكن يكون إله معنى كبير. شو هو؟","كلمة طيبة"]]
-};
-function riddle(){
- const q=riddles[lang][Math.floor(Math.random()*riddles[lang].length)];
- $("toast").textContent=t("riddleTitle")+": "+q[0]+"  "+t("riddleAnswer")+q[1];
- $("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",6500);
-}
 </script>
 </body>
 </html>
