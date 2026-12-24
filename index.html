@@ -754,7 +754,7 @@ msgs:['Ich bin der Engel, und ich bin von jetzt an bei dir, und nichts kann dich
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var store={get:function(k){try{return localStorage.getItem('es_angel_'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('es_angel_'+k,v)}catch(e){}}};
-var lang=store.get('lang')||'ar';
+var lang=store.get('lang')||'ar'; try{var _q=(new URLSearchParams(location.search)).get('lang'); if(_q&&/^(ar|de|en)$/.test(_q)){lang=_q;store.set('lang',_q);}}catch(e){}
 var vname=store.get('name')||'';
 function L(){return LNG[lang]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
