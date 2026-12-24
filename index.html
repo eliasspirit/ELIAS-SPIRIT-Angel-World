@@ -1196,13 +1196,13 @@ window.esAngelNarrative=function(seed,name,sec){
   :['self','love','work','money','health','family','friends','spirit','study'];
  order.forEach(function(k,i){
   var lead=(n.lead&&n.lead[k])||'';
-  var s1=take(n.areas[k],10+i*7,'a'+k),s2=take(n.areas[k],20+i*11,'a'+k);
-  push(nm([lead,trimLead(s1,lead),s2].filter(Boolean).join(' '),who));
+  var s1=take(n.areas[k],10+i*7,'a'+k),s2=take(n.areas[k],20+i*11,'a'+k),s3=take(n.areas[k],30+i*13,'a'+k),s4=take(n.areas[k],40+i*17,'a'+k);
+  push(nm([lead,trimLead(s1,lead),s2,s3,s4].filter(Boolean).join(' '),who));
  });
  /* warning, timing, close */
- push(nm([n.lead.warn,take(n.warn,61,'w'),take(n.warn,67,'w')].filter(Boolean).join(' '),who));
- push(nm([n.lead.timing,take(n.timing,71,'t'),take(n.timing,73,'t')].filter(Boolean).join(' '),who));
- push(nm([take(n.close,81,'c'),take(n.close,83,'c')].filter(Boolean).join(' '),who));
+ push(nm([n.lead.warn,take(n.warn,61,'w'),take(n.warn,67,'w'),take(n.warn,71,'w'),take(n.warn,79,'w')].filter(Boolean).join(' '),who));
+ push(nm([n.lead.timing,take(n.timing,71,'t'),take(n.timing,73,'t'),take(n.timing,79,'t'),take(n.timing,83,'t')].filter(Boolean).join(' '),who));
+ push(nm([take(n.close,81,'c'),take(n.close,83,'c'),take(n.close,89,'c'),take(n.close,97,'c')].filter(Boolean).join(' '),who));
  return out;
 };
 })();
